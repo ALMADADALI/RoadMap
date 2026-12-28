@@ -621,6 +621,7 @@ dialog::backdrop { background: rgb(3 5 12 / 0.72); }
     <img src="site/pixel/keeper.webp" alt="" hidden>
     <div></div>
     <div></div>
+    <p class="lost-bubble" hidden></p>
   </div>
 
   <main id="content" tabindex="-1">
@@ -1335,7 +1336,7 @@ window.createSky = (() => {
    Its parts are tiles in site/pixel/keeper.webp, drawn by scripts/pixel. */
 const createKeeper = (() => {
   // Tiles in the picture, and how far above its own origin each kind of tile starts.
-  const FRAMES = { watch: 0, blink: 6, face: 7, faceBlink: 8, wave: 9, cheer: 13, hang: 15, fly: 19, tube: 21, rock: 37, flame: 38, remote: 42, sleep: 44, boosters: 45, fire: 46, hold: 50, holdFast: 51, ride: 53, surf: 55 };
+  const FRAMES = { watch: 0, blink: 6, face: 7, faceBlink: 8, wave: 9, cheer: 13, hang: 15, fly: 19, tube: 21, rock: 37, flame: 38, remote: 42, sleep: 44, boosters: 45, fire: 46, hold: 50, holdFast: 51, ride: 53, surf: 55, wipe: 56 };
   const [WIDTH, HEIGHT, MIDDLE] = [64, 48, 30];
   const TOP = { body: 40, tube: 24, rock: 24, flame: 8 };
   const PIVOT = [18, -21]; // where the telescope turns, seen from the astronaut's feet
@@ -1344,15 +1345,19 @@ const createKeeper = (() => {
   const TRIPS = ["fly", "surf", "beam"]; // the ways home, one after the other
   const FIRE = ["#fff0c0", "#ffcb6b", "#ff8a70"];
 
+  // What it says after a student brought it home from the "page not found" page (js/lost.js). Seconds after landing.
+  const THANKS = [[0, "Phew!"], [2.4, "Finally, everything is fixed."], [5.4, "Thank you for bringing me home!"], [9, ""]];
+
   return ({ root, sky }) => {
     const canvas = root.querySelector("canvas");
     const art = root.querySelector("img");
+    const bubble = root.querySelector("p");
     const [handle, ground] = root.querySelectorAll("div"); // what a hand can hold: the astronaut and its rock
     const ctx = canvas.getContext("2d");
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     let width = 0, height = 0, px = 3, lean = 0, big = true, frame = 0, last = 0, awake = 0;
     const rock = { x: 0, y: 0, vx: 0, vy: 0, side: -1, ready: false, mode: "home", since: 0, dip: 0, spot: 0, slide: 0, tilt: 0, swing: 0 };
-    const me = { x: 0, y: 0, vx: 0, vy: 0, side: -1, mode: "home", since: 0, happy: 0, dizzy: 0, shaken: 0, trips: 0, tilt: 0, swing: 0, from: null, comet: null, hover: false, angle: 32, target: null };
+    const me = { x: 0, y: 0, vx: 0, vy: 0, side: -1, mode: "home", since: 0, happy: 0, dizzy: 0, shaken: 0, trips: 0, tilt: 0, swing: 0, from: null, comet: null, hover: false, angle: 32, target: null, rescued: "", landed: 0 };
     let grab = null, puff = 0, glint = -9, touched = performance.now() / 1000, bits = [];
 
     const chase = (from, to, speed, dt) => from + (to - from) * (1 - Math.exp(-speed * dt));
@@ -1371,8 +1376,9 @@ const createKeeper = (() => {
       if (!big) {
         // No free room beside the text, so it belongs to one place at a time: it slides out sideways and in at the next.
         const r = document.querySelector(".foot .keeper-rest").getBoundingClientRect();
-        const spots = [...slots, { x: r.right - 36 * px, y: r.bottom - 20 * px, out: 1 }];
-        const near = spots.reduce((a, b, i) => (Math.abs(b.y - height / 2) < Math.abs(spots[a].y - height / 2) ? i : a), 0);
+        const start = document.getElementById("home-start").getBoundingClientRect(); // only while it says thank you
+        const spots = [...slots, { x: r.right - 36 * px, y: r.bottom - 20 * px, out: 1 }, { x: Math.min(width - 34 * px, start.right + 36 * px), y: start.bottom - 20 * px, out: 1 }];
+        const near = me.rescued ? spots.length - 1 : spots.slice(0, -1).reduce((a, b, i) => (Math.abs(b.y - height / 2) < Math.abs(spots[a].y - height / 2) ? i : a), 0);
         const gone = (s) => s.y < 40 || s.y > height + 40 * px;
         if (rock.spot >= spots.length || !rock.ready || calm.matches) Object.assign(rock, { spot: near, slide: 0 });
         rock.slide = Math.min(1, Math.max(0, rock.slide + (near === rock.spot ? -dt : dt) * 2.2));
@@ -1471,6 +1477,16 @@ const createKeeper = (() => {
         if (aim) glint = now + 0.35;
       }
 
+      if (me.rescued === "called") {
+        // It comes down from the sky with its jetpack. Without motion it is simply there.
+        me.rescued = calm.matches ? "home" : "flying";
+        me.landed = now;
+        if (!calm.matches) Object.assign(me, { x: rock.x - Math.min(260, width * 0.4), y: -30 * px, vx: 120, vy: 200, mode: "fly", since: now, shaken: 0 });
+      } else if (me.rescued === "flying" && me.mode === "home") {
+        Object.assign(me, { rescued: "home", landed: now, happy: 0 });
+      } else if (me.rescued === "home" && now - me.landed > THANKS.at(-1)[0]) me.rescued = "";
+      if (me.rescued === "home" && now - me.landed < 2.2 && Math.random() < 9 * dt) spray(1, me.x + 8 * px * me.side, me.y - 26 * px, ["#a9d4ff", "#8dbbff"], 60, 0.6, 50); // sweat
+
       const t = now - me.since;
       const mode = (name) => { me.mode = name; me.since = now; };
       if (me.mode === "drag") {
@@ -1558,7 +1574,7 @@ const createKeeper = (() => {
         b.vy *= 1 - 2 * dt;
       }
       bits = bits.filter((b) => b.age < b.life);
-      return { aim, turning, moving: far > 0.5 || turning || bits.length > 0 || me.mode !== "home" || rock.mode !== "home" || rock.dip > 0.02 || Math.abs(rock.tilt) > 0.01 || now < Math.max(me.happy, me.dizzy) || me.hover || aim?.star };
+      return { aim, turning, moving: far > 0.5 || turning || bits.length > 0 || me.mode !== "home" || rock.mode !== "home" || rock.dip > 0.02 || Math.abs(rock.tilt) > 0.01 || now < Math.max(me.happy, me.dizzy) || me.hover || me.rescued || aim?.star };
     }
 
     /* ---------- Drawing ---------- */
@@ -1625,6 +1641,10 @@ const createKeeper = (() => {
       if (rock.mode === "drag") return Math.abs(rock.vx) > 260 ? FRAMES.holdFast + beat(2, 9) : FRAMES.hold;
       if (rock.mode === "remote") return now - rock.since < 0.35 ? FRAMES.face : FRAMES.remote + (now - rock.since > 0.75);
       if (rock.mode === "boost") return FRAMES.remote + 1;
+      if (me.rescued === "home") {
+        const t = now - me.landed;
+        return t < THANKS[1][0] ? FRAMES.wipe + beat(2, 3) : t < THANKS[2][0] ? FRAMES.face : t < 7 ? FRAMES.wave + beat(4, 8) : FRAMES.cheer + beat(2, 5);
+      }
       if (now < me.dizzy) return FRAMES.hang + 1;
       if (now < me.happy) return FRAMES.cheer + beat(2, 5);
       if (me.hover) return FRAMES.wave + beat(4, 8);
@@ -1698,6 +1718,15 @@ const createKeeper = (() => {
         const ring = Math.floor((now - rock.since) * 12) % 4 + 2; // the signal of the remote
         for (const a of [-0.6, 0, 0.6]) dot(x + (13 + Math.sin(a) * ring) * px * me.side, y - (25 + Math.cos(a) * ring) * px, 1, FIRE[1]);
       }
+      const words = me.rescued === "home" ? THANKS.findLast(([at]) => now - me.landed >= at)[1] : "";
+      if (bubble.textContent !== words) bubble.textContent = words;
+      bubble.hidden = !words;
+      if (words) {
+        const half = bubble.offsetWidth / 2 + 12, left = Math.min(width - half, Math.max(half, x));
+        bubble.style.left = `${left}px`;
+        bubble.style.top = `${y - 37 * px}px`;
+        bubble.style.setProperty("--tail", `${x - left}px`);
+      }
       ground.style.transform = `translate(${Math.round(rock.x - ground.offsetWidth / 2)}px, ${Math.round(rock.y)}px)`;
       handle.style.transform = `translate(${Math.round(me.x - handle.offsetWidth / 2)}px, ${Math.round(me.y - 35 * px)}px)`;
     }
@@ -1744,6 +1773,14 @@ const createKeeper = (() => {
       bits = [];
       me.mode = rock.mode = "home";
       me.comet = null;
+      if (me.rescued !== "called") me.rescued = "";
+    }
+
+    /** Somebody pressed the button of the "page not found" page. */
+    function rescue() {
+      me.rescued = "called"; // it starts when the rock is in its place
+      rock.ready = false;
+      wake();
     }
 
     /* ---------- Hands ---------- */
@@ -1786,7 +1823,7 @@ const createKeeper = (() => {
     calm.addEventListener("change", () => wake());
     art.addEventListener("load", () => wake());
     new ResizeObserver(resize).observe(root);
-    return { me, rock };
+    return { me, rock, rescue };
   };
 })();
 /* The opening words appear in the letters of a lost space language, then turn into English.
@@ -2478,6 +2515,11 @@ window.decodeText = (() => {
       sky.home();
       if (back != null) scrollTo(0, back); else scrollToPart(slug, changed);
       if (changed) enter($("home"));
+      const lostPage = $("lesson").querySelector(".lost");
+      lostPage?.remove(); // it hides the stars, and its film would go on
+      let rescued = lostPage;
+      try { rescued ||= sessionStorage.getItem("cms_rescued"); sessionStorage.removeItem("cms_rescued"); } catch { /* storage is blocked */ }
+      if (rescued && !slug) keeper.rescue();
       address = location.hash;
       return;
     }
