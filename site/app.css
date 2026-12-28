@@ -181,12 +181,12 @@ main:focus, h1:focus { outline: none; }
   --px: 2; /* screen pixels for each drawn pixel */
   width: calc(104px * var(--px));
   height: calc(88px * var(--px));
-  background: url("pixel/astronaut.webp?v=03bf1139") 0 0 / auto 300%;
+  background: url("pixel/astronaut.webp?v=4736292f") 0 0 / auto 300%;
   image-rendering: pixelated;
   animation: frames 6s steps(60) infinite;
   --end: calc(-6240px * var(--px));
 }
-[data-theme="light"] .astronaut { background-image: url("pixel/astronaut-day.webp?v=03bf1139"); }
+[data-theme="light"] .astronaut { background-image: url("pixel/astronaut-day.webp?v=4736292f"); }
 .astronaut:hover, .astronaut.cheer { --end: calc(-1248px * var(--px)); animation: frames-again 1.2s steps(12) infinite; }
 .astronaut:hover { background-position-y: 50%; }
 .astronaut.cheer { background-position-y: 100%; }
@@ -503,7 +503,7 @@ dialog::backdrop { background: rgb(3 5 12 / 0.72); }
 @media (max-width: 760px) {
   .top { height: 64px; gap: 0; }
   .top nav, .tool:is(#open-search, #theme) span { display: none; }
-  .tool:is(#open-search, #theme) { width: 44px; justify-content: center; padding: 0; }
+  .tool:is(#open-search, #theme) { flex: none; width: 44px; justify-content: center; padding: 0; }
   .brand-logo { width: 62px; }
   .jobs { grid-template-columns: 1fr; }
   #route { position: static; }
@@ -522,6 +522,10 @@ dialog::backdrop { background: rgb(3 5 12 / 0.72); }
   .lesson-head { min-height: 340px; padding-bottom: 1.5rem; }
   .prose { font-size: 1.0625rem; }
   .prose > p:first-child { font-size: 1.2rem; }
+}
+@media (max-width: 380px) {
+  .brand { gap: 0.5rem; font-size: 0.85rem; }
+  .brand-logo { width: 50px; }
 }
 @media (forced-colors: active) {
   .prose .task input, #roles input, #rooms input { appearance: auto; }

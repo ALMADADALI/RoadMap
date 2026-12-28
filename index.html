@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-version="03bf1139">
+<html lang="en" data-theme="dark" data-version="4736292f">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
   <meta property="og:site_name" content="Cyber Mind Space">
   <meta property="og:title" content="Cybersecurity Roadmap">
   <meta property="og:description" content="Free step-by-step roadmaps for foundations, offensive and defensive security, with 360 hands-on labs.">
+  <link rel="canonical" href="https://almadadali.github.io/RoadMap/">
   <meta property="og:url" content="https://almadadali.github.io/RoadMap/">
   <meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -221,12 +222,12 @@ main:focus, h1:focus { outline: none; }
   --px: 2; /* screen pixels for each drawn pixel */
   width: calc(104px * var(--px));
   height: calc(88px * var(--px));
-  background: url("site/pixel/astronaut.webp?v=03bf1139") 0 0 / auto 300%;
+  background: url("site/pixel/astronaut.webp?v=4736292f") 0 0 / auto 300%;
   image-rendering: pixelated;
   animation: frames 6s steps(60) infinite;
   --end: calc(-6240px * var(--px));
 }
-[data-theme="light"] .astronaut { background-image: url("site/pixel/astronaut-day.webp?v=03bf1139"); }
+[data-theme="light"] .astronaut { background-image: url("site/pixel/astronaut-day.webp?v=4736292f"); }
 .astronaut:hover, .astronaut.cheer { --end: calc(-1248px * var(--px)); animation: frames-again 1.2s steps(12) infinite; }
 .astronaut:hover { background-position-y: 50%; }
 .astronaut.cheer { background-position-y: 100%; }
@@ -543,7 +544,7 @@ dialog::backdrop { background: rgb(3 5 12 / 0.72); }
 @media (max-width: 760px) {
   .top { height: 64px; gap: 0; }
   .top nav, .tool:is(#open-search, #theme) span { display: none; }
-  .tool:is(#open-search, #theme) { width: 44px; justify-content: center; padding: 0; }
+  .tool:is(#open-search, #theme) { flex: none; width: 44px; justify-content: center; padding: 0; }
   .brand-logo { width: 62px; }
   .jobs { grid-template-columns: 1fr; }
   #route { position: static; }
@@ -562,6 +563,10 @@ dialog::backdrop { background: rgb(3 5 12 / 0.72); }
   .lesson-head { min-height: 340px; padding-bottom: 1.5rem; }
   .prose { font-size: 1.0625rem; }
   .prose > p:first-child { font-size: 1.2rem; }
+}
+@media (max-width: 380px) {
+  .brand { gap: 0.5rem; font-size: 0.85rem; }
+  .brand-logo { width: 50px; }
 }
 @media (forced-colors: active) {
   .prose .task input, #roles input, #rooms input { appearance: auto; }
@@ -770,7 +775,7 @@ window.createSky = (() => {
   };
   const ORDER = ["foundations", "offensive", "defensive"];
   const WIDE = { foundations: [-3.1, 0, 0], offensive: [0, 0, 0], defensive: [3.1, 0, 0] };
-  const TALL = { foundations: [-1.32, -1.5, 0], offensive: [0, 1.62, 0], defensive: [1.32, -1.5, 0] };
+  const TALL = { foundations: [-1.32, -1.5, 0], offensive: [0, 2.02, 0], defensive: [1.32, -1.5, 0] };
   const COLOURS = {
     dark: { foundations: "#ffcb6b", offensive: "#ff8a70", defensive: "#8dbbff", ink: "#ffffff" },
     light: { foundations: "#8a5a00", offensive: "#b5331a", defensive: "#1b56b8", ink: "#10162e" },
@@ -976,8 +981,8 @@ window.createSky = (() => {
         return { x: star.wx, y: star.wy, zoom: wide ? Math.min(330, width * 0.2) : 150, ax: wide ? width * 0.76 : width * 0.8, ay: wide ? 230 : 150 };
       }
       if (view.slug) return { x: 0, y: -0.2, zoom: Math.min(330, width * 0.2), ax: width * 0.8, ay: 220 };
-      const [w, h] = plan === WIDE ? [8.6, 3.35] : [5, 6.15];
-      return followPage({ x: 0, y: plan === WIDE ? 0.12 : 0.1, zoom: Math.min(region.w / w, region.h / h), ax: region.x + region.w / 2, ay: region.y + region.h / 2 - scrollY });
+      const [w, h] = plan === WIDE ? [8.6, 3.35] : [5, 6.65];
+      return followPage({ x: 0, y: plan === WIDE ? 0.12 : 0.35, zoom: Math.min(region.w / w, region.h / h), ax: region.x + region.w / 2, ay: region.y + region.h / 2 - scrollY });
     }
 
     const between = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
@@ -1144,7 +1149,10 @@ window.createSky = (() => {
           ctx.fillStyle = colour;
           ctx.textAlign = "center";
           ctx.font = `600 ${size}px "Mona Sans", sans-serif`;
-          ctx.fillText(group.name, camera.ax + (group.wx - camera.x) * camera.zoom, camera.ay + (group.bottom - camera.y) * camera.zoom + size * 2.1);
+          const lines = width < 480 ? group.name.split(/ (.*)/, 2) : [group.name]; // names side by side are too wide for a phone
+          const half = Math.max(...lines.map((line) => ctx.measureText(line).width)) / 2 + 8;
+          const x = Math.min(width - half, Math.max(half, camera.ax + (group.wx - camera.x) * camera.zoom));
+          lines.forEach((line, i) => ctx.fillText(line, x, camera.ay + (group.bottom - camera.y) * camera.zoom + size * (2.1 + i * 1.2)));
         }
       }
 
