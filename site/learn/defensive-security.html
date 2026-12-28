@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defensive Security | Cyber Mind Space</title>
+<meta name="description" content="A plain-English, practitioner-grade progression across all 16 Blue Team domains—from SOC monitoring, DFIR, packet forensics, and malware reversing to...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/defensive-security.html">
+<meta property="og:title" content="Defensive Security">
+<meta property="og:description" content="A plain-English, practitioner-grade progression across all 16 Blue Team domains—from SOC monitoring, DFIR, packet forensics, and malware reversing to...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Defensive Security</h1>
+<p><a href="../../index.html#/defensive-security">Open this lesson with task ticks and the star map</a></p>
+<p>A plain-English, practitioner-grade progression across all 16 Blue Team domains—from SOC monitoring, DFIR, packet forensics, and malware reversing to identity defense, email security, vulnerability management, EDR/Sysmon, Kubernetes hardening, threat intelligence, AppSec, AI security, and GRC. Built as the defensive counterpart to <a href="offensive-security.html">Offensive Security</a> on top of the <a href="foundations.html">Foundations</a> track.</p>
+<h2 id="defensive-domains">Defensive Domains</h2>
+<h3 id="core-operations-forensics--detection">Core Operations, Forensics &amp; Detection</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">#</th>
+<th align="left">Domain</th>
+<th align="left">Core Focus</th>
+<th align="left">Key Labs &amp; Frameworks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">1</td>
+<td align="left"><a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a></td>
+<td align="left">Tier 1–3 workflows, log pipelines, Splunk/Elastic/Wazuh, triage playbooks, rule tuning</td>
+<td align="left"><code>bpsplunk</code>, <code>btmisp</code>, <code>investigatingwindows</code></td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left"><a href="incident-response-and-dfir.html">Incident Response &amp; DFIR</a></td>
+<td align="left">PICERL lifecycle, EVTX/Sysmon/Registry/Prefetch, Volatility memory, disk timelines, ransomware</td>
+<td align="left"><code>forensics</code>, <code>memoryforensics</code>, <code>bpvolatility</code>, <code>autopsy2ze0</code></td>
+</tr>
+<tr>
+<td align="left">3</td>
+<td align="left"><a href="network-defense-and-pcap-analysis.html">Network Defense &amp; PCAP Analysis</a></td>
+<td align="left">Wireshark/TShark, Zeek/Suricata/Snort, IDS/IPS &amp; WAF tuning, C2/beaconing &amp; DNS tunneling</td>
+<td align="left"><code>tshark</code>, <code>h4cked</code>, <code>c2carnage</code>, <code>overpass2hacked</code></td>
+</tr>
+<tr>
+<td align="left">4</td>
+<td align="left"><a href="malware-analysis-and-reverse-engineering.html">Malware Analysis &amp; Reverse Engineering</a></td>
+<td align="left">Static/dynamic triage, PE/ELF internals, Ghidra/IDA/x64dbg, sandboxing, unpacking, YARA</td>
+<td align="left"><code>malmalintroductory</code>, <code>basicmalwarere</code>, <code>ccghidra2</code>, <code>ccradare</code></td>
+</tr>
+<tr>
+<td align="left">5</td>
+<td align="left"><a href="threat-hunting-and-detection-engineering.html">Threat Hunting &amp; Detection Engineering</a></td>
+<td align="left">MITRE ATT&amp;CK mapping, hypothesis hunting, Sigma, YARA, Osquery/Sysmon, CTI &amp; purple teaming</td>
+<td align="left"><code>mitre</code>, <code>yara</code>, <code>meltdownexplained</code>, <code>btmisp</code></td>
+</tr>
+<tr>
+<td align="left">6</td>
+<td align="left"><a href="digital-forensics-memory-and-disk.html">Digital Forensics: Memory &amp; Disk</a></td>
+<td align="left">Order of volatility, disk imaging &amp; chain of custody, Volatility 3 RAM analysis, MFT/Amcache/Registry, Eric Zimmerman tools &amp; Autopsy</td>
+<td align="left"><code>memoryforensics</code>, <code>bpvolatility</code>, <code>autopsy2ze0</code></td>
+</tr>
+<tr>
+<td align="left">7</td>
+<td align="left"><a href="threat-intelligence-and-mitre-attack.html">Threat Intelligence &amp; MITRE ATT&amp;CK</a></td>
+<td align="left">Strategic/Operational/Tactical CTI, Cyber Kill Chain &amp; Diamond Model, ATT&amp;CK Navigator, MISP/OpenCTI, Sigma/YARA</td>
+<td align="left"><code>mitre</code>, <code>btmisp</code>, <code>yara</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="endpoint-identity-email--infrastructure-defense">Endpoint, Identity, Email &amp; Infrastructure Defense</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">#</th>
+<th align="left">Domain</th>
+<th align="left">Core Focus</th>
+<th align="left">Key Labs &amp; Frameworks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">8</td>
+<td align="left"><a href="endpoint-security-edr-and-sysmon.html">Endpoint Security, EDR &amp; Sysmon</a></td>
+<td align="left">EDR telemetry &amp; hooking concepts, Sysmon modular configs, Windows Event Forwarding, Linux <code>auditd</code>, Wazuh &amp; Velociraptor</td>
+<td align="left"><code>investigatingwindows</code>, Sysmon, Velociraptor</td>
+</tr>
+<tr>
+<td align="left">9</td>
+<td align="left"><a href="identity-and-access-management-defense.html">Identity &amp; Access Management Defense</a></td>
+<td align="left">AD Tiering model, PAWs, Kerberos/NTLM/ADCS hardening, MFA/FIDO2, Conditional Access, PingCastle &amp; BloodHound for defenders</td>
+<td align="left">Active Directory Defense, PingCastle, FIDO2</td>
+</tr>
+<tr>
+<td align="left">10</td>
+<td align="left"><a href="email-security-and-phishing-defense.html">Email Security &amp; Phishing Defense</a></td>
+<td align="left">SPF/DKIM/DMARC/BIMI deployment, email header forensics, URL/attachment sandboxing, BEC triage, user reporting</td>
+<td align="left">Email Forensics, DMARC, Phishing Triage</td>
+</tr>
+<tr>
+<td align="left">11</td>
+<td align="left"><a href="vulnerability-management-and-patching.html">Vulnerability Management &amp; Patching</a></td>
+<td align="left">Asset discovery, credentialed vs. unauthenticated scanning, OpenVAS/Nuclei/Trivy, CVSS + EPSS + CISA KEV, SLAs &amp; exceptions</td>
+<td align="left"><code>openvas</code>, <code>rpnessusredux</code>, CISA KEV</td>
+</tr>
+<tr>
+<td align="left">12</td>
+<td align="left"><a href="cloud-and-infrastructure-hardening.html">Cloud &amp; Infrastructure Hardening</a></td>
+<td align="left">Zero Trust, IAM least privilege, CloudTrail/GuardDuty, CIS Benchmarks, OS &amp; container hardening</td>
+<td align="left"><code>openvas</code>, <code>rpnessusredux</code>, <code>kuberneteschalltdi2020</code></td>
+</tr>
+<tr>
+<td align="left">13</td>
+<td align="left"><a href="kubernetes-and-container-security.html">Kubernetes &amp; Container Security</a></td>
+<td align="left">Minimal base images, Trivy/Grype, Pod Security Standards, non-root &amp; read-only rootfs, RBAC, NetworkPolicies, Falco runtime alerts</td>
+<td align="left"><code>kuberneteschalltdi2020</code>, Trivy, <code>kube-bench</code>, Falco</td>
+</tr>
+</tbody></table></div>
+<h3 id="application-security--governance">Application Security &amp; Governance</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">#</th>
+<th align="left">Domain</th>
+<th align="left">Core Focus</th>
+<th align="left">Key Labs &amp; Frameworks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">14</td>
+<td align="left"><a href="appsec-and-devsecops.html">AppSec &amp; DevSecOps</a></td>
+<td align="left">Secure SDLC, STRIDE, SAST/DAST/SCA, secret scanning, SBOM/supply chain, security headers, code fixes</td>
+<td align="left"><code>owasptop10</code>, <code>learnowaspzap</code>, <code>githappens</code></td>
+</tr>
+<tr>
+<td align="left">15</td>
+<td align="left"><a href="grc-risk-and-compliance.html">GRC, Risk &amp; Compliance</a></td>
+<td align="left">ISO 27001, NIST CSF 2.0/800-53, SOC 2, GDPR/HIPAA/PCI, risk registers, evidence automation, BCP/DR</td>
+<td align="left"><code>iso27001</code>, <code>principlesofsecurity</code></td>
+</tr>
+<tr>
+<td align="left">16</td>
+<td align="left"><a href="ai-and-llm-security.html">AI &amp; LLM Security</a></td>
+<td align="left">OWASP LLM Top 10, prompt injection, agent permissions, RAG safety, AI red teaming, governance</td>
+<td align="left">PortSwigger LLM labs, Gandalf, MITRE ATLAS</td>
+</tr>
+</tbody></table></div>
+<h2 id="recommended-learning-paths-by-role">Recommended Learning Paths by Role</h2>
+<ul>
+<li><strong>SOC Analyst (Tier 1 -&gt; Tier 2)</strong>: <a href="networking-and-protocols.html">Networking &amp; Protocols</a> -&gt; <a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a> -&gt; <a href="email-security-and-phishing-defense.html">Email Security &amp; Phishing Defense</a> -&gt; <a href="network-defense-and-pcap-analysis.html">Network Defense &amp; PCAP Analysis</a> -&gt; <a href="incident-response-and-dfir.html">Incident Response &amp; DFIR</a></li>
+<li><strong>DFIR / Malware Analyst</strong>: <a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> -&gt; <a href="incident-response-and-dfir.html">Incident Response &amp; DFIR</a> -&gt; <a href="digital-forensics-memory-and-disk.html">Digital Forensics: Memory &amp; Disk</a> -&gt; <a href="malware-analysis-and-reverse-engineering.html">Malware Analysis &amp; Reverse Engineering</a> -&gt; <a href="endpoint-security-edr-and-sysmon.html">Endpoint Security, EDR &amp; Sysmon</a></li>
+<li><strong>Detection Engineer / Threat Hunter</strong>: <a href="programming-and-scripting.html">Programming &amp; Scripting</a> -&gt; <a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a> -&gt; <a href="endpoint-security-edr-and-sysmon.html">Endpoint Security, EDR &amp; Sysmon</a> -&gt; <a href="threat-intelligence-and-mitre-attack.html">Threat Intelligence &amp; MITRE ATT&amp;CK</a> -&gt; <a href="threat-hunting-and-detection-engineering.html">Threat Hunting &amp; Detection Engineering</a></li>
+<li><strong>Infrastructure / Identity / Cloud Security Engineer</strong>: <a href="identity-and-access-management-defense.html">Identity &amp; Access Management Defense</a> -&gt; <a href="vulnerability-management-and-patching.html">Vulnerability Management &amp; Patching</a> -&gt; <a href="cloud-and-infrastructure-hardening.html">Cloud &amp; Infrastructure Hardening</a> -&gt; <a href="kubernetes-and-container-security.html">Kubernetes &amp; Container Security</a></li>
+<li><strong>AI Security Engineer</strong>: <a href="appsec-and-devsecops.html">AppSec &amp; DevSecOps</a> -&gt; <a href="identity-and-access-management-defense.html">Identity &amp; Access Management Defense</a> -&gt; <a href="ai-and-llm-security.html">AI &amp; LLM Security</a></li>
+<li><strong>AppSec / DevSecOps / GRC</strong>: <a href="appsec-and-devsecops.html">AppSec &amp; DevSecOps</a> -&gt; <a href="kubernetes-and-container-security.html">Kubernetes &amp; Container Security</a> -&gt; <a href="grc-risk-and-compliance.html">GRC, Risk &amp; Compliance</a></li>
+</ul>
+<p>For job titles, projects, and certificates, see <a href="career-paths-by-role.html">Career Paths by Role</a>.</p>
+<h2 id="cross-links">Cross-Links</h2>
+<ul>
+<li><a href="foundations.html">Foundations Roadmap</a> — Core networking, OS internals, scripting, crypto, and career prep</li>
+<li><a href="offensive-security.html">Offensive Security Roadmap</a> — Learn attacker tradecraft to build stronger detections</li>
+<li><a href="osint-roadmap.html">OSINT Roadmap</a> — Threat intelligence, breach/leak hunting, and domain/IP attribution</li>
+<li><a href="tryhackme-roadmap.html">TryHackMe RoadMap</a> — Full index of TryHackMe room categories</li>
+</ul>
+
+</main>
+</body>
+</html>

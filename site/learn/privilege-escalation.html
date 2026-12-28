@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privilege Escalation | Cyber Mind Space</title>
+<meta name="description" content="Local privilege escalation on Linux and Windows systems—moving safely and systematically from a low-privilege shell (www-data, iis apppool, standard user)...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/privilege-escalation.html">
+<meta property="og:title" content="Privilege Escalation">
+<meta property="og:description" content="Local privilege escalation on Linux and Windows systems—moving safely and systematically from a low-privilege shell (www-data, iis apppool, standard user)...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Privilege Escalation</h1>
+<p><a href="../../index.html#/privilege-escalation">Open this lesson with task ticks and the star map</a></p>
+<p>Local privilege escalation on Linux and Windows systems—moving safely and systematically from a low-privilege shell (<code>www-data</code>, <code>iis apppool</code>, standard user) to <code>root</code> or <code>NT AUTHORITY\SYSTEM</code>.</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Landing your first shell on a machine rarely gives you full control. Usually you land as a restricted web service account (<code>www-data</code>, <code>apache</code>, <code>iis apppool</code>) or an ordinary user who cannot read sensitive files, install services, or pivot further.</p>
+<p><strong>Privilege Escalation (PrivEsc)</strong> is the art of checking what that machine <em>already</em> lets your current account do—or accidentally leaves unlocked—so you can step up to <code>root</code> (Linux) or <code>SYSTEM</code> / <code>Administrator</code> (Windows).</p>
+<p>It boils down to two simple questions:</p>
+<ol>
+<li><strong>What does this system run automatically with high privileges?</strong> (Cron jobs, systemd services, Windows services, scheduled tasks)</li>
+<li><strong>What files, permissions, tokens, or passwords did an admin leave exposed?</strong> (Sudo rules, SUID binaries, weak folder ACLs, <code>SeImpersonatePrivilege</code>, shell history, config files)</li>
+</ol>
+<p>Automated scripts like <code>linPEAS</code> and <code>winPEAS</code> highlight clues fast, but understanding the underlying OS mechanics is what separates guessing from reliable escalation.</p>
+<p><span class="figure diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" aria-label="Privilege escalation in four steps. A low user can edit a script that root runs every minute, so the added line runs as root."><rect class="b" x="16" y="312" width="328" height="72" rx="6"/><text class="h" x="180.0" y="343.5" text-anchor="middle">1  You are www-data</text><text class="s" x="180.0" y="363.5" text-anchor="middle">A web account with few rights</text><rect class="b" x="56" y="216" width="328" height="72" rx="6"/><text class="h" x="220.0" y="247.5" text-anchor="middle">2  You find backup.sh</text><text class="s" x="220.0" y="267.5" text-anchor="middle">root runs it every minute</text><rect class="b" x="96" y="120" width="328" height="72" rx="6"/><text class="h" x="260.0" y="151.5" text-anchor="middle">3  You are allowed to edit it</text><text class="s" x="260.0" y="171.5" text-anchor="middle">The file permissions are wrong</text><rect class="kb" x="136" y="24" width="328" height="72" rx="6"/><text class="kt" x="300.0" y="55.5" text-anchor="middle">4  Your line runs as root</text><text class="s" x="300.0" y="75.5" text-anchor="middle">The next minute, you own the machine</text><path class="k" d="M36 312L36 252L52 252"/><path class="ka" d="M52.0 252.0L43.0 247.7L43.0 256.3Z"/><path class="k" d="M76 216L76 156L92 156"/><path class="ka" d="M92.0 156.0L83.0 151.7L83.0 160.3Z"/><path class="k" d="M116 120L116 60L132 60"/><path class="ka" d="M132.0 60.0L123.0 55.7L123.0 64.3Z"/></svg></span></p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Privilege escalation is pure operating-system knowledge. Make sure you are comfortable with OS fundamentals first:</p>
+<ul>
+<li><a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> — File permissions (<code>rwx</code>, SUID, ACLs), Linux processes/systemd, Windows Registry, services, and user tokens</li>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — Identifying internal-only ports (<code>127.0.0.1</code>) for local port forwarding</li>
+<li><a href="programming-and-scripting.html">Programming &amp; Scripting</a> — Compiling small C shared libraries/wrappers (<code>gcc</code>) and writing quick Bash/PowerShell checks</li>
+<li><a href="web-application-security.html">Web Application Security</a> — Useful when your initial low-priv shell comes from web RCE</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-situational-awareness-and-automated-triage">Phase 1: Situational Awareness and Automated Triage</h3>
+<p>In Phase 1, you build a repeatable 5-minute manual checklist for any fresh shell before running automated enumeration scripts.</p>
+<ul>
+<li class="task">Stabilize clunky reverse shells first (Python PTY upgrade + <code>stty raw -echo</code>) so <code>sudo</code>, <code>su</code>, <code>vim</code>, and interactive prompts actually work</li>
+<li class="task">Run <strong>Linux manual triage</strong>: check <code>id</code>, <code>sudo -l</code>, <code>/etc/passwd</code>, <code>/etc/shadow</code> permissions, SUID/SGID files, Linux capabilities (<code>getcap</code>), running processes (<code>ps aux</code>), and internal listening ports (<code>ss -tulpn</code>)</li>
+<li class="task">Run <strong>Windows manual triage</strong>: check <code>whoami /priv</code>, <code>whoami /groups</code>, <code>systeminfo</code>, local users/admins, non-Microsoft services, scheduled tasks (<code>schtasks</code>), and <code>AlwaysInstallElevated</code> registry keys</li>
+<li class="task">Hunt for <strong>stored credentials &amp; secrets</strong>: <code>.bash_history</code>, <code>ConsoleHost_history.txt</code>, web <code>.env</code>/config files, SSH keys, Windows <code>AutoLogon</code> registry keys, <code>cmdkey /list</code>, and DPAPI blobs</li>
+<li class="task">Run automated enumerators (<code>linPEAS</code>, <code>winPEAS</code>, <code>linux-smart-enumeration</code>, <code>PowerUp</code>) and learn to read their color-coded output critically instead of blindly chasing false positives</li>
+</ul>
+<p><strong>Done When:</strong> On both a Linux and a Windows TryHackMe PrivEsc room, you can run your manual checklist from memory, spot exposed credentials or a misconfigured <code>sudo</code>/service entry without automated scripts, and interpret <code>linPEAS</code>/<code>winPEAS</code> output without getting lost.</p>
+<h3 id="phase-2-service-permission-and-token-abuse">Phase 2: Service, Permission, and Token Abuse</h3>
+<p>In Phase 2, you exploit the most common real-world Linux and Windows local misconfigurations.</p>
+<h4 id="linux-privilege-escalation">Linux Privilege Escalation</h4>
+<ul>
+<li class="task">Exploit <strong>Sudo misconfigurations</strong>: <code>NOPASSWD</code> rules via <a href="https://gtfobins.github.io/" target="_blank" rel="noopener noreferrer">GTFOBins</a>, <code>LD_PRELOAD</code> / <code>LD_LIBRARY_PATH</code> when <code>env_keep</code> allows it, and wildcard injection (<code>tar</code>, <code>rsync</code>, <code>chown</code>)</li>
+<li class="task">Abuse <strong>SUID / SGID &amp; Linux Capabilities</strong>: custom SUID binaries missing full paths (<code>$PATH</code> hijacking) and dangerous capabilities (<code>CAP_SETUID</code>, <code>CAP_DAC_READ_SEARCH</code>, <code>CAP_SYS_ADMIN</code>, <code>CAP_NET_RAW</code>)</li>
+<li class="task">Exploit <strong>Cron jobs &amp; Systemd timers</strong>: writable scripts executed by <code>root</code>, relative <code>PATH</code> commands inside <code>/etc/crontab</code>, and writable <code>.service</code> unit files</li>
+<li class="task">Escalate via <strong>NFS &amp; Container Groups</strong>: <code>no_root_squash</code> NFS mounts (compiling a SUID wrapper remotely) and local <code>docker</code> / <code>lxd</code> group memberships</li>
+</ul>
+<h4 id="windows-privilege-escalation">Windows Privilege Escalation</h4>
+<ul>
+<li class="task">Exploit <strong>Windows Service Misconfigurations</strong>: unquoted service paths with writable parent folders, weak service ACLs (<code>SERVICE_CHANGE_CONFIG</code> / <code>SERVICE_ALL_ACCESS</code> via <code>accesschk</code>), and modifiable service binaries</li>
+<li class="task">Abuse <strong>Token Impersonation</strong>: elevate service accounts holding <code>SeImpersonatePrivilege</code> or <code>SeAssignPrimaryTokenPrivilege</code> (IIS, MSSQL, local services) using <code>PrintSpoofer</code>, <code>GodPotato</code>, or <code>RoguePotato</code></li>
+<li class="task">Exploit <strong>Registry &amp; Scheduled Tasks</strong>: writable <code>ImagePath</code> keys under <code>HKLM\SYSTEM\CurrentControlSet\Services</code>, <code>AlwaysInstallElevated</code> <code>.msi</code> packages, and writable task binaries</li>
+<li class="task">Understand <strong>UAC Bypass concepts</strong>: auto-elevating binaries (<code>fodhelper.exe</code>, <code>eventvwr.exe</code>) and <code>HKCU\Software\Classes</code> registry hijacks when logged in as a split-token local administrator</li>
+</ul>
+<p><strong>Done When:</strong> You can complete both <code>Linux PrivEsc Arena</code> and <code>Windows PrivEsc Arena</code> end-to-end, explaining why each vector works and how an administrator would fix the permission.</p>
+<h3 id="phase-3-hijacking-kernel-exploits-and-living-off-the-land">Phase 3: Hijacking, Kernel Exploits, and Living-off-the-Land</h3>
+<p>In Phase 3, you go beyond obvious misconfigurations into dynamic library resolution, kernel CVEs, and stealthier Windows escalation paths.</p>
+<ul>
+<li class="task">Exploit <strong>PATH &amp; Shared Library Hijacking (Linux)</strong>: hijack <code>RPATH</code>/<code>RUNPATH</code>, missing <code>.so</code> libraries loaded by privileged binaries (<code>ldd</code>, <code>strace</code>), and Python modules via <code>PYTHONPATH</code> or writable <code>site-packages</code></li>
+<li class="task">Perform <strong>DLL Search Order Hijacking (Windows)</strong>: use <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/procmon" target="_blank" rel="noopener noreferrer">Process Monitor</a> (<code>procmon</code>) in a lab VM to spot <code>NAME NOT FOUND</code> DLL lookups in privileged processes running from writable folders</li>
+<li class="task">Evaluate <strong>Kernel &amp; Subsystem Exploits safely</strong>: match OS/kernel versions against known local CVEs (<code>DirtyPipe</code>, <code>DirtyCow</code>, <code>PwnKit / CVE-2021-4034</code>, <code>Baron Samedit / CVE-2021-3156</code>, <code>OverlayFS</code>, Windows <code>AFD.sys</code>) using <code>linux-exploit-suggester</code> / <code>kernelpop</code>—only as a <strong>last resort</strong></li>
+<li class="task">Understand <strong>Named Pipes, COM Hijacking, and AD-Integrated Local Escalation</strong>: intercepting privileged named pipes, <code>HKCU</code> CLSID COM hijacking, and using local <code>SYSTEM</code> / machine DPAPI secrets to pivot into Active Directory</li>
+</ul>
+<p><strong>Done When:</strong> You can trace a missing <code>.so</code> or DLL in a lab binary using <code>strace</code> or <code>procmon</code>, compile a safe proof-of-concept payload, and identify when a kernel exploit is safe vs. likely to crash the host.</p>
+<h3 id="phase-4-finding-new-paths-and-fixing-root-causes">Phase 4: Finding New Paths and Fixing Root Causes</h3>
+<p>Tools find known problems. Professionals find the custom script or service that no tool knows about.</p>
+<ul>
+<li class="task">Audit <strong>custom software</strong> by hand: installers, updaters, scheduled jobs, backup agents, and their file permissions</li>
+<li class="task">Check <strong>macOS, containers, and managed cloud hosts</strong>, where the usual Linux and Windows checklists miss important paths</li>
+<li class="task">Write <strong>root-cause fixes</strong>, such as a build template or Group Policy change, instead of a fix for one machine</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Build two lab VMs (Linux and Windows) with five planted weaknesses each. Publish the setup scripts, an audit guide, and a hardening script that fixes them all.</p>
+<p><strong>Done When:</strong> Your hardening script closes all ten paths, normal services still work, and a second run changes nothing.</p>
+<h2 id="practice">Practice</h2>
+<p>Follow this disciplined triage order whenever you land a shell on an authorized lab machine:</p>
+<ol>
+<li><strong>Know who you are and where you are:</strong> Check user, groups, privileges (<code>whoami /priv</code> or <code>id</code>), OS/kernel version, and internal listening ports (<code>ss -tulpn</code> / <code>netstat -ano</code>).</li>
+<li><strong>Check quick wins before transferring binaries:</strong> Check <code>sudo -l</code>, cron jobs, config files, and Windows services/registry first—many boxes fall in 2 minutes without uploading <code>linPEAS</code>.</li>
+<li><strong>Transfer and run automated enumeration cleanly:</strong> Serve <code>linpeas.sh</code> or <code>winPEASx64.exe</code> from <code>/tmp</code> or a local lab directory, pipe output to a file, and inspect high-confidence findings line by line.</li>
+<li><strong>Keep kernel exploits as your last resort:</strong> Kernel bugs can panic/BSOD a server and take down services; exhaust configuration, credential, and service paths first.</li>
+</ol>
+<h3 id="practical-command-playbook">Practical Command Playbook</h3>
+<div class="code"><pre tabindex="0"><code># --- LINUX QUICK TRIAGE ---
+id; uname -a; cat /etc/os-release
+sudo -l
+find / -perm -4000 -type f 2&gt;/dev/null
+getcap -r / 2&gt;/dev/null
+cat /etc/crontab; ls -la /etc/cron*
+ss -tulpn
+
+# Compile a Linux LD_PRELOAD shared library (when env_keep+=LD_PRELOAD is allowed)
+gcc -fPIC -shared -o /tmp/preload.so preload.c -nostartfiles
+sudo LD_PRELOAD=/tmp/preload.so &lt;allowed_binary&gt;</code></pre></div>
+<div class="code"><pre tabindex="0"><code># --- WINDOWS QUICK TRIAGE ---
+whoami /all
+systeminfo | findstr /B /C:&quot;OS Name&quot; /C:&quot;OS Version&quot; /C:&quot;System Type&quot;
+wmic service get name,displayname,pathname,startmode | findstr /i &quot;auto&quot; | findstr /i /v &quot;c:\windows\\&quot;
+reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
+
+# Inspect service ACLs with Sysinternals accesschk
+accesschk.exe /accepteula -uwcqv &quot;Authenticated Users&quot; *
+sc qc &lt;VulnerableService&gt;
+
+# Token impersonation when SeImpersonatePrivilege is enabled (lab use)
+PrintSpoofer64.exe -i -c cmd
+GodPotato-NET4.exe -cmd &quot;cmd /c whoami&quot;</code></pre></div>
+<h3 id="mapped-tryhackme-labs">Mapped TryHackMe Labs</h3>
+<h4 id="tryhackme-linux-privilege-escalation-rooms">TryHackMe Linux Privilege Escalation Rooms</h4>
+<ul>
+<li><a href="https://tryhackme.com/room/linprivesc" target="_blank" rel="noopener noreferrer">Linux PrivEsc (linprivesc)</a></li>
+<li><a href="https://tryhackme.com/room/linuxprivesc" target="_blank" rel="noopener noreferrer">Linux PrivEsc (linuxprivesc)</a></li>
+<li><a href="https://tryhackme.com/room/linuxprivescarena" target="_blank" rel="noopener noreferrer">Linux PrivEsc Arena</a></li>
+<li><a href="https://tryhackme.com/room/linuxagency" target="_blank" rel="noopener noreferrer">Linux Agency</a></li>
+<li><a href="https://tryhackme.com/room/linuxstrengthtraining" target="_blank" rel="noopener noreferrer">Linux Strength Training</a></li>
+<li><a href="https://tryhackme.com/room/overlayfs" target="_blank" rel="noopener noreferrer">OverlayFS</a></li>
+<li><a href="https://tryhackme.com/room/sudovulnsbypass" target="_blank" rel="noopener noreferrer">Sudo Security Bypass</a></li>
+<li><a href="https://tryhackme.com/room/sudovulnsbof" target="_blank" rel="noopener noreferrer">Sudo Buffer Overflow</a></li>
+<li><a href="https://tryhackme.com/room/sudovulnssamedit" target="_blank" rel="noopener noreferrer">Baron Samedit (CVE-2021-3156)</a></li>
+<li><a href="https://tryhackme.com/room/polkit" target="_blank" rel="noopener noreferrer">PwnKit (Polkit)</a></li>
+<li><a href="https://tryhackme.com/room/linuxfunctionhooking" target="_blank" rel="noopener noreferrer">Linux Function Hooking</a></li>
+</ul>
+<h4 id="tryhackme-windows-privilege-escalation-rooms">TryHackMe Windows Privilege Escalation Rooms</h4>
+<ul>
+<li><a href="https://tryhackme.com/room/windows10privesc" target="_blank" rel="noopener noreferrer">Windows 10 PrivEsc</a></li>
+<li><a href="https://tryhackme.com/room/windowsprivescarena" target="_blank" rel="noopener noreferrer">Windows PrivEsc Arena</a></li>
+<li><a href="https://tryhackme.com/room/dllhijacking" target="_blank" rel="noopener noreferrer">DLL Hijacking</a></li>
+<li><a href="https://tryhackme.com/room/ice" target="_blank" rel="noopener noreferrer">Ice</a> &amp; <a href="https://tryhackme.com/room/blaster" target="_blank" rel="noopener noreferrer">Blaster</a></li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Only run escalation techniques on authorized lab or contracted systems:</strong> Escalating privileges on any machine without explicit permission is illegal—and even inside an authorized pentest, verify whether privilege escalation or kernel exploits are in scope.</li>
+<li><strong>Don&#39;t jump straight to kernel exploits before checking configs:</strong> Running random unverified kernel exploits compiled from GitHub can crash production servers (BSOD / kernel panic) or introduce backdoors onto a client host.</li>
+<li><strong>Don&#39;t run <code>linPEAS</code> / <code>winPEAS</code> and stop thinking:</strong> Beginners often paste the output, miss a custom script in <code>/opt</code>, or chase 20 yellow lines while missing a readable database password in <code>/var/www/html/config.php</code>.</li>
+<li><strong>Don&#39;t overwrite critical system binaries or services without backups:</strong> Modifying <code>/etc/passwd</code>, <code>systemd</code> units, or Windows service binaries carelessly can break login or networking permanently on a test box. Always verify permissions and restore changes after proving impact.</li>
+<li><strong>Don&#39;t forget internal-only ports (<code>127.0.0.1</code>):</strong> An internal service running as <code>root</code> on <code>127.0.0.1:8080</code> is often the exact PrivEsc path—always check <code>ss -tulpn</code> or <code>netstat -ano</code>.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<ul>
+<li><strong>Automated Enumeration:</strong> <a href="https://github.com/carlospolop/PEASS-ng" target="_blank" rel="noopener noreferrer">PEASS-ng (linPEAS/winPEAS)</a>, <a href="https://github.com/rebootuser/LinEnum" target="_blank" rel="noopener noreferrer">LinEnum</a>, <a href="https://github.com/diego-treitos/linux-smart-enumeration" target="_blank" rel="noopener noreferrer">linux-smart-enumeration</a>, <a href="https://github.com/AlessandroZ/BeRoot" target="_blank" rel="noopener noreferrer">BeRoot</a>, <a href="https://github.com/sleventyeleven/linuxprivchecker" target="_blank" rel="noopener noreferrer">linuxprivchecker</a></li>
+<li><strong>GTFOBins &amp; LOLBAS:</strong> <a href="https://gtfobins.github.io/" target="_blank" rel="noopener noreferrer">GTFOBins</a>, <a href="https://lolbas-project.github.io/" target="_blank" rel="noopener noreferrer">LOLBAS</a></li>
+<li><strong>Linux Kernel &amp; Post-Exploit:</strong> <a href="https://github.com/spencerdodd/kernelpop" target="_blank" rel="noopener noreferrer">kernelpop</a>, <a href="https://github.com/SecWiki/linux-kernel-exploits" target="_blank" rel="noopener noreferrer">linux-kernel-exploits</a>, <a href="https://github.com/huntergregal/mimipenguin" target="_blank" rel="noopener noreferrer">mimipenguin</a></li>
+<li><strong>Windows Analysis &amp; Token Tools:</strong> <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/procmon" target="_blank" rel="noopener noreferrer">Process Monitor</a>, <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer" target="_blank" rel="noopener noreferrer">Process Explorer</a>, <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/accesschk" target="_blank" rel="noopener noreferrer">Sysinternals AccessChk</a>, <a href="https://github.com/itm4n/PrintSpoofer" target="_blank" rel="noopener noreferrer">PrintSpoofer</a>, <a href="https://github.com/BeichenDream/GodPotato" target="_blank" rel="noopener noreferrer">GodPotato</a>, <a href="https://www.fuzzysecurity.com/tutorials/16.html" target="_blank" rel="noopener noreferrer">FuzzySecurity PrivEsc Guide</a></li>
+<li><strong>Cheat Sheets:</strong> <a href="https://blog.g0tmi1k.com/2011/08/basic-linux-privilege-escalation/" target="_blank" rel="noopener noreferrer">Basic Linux Privilege Escalation</a>, <a href="https://www.fuzzysecurity.com/tutorials/16.html" target="_blank" rel="noopener noreferrer">Windows Privilege Escalation Fundamentals</a></li>
+</ul>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Pivot Across Enterprise Networks:</strong> Move into <a href="active-directory-and-windows-attacks.html">Active Directory and Windows Attacks</a> or <a href="network-pentesting-and-pivoting.html">Network Pentesting and Pivoting</a> once you hold local <code>SYSTEM</code> or <code>root</code>.</li>
+<li><strong>Break Out of Containers:</strong> Learn how host escalation differs inside Docker/Kubernetes in <a href="cloud-and-container-offensive.html">Cloud and Container Offensive Security</a>.</li>
+<li><strong>Write Custom Binary Exploits:</strong> Explore <a href="exploit-dev-and-binary-exploitation.html">Exploit Development and Binary Exploitation</a> if a SUID or service binary has memory corruption bugs.</li>
+<li><strong>Cross-Links:</strong> <a href="offensive-security.html">Offensive Security Index</a> · <a href="hackthebox-roadmap.html">HackTheBox Roadmap</a> · <a href="osint-roadmap.html">OSINT Roadmap</a> · <a href="android-hacking.html">Android Hacking Guide</a> · <a href="tryhackme-roadmap.html">TryHackMe Rooms Roadmap</a></li>
+</ul>
+
+</main>
+</body>
+</html>

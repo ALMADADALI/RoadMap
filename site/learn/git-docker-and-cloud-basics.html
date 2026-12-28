@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git, Docker &amp; Cloud Basics | Cyber Mind Space</title>
+<meta name="description" content="Modern companies do not install apps manually on one dusty server in a closet anymore. Developers store code in Git, package applications into lightweight...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/git-docker-and-cloud-basics.html">
+<meta property="og:title" content="Git, Docker &amp; Cloud Basics">
+<meta property="og:description" content="Modern companies do not install apps manually on one dusty server in a closet anymore. Developers store code in Git, package applications into lightweight...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Git, Docker &amp; Cloud Basics</h1>
+<p><a href="../../index.html#/git-docker-and-cloud-basics">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Modern companies do not install apps manually on one dusty server in a closet anymore. Developers store code in <strong>Git</strong>, package applications into lightweight <strong>Docker containers</strong>, and run everything on cloud platforms like <strong>AWS, Azure, or GCP</strong>. Whether you want to secure cloud environments, inspect leaked GitHub secrets, spin up vulnerable lab apps in 10 seconds, or review DevSecOps pipelines, you need these three building blocks.</p>
+<p>Think of it like shipping cargo:</p>
+<ul>
+<li><strong>Git</strong> is the time-machine logbook that records every edit ever made to a blueprint—including mistakes people tried to delete later.</li>
+<li><strong>Docker</strong> is a standardized shipping container that packs an app with all its dependencies so it runs identically on your laptop and in production.</li>
+<li><strong>Cloud (AWS / Azure / GCP)</strong> is renting virtual power, storage, and networks on someone else&#39;s massive datacenter instead of buying your own hardware.</li>
+</ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Prior Roadmaps:</strong> <a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> and <a href="programming-and-scripting.html">Programming &amp; Scripting</a>.</li>
+<li><strong>Tools Needed:</strong> <code>git</code> CLI, <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener noreferrer">Docker Desktop</a> or Docker Engine on Linux, and a free <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a> account.</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-git--github-workflows-plus-secret-hygiene">Phase 1: Git &amp; GitHub Workflows (Plus Secret Hygiene)</h3>
+<ul>
+<li class="task"><strong>Master Daily Git Commands</strong> — Clone repos (<code>git clone</code>), check changes (<code>git status</code>, <code>git diff</code>), stage and save work (<code>git add</code>, <code>git commit -m</code>), and sync (<code>git pull</code>, <code>git push</code>).</li>
+<li class="task"><strong>Understand Branches &amp; Pull Requests</strong> — Create feature branches (<code>git checkout -b</code> or <code>git switch -c</code>), merge changes cleanly, and understand how PR reviews act as a security gate before code ships.</li>
+<li class="task"><strong>Read Commit History Like an Investigator</strong> — Use <code>git log --oneline</code>, <code>git log -p</code>, and <code>git show &lt;commit&gt;</code> to inspect past changes—and see why &quot;deleting a password in a newer commit&quot; does <strong>not</strong> remove it from <code>.git</code> history.</li>
+<li class="task"><strong>Practice <code>.gitignore</code> &amp; Secret Hygiene</strong> — Use <code>.gitignore</code> to keep <code>.env</code> files, SSH keys, and API tokens out of repos, and learn why exposed <code>.git/</code> folders on web servers leak entire source code trees.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can initialize a Git repo, work across two branches, inspect full commit diffs with <code>git log -p</code>, and explain why committing an API key and deleting it in the next commit still leaves it exposed.</p>
+<h3 id="phase-2-docker-containers--docker-compose">Phase 2: Docker Containers &amp; Docker Compose</h3>
+<ul>
+<li class="task"><strong>Compare VMs vs Containers</strong> — Understand that a VM virtualizes a whole computer (its own kernel, GBs of RAM), while a <strong>container</strong> shares the host Linux kernel using namespaces and cgroups (starts in under 1 second, uses MBs).</li>
+<li class="task"><strong>Read a <code>Dockerfile</code></strong> — Understand <code>FROM</code> (base image), <code>RUN</code>, <code>COPY</code>, <code>ENV</code>, <code>EXPOSE</code>, <code>USER</code> (why running as root inside a container is risky), and <code>CMD</code>/<code>ENTRYPOINT</code>.</li>
+<li class="task"><strong>Manage Images, Containers &amp; Volumes</strong> — Use <code>docker pull</code>, <code>docker run</code>, <code>docker ps</code>, <code>docker logs</code>, <code>docker exec -it</code>, <code>docker images</code>, and understand persistent <strong>volumes</strong> vs ephemeral container filesystems.</li>
+<li class="task"><strong>Run Multi-Container Apps with Docker Compose</strong> — Read a <code>docker-compose.yml</code> file to see how a web app, database, and internal bridge network spin up together with <code>docker compose up -d</code>.</li>
+<li class="task"><strong>Grasp Core Container Security Concepts</strong> — Know why <code>--privileged</code>, mounting <code>/var/run/docker.sock</code>, outdated base images, and hardcoded <code>ENV</code> secrets create container breakout and supply-chain risks.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can spin up a multi-container lab app using <code>docker compose</code>, read its logs, open a shell inside a running container (<code>docker exec</code>), and tear it down cleanly.</p>
+<h3 id="phase-3-aws-azure--gcp-core-cloud-concepts">Phase 3: AWS, Azure &amp; GCP Core Cloud Concepts</h3>
+<ul>
+<li class="task"><strong>Learn the Shared Responsibility Model</strong> — Know what the cloud provider secures (physical datacenters, hardware, hypervisor) vs what <em>you</em> secure (IAM permissions, OS patches, network security groups, encryption, public storage settings).</li>
+<li class="task"><strong>Understand Cloud IAM (Identity &amp; Access Management)</strong> — Learn the core objects: Users, Groups, Roles, Policies (JSON rules), Service Principals / Service Accounts, and temporary credentials—and why <strong>root accounts</strong> must have MFA and stay unused daily.</li>
+<li class="task"><strong>Map Core Cloud Services Across Providers</strong> — Recognize the big three equivalents:<ul>
+<li><strong>Compute:</strong> EC2 (AWS) · Virtual Machines (Azure) · Compute Engine (GCP)</li>
+<li><strong>Object Storage:</strong> S3 (AWS) · Blob Storage (Azure) · Cloud Storage (GCP)</li>
+<li><strong>Serverless:</strong> Lambda (AWS) · Azure Functions · Cloud Functions (GCP)</li>
+<li><strong>Networking:</strong> VPC + Security Groups (AWS) · VNet + NSGs (Azure) · VPC + Firewall Rules (GCP)</li>
+</ul>
+</li>
+<li class="task"><strong>Recognize Top Cloud Misconfigurations</strong> — Understand public S3/Blob buckets, overly permissive wildcard IAM policies (<code>&quot;Action&quot;: &quot;*&quot;</code>), exposed cloud metadata endpoints (<code>169.254.169.254</code> / IMDSv1), and leaked access keys in public GitHub repos.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can read a simple AWS IAM JSON policy and explain what action on what resource it allows, and name the top 3 real-world cloud security mistakes beginners should check first.</p>
+<h3 id="phase-4-secure-delivery-from-commit-to-cloud">Phase 4: Secure Delivery From Commit to Cloud</h3>
+<p>This phase joins Git, containers, and cloud into one delivery process that you can trust.</p>
+<ul>
+<li class="task">Protect the <strong>main branch</strong> with reviews, required checks, and signed commits</li>
+<li class="task">Deploy with <strong>short-lived credentials</strong> through OIDC instead of cloud keys stored as secrets</li>
+<li class="task">Write <strong>infrastructure as code</strong> with a budget alert, and practice both a rollback and a leaked-key response</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Build a small web service that goes from commit to a running container: tests, image scan, SBOM, keyless deployment, and automatic rollback. Add a diagram to the README.</p>
+<p><strong>You are ready to move on when...</strong> a bad commit is stopped or rolled back without manual work, and a search of the repo and its settings finds no long-lived cloud key.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="safe-git--docker-lab-commands">Safe Git &amp; Docker Lab Commands</h3>
+<div class="code"><pre tabindex="0"><code># 1. Git: Create a test repo and practice viewing commit diffs
+mkdir git-lab &amp;&amp; cd git-lab
+git init
+echo &quot;APP_ENV=dev&quot; &gt; config.txt
+git add config.txt &amp;&amp; git commit -m &quot;Initial safe config&quot;
+echo &quot;DEBUG=true&quot; &gt;&gt; config.txt
+git log -p
+
+# 2. Docker: Run an isolated local Nginx web server and inspect it
+docker run -d --name lab-web -p 8080:80 nginx:alpine
+docker ps
+docker logs lab-web
+docker exec -it lab-web sh -c &quot;id &amp;&amp; ls -la /usr/share/nginx/html&quot;
+
+# 3. Clean up your lab container when done
+docker rm -f lab-web</code></pre></div>
+<h3 id="mini-project-spin-up-a-2-tier-app-with-docker-composeyml">Mini-Project: Spin Up a 2-Tier App with <code>docker-compose.yml</code></h3>
+<p>Create a safe local directory with a <code>docker-compose.yml</code> that connects an Nginx container to an internal Docker network, launch it with <code>docker compose up -d</code>, verify it works with <code>curl http://localhost:8080</code>, inspect its network with <code>docker network inspect</code>, and clean it up with <code>docker compose down</code>.</p>
+<h3 id="tryhackme-hands-on-rooms">TryHackMe Hands-On Rooms</h3>
+<ul>
+<li><a href="https://tryhackme.com/room/githappens" target="_blank" rel="noopener noreferrer">Git Happens</a> — Investigating an exposed <code>.git</code> repository and reading commit history</li>
+<li><a href="https://tryhackme.com/room/gitandcrumpets" target="_blank" rel="noopener noreferrer">Git and Crumpets</a> — Git workflow and repository security challenge</li>
+<li><a href="https://tryhackme.com/room/ultratech1" target="_blank" rel="noopener noreferrer">Ultratech</a> — Understanding Docker group/container privileges in a lab environment</li>
+<li><a href="https://tryhackme.com/room/kuberneteschalltdi2020" target="_blank" rel="noopener noreferrer">KubeCon / Kubernetes Challenge</a> — Intro to container orchestration concepts when you are ready</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Pushing <code>.env</code> Files or Cloud Keys to Public GitHub:</strong> Automated bots scan public GitHub commits continuously and steal exposed AWS/API keys in under 60 seconds. Always check <code>git status</code> and <code>git diff</code> before <code>git push</code>.</li>
+<li><strong>Adding Your User to the <code>docker</code> Group Without Knowing the Risk:</strong> On Linux, access to the Docker daemon (<code>docker</code> group) is effectively equivalent to <code>root</code> access on the host machine. Treat it with care.</li>
+<li><strong>Leaving Cloud Free-Tier Resources Running Unmonitored:</strong> If you create a test cloud account (AWS/Azure/GCP), set up a <strong>$5 billing alarm</strong> and MFA on day one so a forgotten VM or leaked key never generates a surprise bill.</li>
+<li><strong>Publishing Docker Images Built as <code>root</code> with Hardcoded Secrets:</strong> Baking passwords into <code>Dockerfile</code> <code>ENV</code> or <code>COPY</code> layers leaves them readable by anyone who pulls the image (<code>docker history</code>).</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Git &amp; GitHub Skills</strong></td>
+<td align="left">Interactive Git branching and PR practice</td>
+<td align="left"><a href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">skills.github.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Docker Official Docs (Get Started)</strong></td>
+<td align="left">Beginner-friendly container &amp; Compose walkthroughs</td>
+<td align="left"><a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener noreferrer">docs.docker.com/get-started</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Gitleaks / TruffleHog</strong></td>
+<td align="left">Scan Git repos safely for accidentally leaked secrets</td>
+<td align="left"><a href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">github.com/gitleaks/gitleaks</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Trivy</strong></td>
+<td align="left">Free vulnerability scanner for Docker images and IaC files</td>
+<td align="left"><a href="https://trivy.dev/" target="_blank" rel="noopener noreferrer">trivy.dev</a></td>
+</tr>
+<tr>
+<td align="left"><strong>flaws.cloud &amp; flaws2.cloud</strong></td>
+<td align="left">Free legal AWS security training scenarios in a browser</td>
+<td align="left"><a href="http://flaws.cloud/" target="_blank" rel="noopener noreferrer">flaws.cloud</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Next in Foundations:</strong> Learn how applications store and query data in <a href="databases-and-sql-foundations.html">Databases &amp; SQL Foundations</a>.</li>
+<li><strong>Defensive Path:</strong> Harden cloud accounts, containers, and CI/CD pipelines in <a href="cloud-and-infrastructure-hardening.html">Cloud &amp; Infrastructure Hardening</a> and <a href="appsec-and-devsecops.html">AppSec &amp; DevSecOps</a>.</li>
+<li><strong>Offensive Path:</strong> Learn how attackers exploit IAM misconfigurations, IMDS, and container breakouts in <a href="cloud-and-container-offensive.html">Cloud &amp; Container Offensive Security</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

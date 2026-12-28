@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity &amp; Access Management Defense | Cyber Mind Space</title>
+<meta name="description" content="Modern attackers rarely kick down the firewall door when they can simply log in with someone else's keys. Identity and Access Management (IAM) defense is...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/identity-and-access-management-defense.html">
+<meta property="og:title" content="Identity &amp; Access Management Defense">
+<meta property="og:description" content="Modern attackers rarely kick down the firewall door when they can simply log in with someone else's keys. Identity and Access Management (IAM) defense is...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Identity &amp; Access Management Defense</h1>
+<p><a href="../../index.html#/identity-and-access-management-defense">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Modern attackers rarely kick down the firewall door when they can simply <strong>log in with someone else&#39;s keys</strong>. Identity and Access Management (IAM) defense is the art of making sure every user, administrator, and service account only holds the exact keys they need—and that stolen credentials cannot silently walk straight to the crown jewels.</p>
+<p>Think of a secure building: a visitor badge should never open the server room, a janitor&#39;s key should not open the vault, and anyone trying to enter the vault at 3:00 AM from another country should be stopped for extra verification. In corporate networks, <strong>Active Directory (AD)</strong> and cloud identity providers (<strong>Microsoft Entra ID</strong>, <strong>Okta</strong>, <strong>AWS IAM</strong>) are that building&#39;s badge system. If an attacker compromises an unguarded helpdesk account or an overly permissive certificate template, they own the entire company. This roadmap teaches you how to lock down AD, Kerberos, NTLM, AD CS, and cloud identity using tiering, phishing-resistant MFA, Conditional Access, and defender-side graph auditing.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Before diving into IAM hardening, make sure you understand basic networking, Windows internals, and certificates:</p>
+<ul>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — DNS, LDAP, Kerberos ports (<code>88</code>), SMB (<code>445</code>), and how clients talk to Domain Controllers</li>
+<li><a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> — Windows accounts, SIDs, groups, services, and basic PowerShell</li>
+<li><a href="cryptography-and-pki.html">Cryptography &amp; PKI</a> — hashes vs. tickets, symmetric/asymmetric keys, and digital certificates (essential for AD CS)</li>
+<li><a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> — Principle of Least Privilege, Authentication vs. Authorization, and Defense in Depth</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>Follow these four phases in order. Do not skip directly to locking down production settings without understanding how authentication flows—breaking Kerberos or Conditional Access can lock out an entire organization.</p>
+<h3 id="phase-1-core-identity-architecture-tiering--privileged-access">Phase 1: Core Identity Architecture, Tiering &amp; Privileged Access</h3>
+<p>Understand who holds the keys, separate high-privilege accounts from daily browsing, and stop credential exposure on everyday laptops.</p>
+<ul>
+<li class="task">Map the difference between <strong>Authentication</strong> (proving who you are), <strong>Authorization</strong> (what you can touch), and <strong>Federation</strong> (SSO via SAML 2.0 / OIDC / OAuth 2.0)</li>
+<li class="task">Learn the <strong>Active Directory Tiering Model</strong> (Enterprise Access Model):<ul>
+<li><strong>Tier 0 (Control Plane)</strong>: Domain Controllers, AD CS, Entra Connect, PKI, Identity/SIEM admins — compromise of Tier 0 equals full domain takeover</li>
+<li><strong>Tier 1 (Server &amp; App Plane)</strong>: Member servers, databases, file shares, web servers</li>
+<li><strong>Tier 2 (User &amp; Workstation Plane)</strong>: Laptops, desktops, printers, standard user accounts</li>
+</ul>
+</li>
+<li class="task">Enforce <strong>Strict Tier Separation</strong>: Tier 0 accounts never log into Tier 1 or Tier 2 machines (which stops credential theft via LSASS/Mimikatz on compromised workstations)</li>
+<li class="task">Design <strong>Privileged Access Workstations (PAWs)</strong> — hardened, internet-restricted admin machines used exclusively for Tier 0/Tier 1 management</li>
+<li class="task">Separate daily-driver accounts (<code>alice@corp.com</code>) from admin accounts (<code>adm-alice@corp.com</code>) and eliminate shared admin logins</li>
+<li class="task">Inventory and manage <strong>Service Accounts</strong> (migrate legacy static-password service accounts to <strong>gMSA — Group Managed Service Accounts</strong>)</li>
+</ul>
+<p><strong>Done When:</strong> You can draw a clean diagram showing why a Domain Admin logging into a helpdesk workstation creates a lateral-movement path, and you have separated standard vs. admin accounts in your lab AD.</p>
+<h3 id="phase-2-hardening-kerberos-ntlm-ad-cs--cloud-identity">Phase 2: Hardening Kerberos, NTLM, AD CS &amp; Cloud Identity</h3>
+<p>Close the classic Windows and cloud identity abuse paths before attackers exploit them.</p>
+<ul>
+<li class="task">Audit and reduce <strong>NTLM</strong> usage (disable NTLMv1/LM completely; monitor NTLMv2 traffic via <code>Audit NTLM</code> GPOs before enforcing SMB signing and EPA — Extended Protection for Authentication)</li>
+<li class="task">Harden <strong>Kerberos</strong>:<ul>
+<li>Enable <strong>AES-256</strong> encryption and disable weak RC4/DES (<code>msDS-SupportedEncryptionTypes</code>) where legacy apps allow</li>
+<li>Add Tier 0 and sensitive admins to the <strong>Protected Users</strong> security group (blocks NTLM, DES/RC4, delegation, and credential caching)</li>
+<li>Audit and remove unnecessary <strong>Unconstrained Delegation</strong> and risky <strong>Constrained / RBCD</strong> permissions</li>
+<li>Prevent <strong>Kerberoasting</strong> by enforcing 25+ character random passwords or migrating service accounts to <strong>gMSA</strong></li>
+<li>Prevent <strong>AS-REP Roasting</strong> by ensuring <code>Do not require Kerberos preauthentication</code> is never set</li>
+</ul>
+</li>
+<li class="task">Lock down <strong>Active Directory Certificate Services (AD CS)</strong> against ESC1–ESC8 attacks:<ul>
+<li>Disable <code>ENROLLEE_SUPPLIES_SUBJECT</code> (<code>CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT</code>) on templates that allow authentication</li>
+<li>Require manager approval and authorized signatures on sensitive templates</li>
+<li>Enable <strong>EPA</strong> and require HTTPS on AD CS Web Enrollment (<code>/certsrv</code>) to block NTLM relay (ESC8)</li>
+</ul>
+</li>
+<li class="task">Deploy <strong>Phishing-Resistant MFA</strong> (<strong>FIDO2 / WebAuthn</strong> hardware keys or Windows Hello for Business) for all admins first, then all users—avoid SMS/voice MFA and push-fatigue traps</li>
+<li class="task">Configure <strong>Conditional Access</strong> policies (block legacy authentication protocols like IMAP/POP/Basic Auth, require compliant/managed devices for sensitive apps, enforce sign-in risk and impossible-travel controls)</li>
+</ul>
+<p><strong>Done When:</strong> Your lab Domain Controller enforces SMB signing, Protected Users is configured for admins, no accounts are AS-REP Roastable or running RC4-only Kerberos, and you can explain how FIDO2 defeats adversary-in-the-middle (AiTM) phishing proxies.</p>
+<h3 id="phase-3-defender-graph-auditing--continuous-monitoring">Phase 3: Defender Graph Auditing &amp; Continuous Monitoring</h3>
+<p>Think like an attacker before they arrive by mapping your own identity blast radius and alerting on suspicious identity behavior.</p>
+<ul>
+<li class="task">Run <strong>PingCastle</strong> (<code>--healthcheck</code>) against a lab Active Directory domain and interpret risk categories (Stale Objects, Privileged Accounts, Trusts, Anomalies)</li>
+<li class="task">Run <strong>SharpHound + BloodHound</strong> as a <em>defender</em> to find hidden attack paths (e.g., <code>GenericAll</code>, <code>WriteDacl</code>, <code>ForceChangePassword</code>, <code>DCSync</code> rights held by non-Tier-0 groups)</li>
+<li class="task">Audit <strong>Entra ID / Cloud IAM</strong> permissions (over-privileged Global Admins, stale app registrations/service principals with secret credentials, risky OAuth consent grants)</li>
+<li class="task">Configure identity alerting in your SIEM for high-signal events:<ul>
+<li><code>4624</code> / <code>4625</code> (logon spikes, unusual logon types)</li>
+<li><code>4768</code> / <code>4769</code> (Kerberos TGT/TGS requests — RC4 <code>0x17</code> anomalies for Kerberoasting)</li>
+<li><code>4662</code> (<code>DS-Replication-Get-Changes-All</code> from non-DCs = <strong>DCSync</strong> alert)</li>
+<li><code>4728</code> / <code>4732</code> / <code>4756</code> (additions to Domain Admins / Enterprise Admins / privileged groups)</li>
+<li><code>5136</code> (Active Directory object modification, e.g., AdminSDHolder or ACL backdoors)</li>
+</ul>
+</li>
+<li class="task">Practice incident identity containment: safe <strong>double <code>krbtgt</code> password reset</strong> (at least 10+ hours apart), revoking cloud refresh tokens, and disabling compromised accounts cleanly</li>
+</ul>
+<p><strong>Done When:</strong> You can run PingCastle and BloodHound in a lab AD, identify at least three dangerous ACL/delegation paths, fix them cleanly, and verify the attack paths disappear on re-scan.</p>
+<h3 id="phase-4-passwordless-and-non-human-identity">Phase 4: Passwordless and Non-Human Identity</h3>
+<p>Most new attacks steal a session or a machine credential instead of guessing a password.</p>
+<ul>
+<li class="task">Plan a <strong>passkey rollout</strong>: enrollment, lost devices, shared workstations, and account recovery. Recovery is usually the weakest step, so design it first</li>
+<li class="task">Inventory <strong>non-human identities</strong> (service accounts, API keys, OAuth apps, CI runners, AI agents), and give each one an owner, an expiry date, and the least access it needs</li>
+<li class="task">Apply <strong>just-in-time access</strong> for administrators and compare your design with <a href="https://csrc.nist.gov/pubs/sp/800/63/4/final" target="_blank" rel="noopener noreferrer">NIST SP 800-63-4</a></li>
+</ul>
+<p><strong>Portfolio Project:</strong> Build a lab with an open-source identity provider such as Keycloak: passkey sign-in, role-based access, timed admin access, and alerts for new OAuth grants. Document your recovery process.</p>
+<p><strong>Done When:</strong> You can remove one person or one service from every connected system within minutes, and prove that old sessions and tokens no longer work.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="1-defender-audit-checks-with-powershell-read-only-lab-checks">1. Defender Audit Checks with PowerShell (Read-Only Lab Checks)</h3>
+<p>Run these safe, read-only Active Directory PowerShell checks on a Domain Controller or management box with RSAT installed to spot common weaknesses before an attacker does:</p>
+<div class="code"><pre tabindex="0"><code># 1. Find users vulnerable to AS-REP Roasting (Kerberos Pre-Auth disabled)
+Get-ADUser -Filter {DoesNotRequirePreAuth -eq $true} -Properties DoesNotRequirePreAuth |
+  Select-Object Name, SamAccountName, Enabled
+
+# 2. Find Kerberoastable user accounts (non-krbtgt users with ServicePrincipalNames)
+Get-ADUser -Filter {ServicePrincipalName -ne &quot;$null&quot;} -Properties ServicePrincipalName, PasswordLastSet |
+  Where-Object {$_.SamAccountName -ne &quot;krbtgt&quot;} |
+  Select-Object Name, SamAccountName, PasswordLastSet, ServicePrincipalName
+
+# 3. Find computers configured for dangerous Unconstrained Kerberos Delegation (excluding DCs)
+Get-ADComputer -Filter {TrustedForDelegation -eq $true -and PrimaryGroupID -ne 516} |
+  Select-Object Name, DNSHostName
+
+# 4. Verify Protected Users group membership for Tier-0 admins
+Get-ADGroupMember -Identity &quot;Protected Users&quot; | Select-Object Name, SamAccountName</code></pre></div>
+<h3 id="2-detecting-kerberoasting--dcsync-in-logs">2. Detecting Kerberoasting &amp; DCSync in Logs</h3>
+<p>Look for these high-signal patterns when auditing Windows Security logs:</p>
+<ul>
+<li><strong>Kerberoasting Indicator</strong>: Event ID <code>4769</code> where <code>Ticket Encryption Type</code> is <code>0x17</code> (RC4-HMAC) requested by a workstation account against multiple service SPNs in a short window.</li>
+<li><strong>DCSync Indicator</strong>: Event ID <code>4662</code> with Object Type <code>{19195a5b-6da0-11d0-afd3-00c04fd930c9}</code> and Properties <code>{1131f6aa-9c07-11d1-f79f-00c04fc2dcd2}</code> or <code>{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}</code> where the Subject Account is <strong>not</strong> a Domain Controller (<code>DC$</code>) or Entra Connect server.</li>
+</ul>
+<h3 id="3-hands-on-labs-tryhackme--local-ad-lab">3. Hands-On Labs (TryHackMe &amp; Local AD Lab)</h3>
+<p>Build a local 2-VM Active Directory lab (1 Windows Server DC + 1 Windows 10/11 client) and use these TryHackMe rooms to see how attacks work so you can verify your defenses block them:</p>
+<ul>
+<li><a href="https://tryhackme.com/room/attacktivedirectory" target="_blank" rel="noopener noreferrer">Attacktive Directory</a> — Learn how AS-REP Roasting, Kerberoasting, and DCSync look so you know exactly what controls block them</li>
+<li><a href="https://tryhackme.com/room/vulnnetroasted" target="_blank" rel="noopener noreferrer">VulnNet: Roasted</a> — Understand SPN/AS-REP misconfigurations and weak service passwords</li>
+<li><a href="https://tryhackme.com/room/vulnnetactive" target="_blank" rel="noopener noreferrer">VulnNet: Active</a> — Practice spotting AD misconfigurations and privilege escalation paths</li>
+<li><a href="https://tryhackme.com/room/passwordsecurity" target="_blank" rel="noopener noreferrer">Password Security</a> — Password policies, entropy, and credential defense</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Putting Domain Admins in Local Administrators on workstations</strong>: The single fastest way to turn one phishing click on a laptop into total domain compromise. Never push Tier 0 groups into Tier 2 via GPO <code>Restricted Groups</code>.</li>
+<li><strong>Using push-notification MFA without number matching</strong>: Attackers bombard sleepy employees with 20 MFA prompts at 2:00 AM (&quot;MFA fatigue&quot;) until someone taps &quot;Approve.&quot; Use FIDO2 hardware keys or at minimum number-matching + app/location context.</li>
+<li><strong>Turning off NTLM or RC4 overnight without auditing</strong>: Legacy scanners, printers, or older Java/Linux integrations still quietly rely on NTLM or RC4. Always run in <strong>Audit Mode</strong> first, inspect logs, fix legacy apps, and then enforce.</li>
+<li><strong>Resetting <code>krbtgt</code> twice in 5 minutes</strong>: During a Golden Ticket incident, resetting <code>krbtgt</code> twice back-to-back breaks active Kerberos tickets across the domain. Wait at least <strong>10 hours</strong> (or &gt;1 TGT lifetime) between the first and second reset.</li>
+<li><strong>Ignoring AD CS because &quot;it&#39;s just the certificate server&quot;</strong>: AD CS issues certificates that authenticate directly to Kerberos (<code>PKINIT</code>). An unpatched ESC1/ESC8 template is equivalent to handing out Domain Admin passwords.</li>
+<li><strong>Letting OAuth app consents stay wide open in Entra ID / Google Workspace</strong>: Users clicking &quot;Accept&quot; on malicious third-party OAuth apps grants persistent API access to email and files without stealing a single password. Restrict user consent to verified apps and require admin approval.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>PingCastle</strong></td>
+<td align="left">Fast AD security health check &amp; scoring</td>
+<td align="left"><a href="https://www.pingcastle.com/" target="_blank" rel="noopener noreferrer">pingcastle.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>BloodHound (CE)</strong></td>
+<td align="left">Graph analysis of hidden AD &amp; Azure/Entra attack paths</td>
+<td align="left"><a href="https://github.com/SpecterOps/BloodHound" target="_blank" rel="noopener noreferrer">github.com/SpecterOps/BloodHound</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Locksmith</strong></td>
+<td align="left">Automated auditing and remediation guidance for AD CS ESC1–ESC13</td>
+<td align="left"><a href="https://github.com/jakehildreth/Locksmith" target="_blank" rel="noopener noreferrer">github.com/jakehildreth/Locksmith</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Purple Knight</strong></td>
+<td align="left">Free AD &amp; Entra ID posture assessment tool by Semperis</td>
+<td align="left"><a href="https://www.purple-knight.com/" target="_blank" rel="noopener noreferrer">purple-knight.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Microsoft Tiered Access Model</strong></td>
+<td align="left">Official architecture guide for Enterprise Access (Control/Management/Data planes)</td>
+<td align="left"><a href="https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model" target="_blank" rel="noopener noreferrer">learn.microsoft.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Maester</strong></td>
+<td align="left">PowerShell test framework to monitor Entra ID &amp; Conditional Access drift</td>
+<td align="left"><a href="https://maester.dev/" target="_blank" rel="noopener noreferrer">maester.dev</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li>Learn how attackers abuse AD so you can test your own hardening safely in <a href="active-directory-and-windows-attacks.html">Active Directory &amp; Windows Attacks</a></li>
+<li>Pair identity controls with endpoint telemetry (<code>4624</code>, <code>4662</code>, <code>4769</code>, Sysmon) in <a href="endpoint-security-edr-and-sysmon.html">Endpoint Security, EDR &amp; Sysmon</a></li>
+<li>Build centralized alerting rules for identity attacks in <a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a> and <a href="threat-hunting-and-detection-engineering.html">Threat Hunting &amp; Detection Engineering</a></li>
+</ul>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HackTheBox Roadmap | Cyber Mind Space</title>
+<meta name="description" content="Structured progression through Hack The Box (HTB)—from Starting Point and Easy/Medium/Hard/Insane machines to specialized tracks, Pro Labs, and HTB...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/hackthebox-roadmap.html">
+<meta property="og:title" content="HackTheBox Roadmap">
+<meta property="og:description" content="Structured progression through Hack The Box (HTB)—from Starting Point and Easy/Medium/Hard/Insane machines to specialized tracks, Pro Labs, and HTB...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>HackTheBox Roadmap</h1>
+<p><a href="../../index.html#/hackthebox-roadmap">Open this lesson with task ticks and the star map</a></p>
+<p>Structured progression through Hack The Box (HTB)—from Starting Point and Easy/Medium/Hard/Insane machines to specialized tracks, Pro Labs, and HTB Academy certifications (<code>CWES</code>, <code>CPTS</code>, <code>CAPE</code>).</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>TryHackMe guides you step-by-step with questions and hints. <strong>Hack The Box (HTB)</strong> drops you in front of a realistic target IP with zero clues and says: <em>&quot;Figure out what is running, find the chain of mistakes, get a user shell, and escalate to root or SYSTEM.&quot;</em></p>
+<p>At first, staring at a blank Nmap scan with no hints feels intimidating—that is completely normal. The secret to succeeding on HTB isn&#39;t memorizing secret tricks; it&#39;s building a <strong>repeatable methodology</strong>:</p>
+<ol>
+<li>Enumerate every port and web route thoroughly</li>
+<li>Take clean notes so you never forget what you already checked</li>
+<li>Chain small clues together (like an exposed config file -&gt; SSH/DB password -&gt; local sudo rule)</li>
+<li>Read writeups <em>only</em> after getting genuinely stuck for 45–60 minutes, then turn the new technique into a reusable note</li>
+</ol>
+<h2 id="before-you-start">Before you start</h2>
+<p>Jumping straight into Medium HTB boxes before knowing basic Linux, HTTP, and scanning leads to frustration. Knock out these basics first:</p>
+<ul>
+<li><a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> — Lab VPN setup, methodology mindset, and note-taking habits</li>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — OpenVPN routing, TCP/UDP ports, DNS/vhosts (<code>/etc/hosts</code>), and SMB/HTTP</li>
+<li><a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> — Bash/PowerShell fluency, permissions, and basic administration</li>
+<li><a href="reconnaissance-and-footprinting.html">Reconnaissance and Footprinting</a> — Clean <code>Nmap</code> + <code>ffuf</code> enumeration workflow</li>
+<li><a href="web-application-security.html">Web Application Security</a> &amp; <a href="privilege-escalation.html">Privilege Escalation</a> — Core foothold and local escalation skills</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-starting-point-and-easy-machines">Phase 1: Starting Point and Easy Machines</h3>
+<p>In Phase 1, you get comfortable connecting over OpenVPN, enumerating single services without step-by-step handholding, and solving Easy machines cleanly.</p>
+<ul>
+<li class="task">Complete <strong>Starting Point Tier 0</strong>: master HTB <code>OpenVPN</code> connectivity, basic service logins (<code>Telnet</code>, <code>FTP</code>, <code>SMB</code>, <code>Redis</code>, <code>MongoDB</code>), and foundational <code>Nmap</code> scanning</li>
+<li class="task">Complete <strong>Starting Point Tier 1</strong>: practice web login bypasses, default credentials, SMB share enumeration, NFS/Rsync, and basic SQL injection (<code>UNION</code> / auth bypass)</li>
+<li class="task">Complete <strong>Starting Point Tier 2</strong>: stabilize reverse shells, chain SSRF/XXE/LFI, and solve introductory Python/<code>sudo</code> and Windows service/token privilege escalations</li>
+<li class="task">Solve <strong>15–20 Easy Boxes</strong> using a strict checklist: full TCP scan (<code>nmap -p-</code>) + <code>-sC -sV</code>, web vhost/directory fuzzing (<code>ffuf</code>/<code>gobuster</code>), <code>searchsploit</code>, shell stabilization, and <code>linPEAS</code>/<code>winPEAS</code> triage</li>
+<li class="task">Practice core Easy box patterns: CMS flaws (WordPress, Joomla, Drupal), basic SQLi/LFI/RCE, SSH key reuse, <code>sudo -l</code> GTFOBins, and Windows <code>SeImpersonatePrivilege</code> / unquoted paths</li>
+</ul>
+<p><strong>Done When:</strong> You can connect to a brand-new Easy machine, enumerate it from scratch, capture both <code>user.txt</code> and <code>root.txt</code> with clean notes—and write a short walkthrough explaining every step—on at least 10 boxes without looking up a writeup first.</p>
+<h3 id="phase-2-medium-boxes-and-specialized-tracks">Phase 2: Medium Boxes and Specialized Tracks</h3>
+<p>In Phase 2, boxes stop giving you one-click CVEs. You learn to chain multiple findings across web apps, internal APIs, Active Directory, and custom binaries.</p>
+<ul>
+<li class="task">Solve <strong>20–25 Medium Boxes</strong> across Linux, Windows, and Active Directory</li>
+<li class="task">Master <strong>Web &amp; API chaining</strong>: multi-stage chains (SSRF -&gt; internal API -&gt; deserialization/SSTI, JWT tampering, GraphQL introspection, race conditions)</li>
+<li class="task">Deepen <strong>Linux internals</strong>: custom SUID/binary bugs, container breakouts (<code>docker.sock</code>, <code>lxd</code>), cron wildcard injection, Python library hijacking, and internal port forwarding (<code>chisel</code>/<code>ligolo-ng</code>)</li>
+<li class="task">Build <strong>Windows &amp; Active Directory proficiency</strong>: Kerberoasting, AS-REP Roasting, BloodHound ACL pathing, WinRM/WMI lateral movement, and DPAPI/credential extraction</li>
+<li class="task">Work through <strong>Specialized HTB Tracks</strong>:<ul>
+<li><strong>Active Directory Track:</strong> <code>Responder</code> + <code>ntlmrelayx</code>, BloodHound ACL abuse (<code>GenericAll</code>, <code>WriteDacl</code>, <code>ForceChangePassword</code>), Kerberos delegation (<code>Constrained</code>, <code>RBCD</code>), and ADCS (<code>ESC1</code>/<code>ESC8</code>)</li>
+<li><strong>Web Security Track:</strong> Custom WAF bypasses, blind SQLi scripts in Python, prototype pollution, and HTTP request smuggling</li>
+<li><strong>Reversing &amp; Pwn Track:</strong> ELF/PE static analysis (<code>Ghidra</code>), <code>pwntools</code> scripts, <code>ret2libc</code>/ROP chains, and format string exploits</li>
+</ul>
+</li>
+</ul>
+<p><strong>Done When:</strong> You can solve Medium Active Directory and multi-step Web boxes reliably, script a blind SQLi or custom exploit in Python when needed, and pivot through a DMZ host using <code>ligolo-ng</code> or <code>chisel</code>.</p>
+<h3 id="phase-3-hardinsane-boxes-pro-labs-and-certifications">Phase 3: Hard/Insane Boxes, Pro Labs, and Certifications</h3>
+<p>In Phase 3, you simulate full enterprise engagements, audit real source code, and prepare for practical hands-on certifications.</p>
+<ul>
+<li class="task">Solve <strong>10–15 Hard &amp; Insane Machines</strong>: DMZ web host -&gt; pivot via <code>ligolo-ng</code> -&gt; exploit internal CI/database server -&gt; cross AD forest trusts; audit custom source code (Go, Rust, Node.js, C/C++); and exploit binaries with ASLR/PIE/NX or EDR/AMSI-constrained Windows hosts</li>
+<li class="task">Progress through <strong>HTB Pro Labs</strong> in order:<ol>
+<li><strong>Dante (Beginner/Intermediate):</strong> Multi-subnet pivoting, web exploitation, buffer overflows, and intro AD</li>
+<li><strong>Zephyr (Intermediate):</strong> Enterprise AD, Kerberos delegation, ACL chains, MSSQL pivoting, and multi-domain trusts</li>
+<li><strong>Offshore / RastaLabs (Intermediate/Advanced):</strong> Corporate AD with AV/EDR evasion, C2 tradecraft, AppLocker bypasses, and lateral movement</li>
+<li><strong>Cybernetics / APTlabs (Advanced):</strong> Full adversary emulation, multi-forest compromise, custom binary/exploit dev, and hardened defender-style environments</li>
+</ol>
+</li>
+<li class="task">Target <strong>HTB Academy Certifications</strong> aligned to your goal:<ul>
+<li><strong>CWES (Certified Web Exploitation Specialist, called CBBH until October 2025):</strong> Web enumeration, OWASP flaws, API testing, and chain exploitation</li>
+<li><strong>CPTS (Certified Penetration Testing Specialist):</strong> Full black-box network + web + Active Directory pentest + professional executive/technical report</li>
+<li><strong>CAPE (Certified Active Directory Pentesting Expert):</strong> Advanced AD internals, forest trusts, ADCS, and defense evasion</li>
+</ul>
+</li>
+</ul>
+<p><strong>Done When:</strong> You have completed at least one multi-subnet Pro Lab (like <code>Dante</code> or <code>Zephyr</code>) with complete Obsidian/SysReptor notes and can write a full client-ready pentest report covering every foothold, pivot, and remediation.</p>
+<h3 id="phase-4-from-boxes-to-client-work">Phase 4: From Boxes to Client Work</h3>
+<p>Labs give you a flag. Clients give you a scope, a deadline, and a network that must stay online.</p>
+<ul>
+<li class="task">Run a Pro Lab like a <strong>real engagement</strong>: written scope, daily notes, an evidence folder, and a fixed end date</li>
+<li class="task">Solve machines <strong>without hints or writeups</strong> under a time limit, then compare your path with the official one</li>
+<li class="task">Read the <strong>defensive side</strong>: use Sherlocks to see what your attacks look like in logs</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Write a complete client report for a retired machine or a finished lab, following the platform&#39;s rules on sharing. Include an executive summary, findings, evidence, and fixes.</p>
+<p><strong>Done When:</strong> A working tester or an experienced peer reviews your report and says they would send it to a client after small edits only.</p>
+<h2 id="practice">Practice</h2>
+<p>Treat every HTB machine like a mini real-world pentest so your habits scale:</p>
+<ol>
+<li><strong>Maintain a consistent box template:</strong> Keep an Obsidian/Markdown note per machine (<code>nmap</code>, <code>web</code>, <code>creds</code>, <code>foothold</code>, <code>privesc</code>, <code>lessons learned</code>).</li>
+<li><strong>Use the 45-minute rule:</strong> If you are genuinely stuck for 45 minutes with zero new hypotheses, check a small nudge on the HTB forum/Discord—never bang your head on a single rabbit hole for 6 hours, and never copy-paste a full exploit without understanding why it worked.</li>
+<li><strong>Add hostnames to <code>/etc/hosts</code> immediately:</strong> Whenever a web redirect or Nmap TLS cert shows a domain like <code>app.target.htb</code>, map it in <code>/etc/hosts</code> and fuzz subdomains/vhosts right away.</li>
+<li><strong>Always practice on TryHackMe bridge rooms if a topic feels brand new:</strong> Guided rooms teach the concept fast; HTB tests whether you can spot it unguided.</li>
+</ol>
+<h3 id="practical-box-startup-playbook">Practical Box Startup Playbook</h3>
+<div class="code"><pre tabindex="0"><code># 1. Create a structured workspace for the box
+mkdir -p ~/htb/&lt;boxname&gt;/{nmap,web,loot,exploits} &amp;&amp; cd ~/htb/&lt;boxname&gt;
+
+# 2. Fast full-port discovery + targeted service/script scan
+nmap -p- --min-rate 3000 -T4 10.10.11.X -oN nmap/all_ports.txt
+PORTS=$(grep -oP '^\d+(?=/tcp\s+open)' nmap/all_ports.txt | tr '\n' ',' | sed 's/,$//')
+nmap -sC -sV -p&quot;$PORTS&quot; 10.10.11.X -oA nmap/detailed
+
+# 3. Map hostname in /etc/hosts and fuzz directories + vhosts
+echo &quot;10.10.11.X target.htb&quot; | sudo tee -a /etc/hosts
+ffuf -u http://target.htb/FUZZ -w /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt -mc 200,301,302,403 -o web/dirs.json
+ffuf -u http://target.htb/ -H &quot;Host: FUZZ.target.htb&quot; -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -fs &lt;BASELINE_SIZE&gt;</code></pre></div>
+<h3 id="hands-on-practice-tryhackme-bridge-rooms">Hands-On Practice: TryHackMe Bridge Rooms</h3>
+<p>Use these TryHackMe Easy, Medium, and Hard CTF rooms from the <a href="tryhackme-roadmap.html">TryHackMe Rooms Roadmap</a> as stepping stones alongside HTB boxes:</p>
+<h4 id="beginner-bridge-easy-ctfs">Beginner Bridge (Easy CTFs)</h4>
+<ul>
+<li><a href="https://tryhackme.com/room/basicpentestingjt" target="_blank" rel="noopener noreferrer">Basic Pentesting</a>, <a href="https://tryhackme.com/room/rrootme" target="_blank" rel="noopener noreferrer">RootMe</a>, <a href="https://tryhackme.com/room/easyctf" target="_blank" rel="noopener noreferrer">Simple CTF</a>, <a href="https://tryhackme.com/room/kenobi" target="_blank" rel="noopener noreferrer">Kenobi</a>, <a href="https://tryhackme.com/room/ignite" target="_blank" rel="noopener noreferrer">Ignite</a>, <a href="https://tryhackme.com/room/lazyadmin" target="_blank" rel="noopener noreferrer">LazyAdmin</a>, <a href="https://tryhackme.com/room/blue" target="_blank" rel="noopener noreferrer">Blue</a>, <a href="https://tryhackme.com/room/ice" target="_blank" rel="noopener noreferrer">Ice</a>, <a href="https://tryhackme.com/room/blaster" target="_blank" rel="noopener noreferrer">Blaster</a>, <a href="https://tryhackme.com/room/overpass" target="_blank" rel="noopener noreferrer">Overpass</a>, <a href="https://tryhackme.com/room/startup" target="_blank" rel="noopener noreferrer">Startup</a>, <a href="https://tryhackme.com/room/vulnnetinternal" target="_blank" rel="noopener noreferrer">VulnNet: Internal</a></li>
+</ul>
+<h4 id="intermediate-bridge-medium-ctfs">Intermediate Bridge (Medium CTFs)</h4>
+<ul>
+<li><a href="https://tryhackme.com/room/mrrobot" target="_blank" rel="noopener noreferrer">Mr Robot CTF</a>, <a href="https://tryhackme.com/room/boilerctf2" target="_blank" rel="noopener noreferrer">Boiler CTF</a>, <a href="https://tryhackme.com/room/wonderland" target="_blank" rel="noopener noreferrer">Wonderland</a>, <a href="https://tryhackme.com/room/dogcat" target="_blank" rel="noopener noreferrer">Dogcat</a>, <a href="https://tryhackme.com/room/relevant" target="_blank" rel="noopener noreferrer">Relevant</a>, <a href="https://tryhackme.com/room/watcher" target="_blank" rel="noopener noreferrer">Watcher</a>, <a href="https://tryhackme.com/room/marketplace" target="_blank" rel="noopener noreferrer">Marketplace</a>, <a href="https://tryhackme.com/room/bookstoreoc" target="_blank" rel="noopener noreferrer">Bookstore</a>, <a href="https://tryhackme.com/room/sqhell" target="_blank" rel="noopener noreferrer">SQHell</a>, <a href="https://tryhackme.com/room/thegreatescape" target="_blank" rel="noopener noreferrer">The Great Escape</a>, <a href="https://tryhackme.com/room/fortress" target="_blank" rel="noopener noreferrer">Fortress</a></li>
+</ul>
+<h4 id="advanced-bridge-hard-ctfs">Advanced Bridge (Hard CTFs)</h4>
+<ul>
+<li><a href="https://tryhackme.com/room/brainpan" target="_blank" rel="noopener noreferrer">Brainpan 1</a>, <a href="https://tryhackme.com/room/dailybugle" target="_blank" rel="noopener noreferrer">Daily Bugle</a>, <a href="https://tryhackme.com/room/retro" target="_blank" rel="noopener noreferrer">Retro</a>, <a href="https://tryhackme.com/room/borderlands" target="_blank" rel="noopener noreferrer">Borderlands</a>, <a href="https://tryhackme.com/room/internal" target="_blank" rel="noopener noreferrer">Internal</a>, <a href="https://tryhackme.com/room/ironcorp" target="_blank" rel="noopener noreferrer">Iron Corp</a>, <a href="https://tryhackme.com/room/yearofthedog" target="_blank" rel="noopener noreferrer">Year of the Dog</a>, <a href="https://tryhackme.com/room/yearoftheowl" target="_blank" rel="noopener noreferrer">Year of the Owl</a>, <a href="https://tryhackme.com/room/enterprize" target="_blank" rel="noopener noreferrer">EnterPrize</a>, <a href="https://tryhackme.com/room/ra" target="_blank" rel="noopener noreferrer">Ra</a></li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Only attack machines inside your active HTB VPN lab (<code>10.10.x.x</code> / <code>10.129.x.x</code>) or authorized platforms:</strong> Never point HTB scripts or scanners at public IPs or non-lab domains. Also follow HTB&#39;s platform rules: never spoil active machines publicly or attack HTB infrastructure itself.</li>
+<li><strong>Don&#39;t rely on Metasploit <code>auto-exploit</code> or full writeups to &quot;clear&quot; boxes:</strong> Clicking through a walkthrough to grab a flag teaches zero problem-solving. If you used a writeup, reset the box a week later and solve it completely from your own notes.</li>
+<li><strong>Don&#39;t forget to stabilize your reverse shell:</strong> Running commands in a raw <code>nc</code> shell where <code>Ctrl+C</code> kills your session and <code>sudo</code> won&#39;t accept input wastes huge amounts of time.</li>
+<li><strong>Don&#39;t tunnel blindly on a single rabbit hole:</strong> If you have spent 30 minutes fuzzing one web form with zero changes in response, step back and check the other open ports or vhosts you skipped.</li>
+<li><strong>Don&#39;t skip cleaning up <code>/etc/hosts</code> or VPN routes between targets:</strong> Old <code>/etc/hosts</code> entries pointing to recycled IPs cause mysterious web errors on your next box.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<ul>
+<li><strong>Platforms:</strong> <a href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer">Hack The Box</a>, <a href="https://academy.hackthebox.com/" target="_blank" rel="noopener noreferrer">HTB Academy</a>, <a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a></li>
+<li><strong>Enumeration &amp; Wordlists:</strong> <a href="https://github.com/danielmiessler/SecLists" target="_blank" rel="noopener noreferrer">SecLists</a>, <a href="https://github.com/ffuf/ffuf" target="_blank" rel="noopener noreferrer">ffuf</a>, <a href="https://github.com/Pennyw0rth/NetExec" target="_blank" rel="noopener noreferrer">NetExec</a>, <a href="https://github.com/carlospolop/PEASS-ng" target="_blank" rel="noopener noreferrer">PEASS-ng</a></li>
+<li><strong>Pivoting &amp; Exploitation:</strong> <a href="https://github.com/nicocha30/ligolo-ng" target="_blank" rel="noopener noreferrer">ligolo-ng</a>, <a href="https://github.com/jpillora/chisel" target="_blank" rel="noopener noreferrer">chisel</a>, <a href="https://github.com/fortra/impacket" target="_blank" rel="noopener noreferrer">Impacket</a>, <a href="https://github.com/Gallopsled/pwntools" target="_blank" rel="noopener noreferrer">Pwntools</a></li>
+<li><strong>Note-Taking &amp; Reporting:</strong> <a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian</a>, <a href="https://github.com/Syslifters/sysreptor" target="_blank" rel="noopener noreferrer">SysReptor</a>, <a href="https://highon.coffee/blog/penetration-testing-tools-cheat-sheet/" target="_blank" rel="noopener noreferrer">HighOn.Coffee Pentest Cheat Sheet</a></li>
+</ul>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Sharpen Each Domain Behind HTB Boxes:</strong><ul>
+<li><a href="web-application-security.html">Web Application Security</a> &amp; <a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a> for web footholds</li>
+<li><a href="privilege-escalation.html">Privilege Escalation</a> for turning user flags into <code>root</code>/<code>SYSTEM</code></li>
+<li><a href="active-directory-and-windows-attacks.html">Active Directory and Windows Attacks</a> &amp; <a href="network-pentesting-and-pivoting.html">Network Pentesting and Pivoting</a> for AD &amp; Pro Labs</li>
+<li><a href="pentest-reporting-and-client-communication.html">Pentest Reporting and Client Communication</a> for CPTS-style reporting</li>
+</ul>
+</li>
+<li><strong>Cross-Links:</strong> <a href="offensive-security.html">Offensive Security Index</a> · <a href="osint-roadmap.html">OSINT Roadmap</a> · <a href="android-hacking.html">Android Hacking Guide</a> · <a href="tryhackme-roadmap.html">TryHackMe Rooms Roadmap</a></li>
+</ul>
+
+</main>
+</body>
+</html>

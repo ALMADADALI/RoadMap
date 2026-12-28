@@ -22,11 +22,11 @@ You do not need to memorize thousands of payloads. You need to understand how th
 
 We built a small, unsafe login page on our own computer. We typed `' OR 1=1 --` as the user name and a wrong password.
 
-![Practice login page with a quote and OR 1=1 typed as the user name](../images/sql-injection-login.png)
+![Practice login page with a quote and OR 1=1 typed as the user name](../images/sql-injection-login.webp)
 
 The app signed us in as `admin`. The box shows the exact query that the database ran.
 
-![The app answers Signed in as admin and shows the changed SQL query](../images/sql-injection-result.png)
+![The app answers Signed in as admin and shows the changed SQL query](../images/sql-injection-result.webp)
 
 The fix is to use **prepared statements**. They keep typed text separate from the SQL command. Only try this on apps you own or are allowed to test.
 

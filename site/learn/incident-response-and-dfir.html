@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Response &amp; DFIR | Cyber Mind Space</title>
+<meta name="description" content="When prevention fails, Digital Forensics and Incident Response (DFIR) answers four urgent questions: how did they get in, what did they touch, are they...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/incident-response-and-dfir.html">
+<meta property="og:title" content="Incident Response &amp; DFIR">
+<meta property="og:description" content="When prevention fails, Digital Forensics and Incident Response (DFIR) answers four urgent questions: how did they get in, what did they touch, are they...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Incident Response &amp; DFIR</h1>
+<p><a href="../../index.html#/incident-response-and-dfir">Open this lesson with task ticks and the star map</a></p>
+<p>When prevention fails, Digital Forensics and Incident Response (DFIR) answers four urgent questions: <strong>how did they get in, what did they touch, are they still here, and how do we kick them out without destroying evidence or breaking the business?</strong> This playbook covers the PICERL response lifecycle, Windows/Linux host artifacts, Volatility 3 memory forensics, super-timelines, and ransomware containment.</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>If a SIEM alert is a smoke detector going off, <strong>Incident Response (IR)</strong> is the fire crew arriving on scene, and <strong>Digital Forensics (DF)</strong> is the investigator figuring out where the fire started and whether arson is still smoldering in the walls.</p>
+<p>In real life, attackers don&#39;t leave a neat confession file. They clear logs, run tools only in memory (RAM), or hide inside legitimate Windows services. DFIR teaches you how operating systems accidentally keep footprints anyway—every launched program leaves a Prefetch trace, every USB stick writes to the Registry, every deleted file leaves metadata in <code>$MFT</code>, and every hidden payload still sits unencrypted in RAM while the machine is powered on.</p>
+<p>Your job as a responder is to <strong>preserve fragile evidence first</strong>, reconstruct the true timeline in UTC, contain the attacker cleanly, and verify the environment is actually clean before turning business systems back on.</p>
+<p><span class="figure diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" aria-label="The six steps of incident response in a loop: prepare, identify, contain, eradicate, recover, and learn. Lessons go back into preparation."><rect class="b" x="16" y="16" width="200" height="88" rx="6"/><text class="h" x="116.0" y="55.5" text-anchor="middle">1  Prepare</text><text class="s" x="116.0" y="75.5" text-anchor="middle">Plans, logs, contacts</text><rect class="b" x="16" y="152" width="200" height="88" rx="6"/><text class="h" x="116.0" y="191.5" text-anchor="middle">2  Identify</text><text class="s" x="116.0" y="211.5" text-anchor="middle">Is it real? How far?</text><rect class="kb" x="16" y="288" width="200" height="88" rx="6"/><text class="kt" x="116.0" y="327.5" text-anchor="middle">3  Contain</text><text class="s" x="116.0" y="347.5" text-anchor="middle">Stop the spread</text><rect class="b" x="264" y="288" width="200" height="88" rx="6"/><text class="h" x="364.0" y="327.5" text-anchor="middle">4  Eradicate</text><text class="s" x="364.0" y="347.5" text-anchor="middle">Remove the attacker</text><rect class="b" x="264" y="152" width="200" height="88" rx="6"/><text class="h" x="364.0" y="191.5" text-anchor="middle">5  Recover</text><text class="s" x="364.0" y="211.5" text-anchor="middle">Restore and watch</text><rect class="b" x="264" y="16" width="200" height="88" rx="6"/><text class="h" x="364.0" y="55.5" text-anchor="middle">6  Learn</text><text class="s" x="364.0" y="75.5" text-anchor="middle">Fix the cause</text><path class="l" d="M116 104L116 148"/><path class="a" d="M116.0 148.0L120.3 139.0L111.7 139.0Z"/><path class="l" d="M116 240L116 284"/><path class="a" d="M116.0 284.0L120.3 275.0L111.7 275.0Z"/><path class="l" d="M216 332L260 332"/><path class="a" d="M260.0 332.0L251.0 327.7L251.0 336.3Z"/><path class="l" d="M364 288L364 244"/><path class="a" d="M364.0 244.0L359.7 253.0L368.3 253.0Z"/><path class="l" d="M364 152L364 108"/><path class="a" d="M364.0 108.0L359.7 117.0L368.3 117.0Z"/><path class="l" d="M264 60L220 60"/><path class="a" d="M220.0 60.0L229.0 64.3L229.0 55.7Z"/></svg></span></p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Build these fundamentals before digging into memory dumps and forensic artifacts:</p>
+<ul>
+<li><a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> — Understand processes, DLLs, the Windows Registry, NTFS, systemd/cron, and <code>/proc</code>.</li>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — Read sockets, SMB shares, RDP sessions, and DNS behavior accurately.</li>
+<li><a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a> — Know how initial alerts are triaged and which logs exist centrally before touching an endpoint.</li>
+<li><a href="programming-and-scripting.html">Programming &amp; Scripting</a> — Parse CSV timelines and automate artifact extraction cleanly.</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>Follow these four phases from disciplined evidence handling, through OS artifact recovery, to memory forensics and full-scale ransomware containment.</p>
+<h3 id="phase-1-picerl-ir-lifecycle--evidence-handling">Phase 1: PICERL IR Lifecycle &amp; Evidence Handling</h3>
+<p>In plain English, panicking during a breach makes things worse—rebooting a server wipes RAM, and wiping a laptop destroys how the attacker got in. Phase 1 gives you a calm, repeatable script to follow under pressure.</p>
+<h4 id="nist--sans-picerl-phases">NIST / SANS PICERL Phases</h4>
+<ol>
+<li><strong>Preparation</strong>: Build jump bags, pre-test forensic collection scripts (KAPE / Velociraptor), centralize logs, set up out-of-band chat (never discuss IR on potentially compromised company email/Teams), verify offline immutable backups, and get written containment authority in advance.</li>
+<li><strong>Identification</strong>: Confirm it is a real incident, find <strong>Patient Zero</strong> (first compromised host/account), assign an Incident Commander, and start a timestamped <strong>Master Evidence Log in UTC only</strong>.</li>
+<li><strong>Containment</strong>:<ul>
+<li><em>Short-term</em>: Network-isolate affected hosts via EDR or firewall/VLAN—<strong>do not power off or reboot</strong> a running system before capturing volatile memory.</li>
+<li><em>Long-term</em>: Disable compromised accounts, revoke active cloud/SSO refresh tokens (<code>Revoke-MgUserSignInSession</code>), sinkhole/block C2 domains, and lock down lateral paths (RDP/SMB/WinRM).</li>
+</ul>
+</li>
+<li><strong>Eradication</strong>: Remove webshells, rogue services, scheduled tasks, WMI subscriptions, and backdoor accounts; patch the initial entry bug; rotate credentials (including a <strong>double <code>krbtgt</code> reset</strong> spaced 10+ hours apart if Active Directory Tier-0 was breached).</li>
+<li><strong>Recovery</strong>: Rebuild compromised hosts from known-good golden images, restore verified clean backups, reconnect in stages, and watch closely for re-infection.</li>
+<li><strong>Lessons Learned</strong>: Hold a blameless post-incident review within 7 days, close the blind spots you discovered, and update playbooks.</li>
+</ol>
+<h4 id="order-of-volatility-rfc-3227">Order of Volatility (RFC 3227)</h4>
+<p>Always collect what disappears fastest first:</p>
+<ol>
+<li>CPU registers / cache -&gt; <strong>RAM (Memory dump)</strong> -&gt; Running network connections, ARP/routing tables, logged-on users -&gt; Temporary files (<code>/tmp</code>) -&gt; <strong>Disk image (<code>E01</code> / <code>dd</code>)</strong> -&gt; Remote logs and offline backups.</li>
+<li>Generate a <code>SHA-256</code> hash immediately at collection, record chain of custody, and <strong>analyze only verified copies</strong>—never work directly on original evidence.</li>
+</ol>
+<h4 id="phase-1-checklist">Phase 1 Checklist</h4>
+<ul>
+<li class="task">List all 6 PICERL phases and name one concrete action you take in each.</li>
+<li class="task">Explain why you network-isolate a compromised server instead of pulling its power plug.</li>
+<li class="task">Practice hashing and mounting a forensic image read-only in a lab VM.</li>
+<li class="task">Understand why a single <code>krbtgt</code> reset is not enough after Domain Admin compromise (previous + current key history).</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can walk through a mock breach scenario from initial phone call to post-incident review, collecting volatile RAM before disk and maintaining an unbroken UTC evidence log.</p>
+</blockquote>
+<h3 id="phase-2-windows--linux-host-forensics">Phase 2: Windows &amp; Linux Host Forensics</h3>
+<p>In plain English, operating systems are notorious gossips. Even if an attacker clears Event Logs or deletes their malware <code>.exe</code>, dozens of other OS subsystems quietly remember what ran, when, and from what folder.</p>
+<h4 id="high-value-windows-artifacts">High-Value Windows Artifacts</h4>
+<ul>
+<li><strong>Event Logs (<code>.evtx</code>)</strong>:<ul>
+<li><code>Security.evtx</code>: <code>4624</code>/<code>4625</code> (logons—watch Logon Type <code>3</code> network/PsExec and <code>10</code> RDP), <code>4648</code> (<code>runas</code> / explicit credentials), <code>4672</code> (admin privs assigned), <code>4688</code> (process creation), <code>4720</code>/<code>4732</code> (new user / local group add).</li>
+<li><code>System.evtx</code>: <code>7045</code> (new Windows service installed—classic PsExec/Cobalt Strike lateral movement signature).</li>
+<li><code>Sysmon/Operational.evtx</code>: Process tree (<code>1</code>), Network (<code>3</code>), DLL load (<code>7</code>), Remote thread (<code>8</code>), LSASS access (<code>10</code>), FileCreate (<code>11</code>), Registry (<code>12–14</code>), DNS (<code>22</code>).</li>
+<li><code>PowerShell/Operational.evtx</code> (<code>4104</code>), <code>TaskScheduler/Operational.evtx</code>, <code>TerminalServices-LocalSessionManager/Operational.evtx</code> (<code>21</code>, <code>24</code>, <code>25</code>).</li>
+</ul>
+</li>
+<li><strong>Evidence of Execution</strong> (proves a binary ran even if deleted):<ul>
+<li><strong>Prefetch</strong> (<code>C:\Windows\Prefetch\*.pf</code>): Up to last 8 run timestamps + run count + loaded files/DLLs.</li>
+<li><strong>Amcache (<code>Amcache.hve</code>) &amp; Shimcache (<code>AppCompatCache</code>)</strong>: Tracks executables seen or executed on the system (note: Shimcache records presence/execution hints, not always proof of execution by itself).</li>
+<li><strong>BAM / DAM</strong> &amp; <strong>UserAssist</strong> (ROT-13 encoded GUI launches) &amp; <strong>SRUM (<code>SRUDB.dat</code>)</strong> (network bytes sent/received per executable—great for spotting exfiltration).</li>
+</ul>
+</li>
+<li><strong>File System &amp; Persistence</strong>:<ul>
+<li><strong><code>$MFT</code> &amp; <code>$UsnJrnl</code></strong>: Compare <code>$STANDARD_INFORMATION</code> timestamps against <code>$FILE_NAME</code> timestamps to catch <strong>timestomping</strong> (attackers backdating files to blend in with <code>System32</code>).</li>
+<li><strong><code>LNK</code> files, Jump Lists, Shellbags</strong>: Show folders and files an interactive user opened (even on mounted USBs or network shares).</li>
+<li><strong>Persistence locations</strong>: <code>Run</code>/<code>RunOnce</code> keys, Services, Scheduled Tasks, WMI Event Subscriptions, Startup folders.</li>
+</ul>
+</li>
+</ul>
+<h4 id="high-value-linux-artifacts">High-Value Linux Artifacts</h4>
+<ul>
+<li><strong>Logs</strong>: <code>/var/log/auth.log</code> or <code>/var/log/secure</code> (SSH/sudo), <code>wtmp</code> (<code>last</code>), <code>btmp</code> (<code>lastb</code> failed logins), <code>lastlog</code>, <code>/var/log/audit/audit.log</code>, web server access logs (<code>/var/log/nginx/</code>, <code>/var/log/apache2/</code>).</li>
+<li><strong>Persistence</strong>: <code>/etc/crontab</code>, <code>/var/spool/cron/crontabs/</code>, <code>/etc/systemd/system/*.service</code>, <code>~/.ssh/authorized_keys</code>, <code>/etc/ld.so.preload</code> (userland rootkit hooking), <code>~/.bashrc</code> / <code>/etc/profile</code>.</li>
+<li><strong>Live Volatile State</strong>: <code>ps auxf</code>, <code>/proc/&lt;pid&gt;/exe</code> (you can copy a running deleted binary right out of <code>/proc/&lt;pid&gt;/exe</code>!), <code>/proc/&lt;pid&gt;/cmdline</code>, <code>ss -tulnp</code>, <code>lsof -i</code>.</li>
+</ul>
+<h4 id="phase-2-checklist">Phase 2 Checklist</h4>
+<ul>
+<li class="task">Explain how comparing <code>$STANDARD_INFORMATION</code> vs <code>$FILE_NAME</code> catches timestomping.</li>
+<li class="task">Name 4 Windows artifacts that prove a program existed or executed even after <code>del malware.exe</code>.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/investigatingwindows" target="_blank" rel="noopener noreferrer">Investigating Windows</a>, <a href="https://tryhackme.com/room/investigatingwindows2" target="_blank" rel="noopener noreferrer">Investigating Windows 2.0</a>, and <a href="https://tryhackme.com/room/investigatingwindows3" target="_blank" rel="noopener noreferrer">Investigating Windows 3.x</a>.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/linuxserverforensics" target="_blank" rel="noopener noreferrer">Linux Server Forensics</a> to trace a real Apache/Linux compromise end to end.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> Given a forensic triage package (<code>.evtx</code>, <code>.pf</code>, <code>$MFT</code>, Registry hives) or a compromised Linux disk image, you can identify the entry vector, persistence mechanism, and deleted attacker tools within 30 minutes.</p>
+</blockquote>
+<h3 id="phase-3-memory-forensics-disk-timelines--ransomware-containment">Phase 3: Memory Forensics, Disk Timelines &amp; Ransomware Containment</h3>
+<p>In plain English, disk artifacts tell you what touched the hard drive, <strong>RAM</strong> tells you what was actively alive in the computer&#39;s brain at the moment of capture, and <strong>super-timelines</strong> stitch every clue into one chronological movie.</p>
+<h4 id="memory-forensics-with-volatility-3">Memory Forensics with Volatility 3</h4>
+<p>RAM captures decrypted payloads, injected shellcode, hidden/unlinked processes, active network sockets, command histories, and cached plaintext/NTLM material:</p>
+<ul>
+<li>Look for <strong>process hollowing &amp; DLL injection</strong>: executable memory marked <code>PAGE_EXECUTE_READWRITE</code> (<code>RWX</code>) containing an <code>MZ</code> header in <code>windows.malfind</code>, <code>svchost.exe</code> whose parent is <em>not</em> <code>services.exe</code>, or processes running out of <code>C:\Users\Public\</code> or <code>%TEMP%</code>.</li>
+</ul>
+<h4 id="disk--super-timeline-analysis">Disk &amp; Super-Timeline Analysis</h4>
+<ul>
+<li><strong>Autopsy / The Sleuth Kit</strong>: Carve deleted files, search keywords across unallocated space, filter known-good OS files (NSRL), and inspect browser/email/USB artifacts.</li>
+<li><strong>Eric Zimmerman Tools</strong> (fast Windows CLI parsers): <code>MFTECmd</code> (<code>$MFT</code>), <code>EvtxECmd</code> (<code>.evtx</code>), <code>PECmd</code> (Prefetch), <code>RECmd</code> (Registry), <code>AppCompatCacheParser</code>, viewed in <code>Timeline Explorer</code>.</li>
+<li><strong>Plaso (<code>log2timeline</code> / <code>psort</code>) + Timesketch</strong>: Combine <code>$MFT</code>, EVTX, Registry, Prefetch, browser history, and Linux logs into one unified UTC super-timeline so you can read attacker dwell time minute-by-minute.</li>
+</ul>
+<h4 id="ransomware-containment--triage-playbook">Ransomware Containment &amp; Triage Playbook</h4>
+<ol>
+<li><strong>Isolate immediately</strong>: Cut SMB/RDP lateral movement, disable compromised VPN/domain accounts, and isolate hypervisor management (ESXi/vCenter) interfaces.</li>
+<li><strong>Preserve evidence before wiping</strong>: Dump RAM on at least one still-running impacted host; save the ransom note, an encrypted file sample, and any dropped tools (<code>Rclone</code>, <code>PsExec</code>, <code>AnyDesk</code>, <code>Cobalt Strike</code>).</li>
+<li><strong>Identify strain &amp; encryption path</strong>: Check <code>ID Ransomware</code> / <code>No More Ransom</code> (sometimes free decryptors exist for older strains); check if Volume Shadow Copies were wiped (<code>vssadmin delete shadows</code>).</li>
+<li><strong>Hunt the pre-encryption phase (Double Extortion)</strong>: Modern ransomware gangs steal data days <em>before</em> encrypting. Hunt outbound firewall spikes, <code>Rclone</code> / <code>MegaSync</code> / <code>WinSCP</code> runs, and AD recon (<code>SharpHound</code>, <code>AdFind</code>) over the preceding 7–14 days.</li>
+</ol>
+<h4 id="phase-3-checklist">Phase 3 Checklist</h4>
+<ul>
+<li class="task">Run <code>windows.info</code>, <code>windows.pstree</code>, <code>windows.psscan</code>, <code>windows.netscan</code>, <code>windows.cmdline</code>, and <code>windows.malfind</code> in Volatility 3 on a lab dump.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/forensics" target="_blank" rel="noopener noreferrer">Forensics</a>, <a href="https://tryhackme.com/room/memoryforensics" target="_blank" rel="noopener noreferrer">Memory Forensics</a>, and <a href="https://tryhackme.com/room/bpvolatility" target="_blank" rel="noopener noreferrer">BP: Volatility</a>.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/autopsy2ze0" target="_blank" rel="noopener noreferrer">Autopsy</a> and <a href="https://tryhackme.com/room/overpass2hacked" target="_blank" rel="noopener noreferrer">Overpass 2 - Hacked</a>.</li>
+<li class="task">Build a combined CSV super-timeline using Eric Zimmerman tools or Plaso and trace an intrusion from initial click to persistence.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can inspect an unfamiliar RAM dump in Volatility 3, spot an injected or masquerading process, dump its memory region for analysis, and map its network/disk activity onto a UTC timeline.</p>
+</blockquote>
+<h3 id="phase-4-leading-a-major-incident">Phase 4: Leading a Major Incident</h3>
+<p>Technical skill finds the attacker. Leadership decides how much damage the company takes.</p>
+<ul>
+<li class="task">Run the <strong>incident commander</strong> role: one decision maker, one written timeline, set update times, and separate technical and leadership channels</li>
+<li class="task">Work with legal, privacy, and communications teams on <strong>notification deadlines</strong>, evidence holds, and what can be said in public</li>
+<li class="task">Align your plan with <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer">NIST SP 800-61 Rev. 3</a>, which ties incident response to the NIST CSF 2.0 functions</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Design and run a two-hour ransomware tabletop for a fictional company. Publish the scenario, timed events, decision log, and an after-action report with owners and due dates.</p>
+<blockquote>
+<p><strong>Done When:</strong> Your after-action report lists at least five improvements, and each one has an owner, a due date, and a test that proves it is finished.</p>
+</blockquote>
+<h2 id="practice">Practice</h2>
+<h3 id="volatility-3-triage-cheat-sheet">Volatility 3 Triage Cheat Sheet</h3>
+<div class="code"><pre tabindex="0"><code># 1. Identify OS build &amp; profile automatically
+python3 vol.py -f memdump.raw windows.info
+
+# 2. Check normal vs hidden/unlinked processes &amp; parent-child tree
+python3 vol.py -f memdump.raw windows.pstree
+python3 vol.py -f memdump.raw windows.psscan
+
+# 3. Inspect command-line arguments and active/closed network sockets
+python3 vol.py -f memdump.raw windows.cmdline
+python3 vol.py -f memdump.raw windows.netscan
+
+# 4. Hunt injected code (RWX regions / unbacked memory) and loaded DLLs
+python3 vol.py -f memdump.raw windows.malfind
+python3 vol.py -f memdump.raw windows.dlllist --pid 1337
+
+# 5. Dump suspicious process executable or injected memory section for YARA/Ghidra
+python3 vol.py -f memdump.raw -o ./extracted/ windows.dumpfiles --pid 1337</code></pre></div>
+<h3 id="live-linux-incident-triage-read-only-safe-commands">Live Linux Incident Triage (Read-Only Safe Commands)</h3>
+<div class="code"><pre tabindex="0"><code># Spot processes running from deleted binaries or /tmp /dev/shm
+ls -la /proc/*/exe 2&gt;/dev/null | grep -E &quot;deleted|/tmp|/dev/shm&quot;
+
+# Inspect network listeners and established outbound connections with owning PID
+ss -tulnap
+
+# Check recent SSH logins and failed brute-force bursts
+last -a | head -n 25
+lastb -a | head -n 25
+
+# Check common persistence locations
+ls -la /etc/cron* /var/spool/cron/crontabs/ /etc/systemd/system/
+cat /etc/ld.so.preload 2&gt;/dev/null</code></pre></div>
+<h3 id="windows-forensic-triage-with-eric-zimmerman-tools">Windows Forensic Triage with Eric Zimmerman Tools</h3>
+<div class="code"><pre tabindex="0"><code># Parse EVTX logs, Prefetch, and $MFT into clean CSVs for Timeline Explorer
+EvtxECmd.exe -d C:\Evidence\Logs --csv C:\Analysis\ --csvf evtx_out.csv
+PECmd.exe -d C:\Evidence\Prefetch --csv C:\Analysis\ --csvf prefetch_out.csv
+MFTECmd.exe -f C:\Evidence\`$MFT --csv C:\Analysis\ --csvf mft_out.csv</code></pre></div>
+<h3 id="tryhackme-hands-on-practice">TryHackMe Hands-On Practice</h3>
+<ol>
+<li><strong>Disk &amp; Host Forensics</strong><ul>
+<li><a href="https://tryhackme.com/room/forensics" target="_blank" rel="noopener noreferrer">Forensics</a> — Volatility &amp; core forensic workflows</li>
+<li><a href="https://tryhackme.com/room/linuxserverforensics" target="_blank" rel="noopener noreferrer">Linux Server Forensics</a> — Investigating a compromised Apache/Linux server</li>
+<li><a href="https://tryhackme.com/room/autopsy2ze0" target="_blank" rel="noopener noreferrer">Autopsy</a> — Disk image analysis and artifact recovery</li>
+<li><a href="https://tryhackme.com/room/overpass2hacked" target="_blank" rel="noopener noreferrer">Overpass 2 - Hacked</a> — Post-intrusion PCAP &amp; Linux forensics</li>
+<li><a href="https://tryhackme.com/room/recovery" target="_blank" rel="noopener noreferrer">Recovery</a> — Incident recovery challenge</li>
+</ul>
+</li>
+<li><strong>Memory Forensics</strong><ul>
+<li><a href="https://tryhackme.com/room/memoryforensics" target="_blank" rel="noopener noreferrer">Memory Forensics</a> — Volatility basics, process &amp; network extraction</li>
+<li><a href="https://tryhackme.com/room/bpvolatility" target="_blank" rel="noopener noreferrer">BP: Volatility</a> — Deep Volatility lab</li>
+</ul>
+</li>
+<li><strong>Windows Intrusion Investigation</strong><ul>
+<li><a href="https://tryhackme.com/room/investigatingwindows" target="_blank" rel="noopener noreferrer">Investigating Windows</a></li>
+<li><a href="https://tryhackme.com/room/investigatingwindows2" target="_blank" rel="noopener noreferrer">Investigating Windows 2.0</a></li>
+<li><a href="https://tryhackme.com/room/investigatingwindows3" target="_blank" rel="noopener noreferrer">Investigating Windows 3.x</a></li>
+</ul>
+</li>
+<li><strong>Steganography &amp; Hidden Artifact Triage</strong><ul>
+<li><a href="https://tryhackme.com/room/ccstego" target="_blank" rel="noopener noreferrer">CC: Steganography</a> · <a href="https://tryhackme.com/room/cicada3301vol1" target="_blank" rel="noopener noreferrer">Cicada-3301 Vol:1</a> · <a href="https://tryhackme.com/room/musicalstego" target="_blank" rel="noopener noreferrer">Musical Stego</a></li>
+</ul>
+</li>
+</ol>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ol>
+<li><strong>Rebooting or powering off a live infected server first</strong>:<ul>
+<li><em>Why it fails</em>: Fileless malware, Cobalt Strike beacons, injected shellcode, and active encryption keys vanish from RAM the instant power drops.</li>
+<li><em>Do this instead</em>: Network-isolate the host (<code>EDR isolate</code> or pull the switch/VLAN), capture RAM (<code>WinPmem</code> / <code>LiME</code>), and <em>then</em> decide on shutdown or imaging.</li>
+</ul>
+</li>
+<li><strong>Running your forensic tools directly from the suspect&#39;s <code>C:\</code> drive or trusting the suspect OS</strong>:<ul>
+<li><em>Why it fails</em>: Dropping tools onto the victim disk overwrites deleted evidence in unallocated clusters and alters <code>$MFT</code> timestamps; worse, a rootkit can lie to native <code>tasklist</code>/<code>ls</code>.</li>
+<li><em>Do this instead</em>: Run statically compiled tools from a clean read-only USB/network triage share, or analyze an offline disk/memory image on a separate DFIR workstation.</li>
+</ul>
+</li>
+<li><strong>Mixing local timezones instead of forcing UTC</strong>:<ul>
+<li><em>Why it fails</em>: Comparing a <code>PST</code> firewall log, an <code>EST</code> laptop event log, and a <code>UTC</code> CloudTrail log makes attackers appear to act <em>before</em> they logged in, ruining your timeline.</li>
+<li><em>Do this instead</em>: Convert every timestamp to <strong>UTC (<code>YYYY-MM-DDTHH:MM:SSZ</code>)</strong> from minute one.</li>
+</ul>
+</li>
+<li><strong>Rebuilding Patient Zero before finding how they got in</strong>:<ul>
+<li><em>Why it fails</em>: If an exposed VPN appliance or weak RDP password was the entry point, wiping the infected server just invites the attacker right back in 20 minutes later.</li>
+<li><em>Do this instead</em>: Confirm <strong>root cause / initial access</strong> and patch or close that vector before bringing systems back online.</li>
+</ul>
+</li>
+<li><strong>Only resetting <code>krbtgt</code> once (or skipping it) after an AD breach</strong>:<ul>
+<li><em>Why it fails</em>: Active Directory remembers the current AND previous <code>krbtgt</code> password hash so in-flight tickets don&#39;t break—meaning an attacker with a Golden Ticket can still forge tickets after one reset.</li>
+<li><em>Do this instead</em>: Perform <strong>two</strong> <code>krbtgt</code> resets (waiting at least the max TGT lifetime, usually 10 hours, between resets).</li>
+</ul>
+</li>
+<li><strong>Assuming ransomware is &quot;just encryption&quot;</strong>:<ul>
+<li><em>Why it fails</em>: Nearly all modern ransomware groups steal sensitive files days before encrypting. Ignoring exfiltration leaves you legally blindsided on breach-notification deadlines.</li>
+<li><em>Do this instead</em>: Always hunt <code>Rclone</code>, <code>Mega</code>, FTP, and unusual egress spikes in the days leading up to encryption.</li>
+</ul>
+</li>
+</ol>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Category</th>
+<th align="left">Tools &amp; References</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Live Windows Triage</strong></td>
+<td align="left"><a href="https://docs.microsoft.com/en-us/sysinternals/downloads/procmon" target="_blank" rel="noopener noreferrer">Process Monitor</a>, <a href="https://docs.microsoft.com/en-us/sysinternals/downloads/process-explorer" target="_blank" rel="noopener noreferrer">Process Explorer</a>, <a href="https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns" target="_blank" rel="noopener noreferrer">Autoruns</a>, <a href="https://docs.microsoft.com/en-us/sysinternals/downloads/tcpview" target="_blank" rel="noopener noreferrer">TCPView</a>, <a href="https://docs.microsoft.com" target="_blank" rel="noopener noreferrer">ProcDump</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Rootkit / Integrity Checks</strong></td>
+<td align="left"><a href="http://www.gmer.net/" target="_blank" rel="noopener noreferrer">GMER</a>, <a href="https://www.malwarebytes.com" target="_blank" rel="noopener noreferrer">Malwarebytes Anti-Rootkit</a>, <a href="https://usa.kaspersky.com" target="_blank" rel="noopener noreferrer">TDSSKiller</a>, <a href="https://www.tripwire.com" target="_blank" rel="noopener noreferrer">Tripwire</a>, <a href="https://sourceforge.net" target="_blank" rel="noopener noreferrer">Regshot</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Memory Forensics</strong></td>
+<td align="left">Volatility 3, WinPmem / Magnet RAM Capture, LiME (Linux)</td>
+</tr>
+<tr>
+<td align="left"><strong>Disk &amp; Timeline</strong></td>
+<td align="left">Autopsy / The Sleuth Kit, KAPE, Velociraptor, Eric Zimmerman Tools, Plaso / Timesketch</td>
+</tr>
+<tr>
+<td align="left"><strong>Media / File Metadata</strong></td>
+<td align="left"><a href="https://github.com/exiftool/exiftool" target="_blank" rel="noopener noreferrer">ExifTool</a>, <a href="https://github.com/zed-0xff/zsteg" target="_blank" rel="noopener noreferrer">zsteg</a>, <a href="https://github.com/bannsec/stegoVeritas" target="_blank" rel="noopener noreferrer">StegoVeritas</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li>Go deeper into disk internals and RAM carving in <a href="digital-forensics-memory-and-disk.html">Digital Forensics: Memory &amp; Disk</a>.</li>
+<li>Pair host evidence with packet captures in <a href="network-defense-and-pcap-analysis.html">Network Defense &amp; PCAP Analysis</a>.</li>
+<li>Reverse recovered malicious binaries in <a href="malware-analysis-and-reverse-engineering.html">Malware Analysis &amp; Reverse Engineering</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

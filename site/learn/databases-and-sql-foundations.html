@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases &amp; SQL Foundations | Cyber Mind Space</title>
+<meta name="description" content="Almost every web app, mobile app, corporate directory, and SIEM stores its valuable data—usernames, password hashes, customer orders, API keys, and audit...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/databases-and-sql-foundations.html">
+<meta property="og:title" content="Databases &amp; SQL Foundations">
+<meta property="og:description" content="Almost every web app, mobile app, corporate directory, and SIEM stores its valuable data—usernames, password hashes, customer orders, API keys, and audit...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Databases &amp; SQL Foundations</h1>
+<p><a href="../../index.html#/databases-and-sql-foundations">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Almost every web app, mobile app, corporate directory, and SIEM stores its valuable data—usernames, password hashes, customer orders, API keys, and audit logs—inside a database. If you do not understand how databases organize data and how apps talk to them, you cannot understand SQL Injection, broken database permissions, or data-breach investigations.</p>
+<p>Think of a <strong>relational database (SQL)</strong> like a super-strict Excel workbook where every spreadsheet (table) has fixed columns and links cleanly to other sheets by ID numbers. Think of a <strong>NoSQL database</strong> like a filing cabinet full of flexible JSON folders where each folder can hold slightly different fields without strict column rules.</p>
+<p>This roadmap teaches you SQL basics, schemas, database authentication, and how apps connect safely (and unsafely!) to databases.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Prior Roadmaps:</strong> <a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> and <a href="programming-and-scripting.html">Programming &amp; Scripting</a>.</li>
+<li><strong>Tools Needed:</strong> <code>sqlite3</code> (pre-installed on Linux/macOS or free tiny download on Windows) or <a href="https://sqlitebrowser.org/" target="_blank" rel="noopener noreferrer">DB Browser for SQLite</a>, plus Python 3.</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-relational-databases--core-sql-queries">Phase 1: Relational Databases &amp; Core SQL Queries</h3>
+<ul>
+<li class="task"><strong>Understand Tables, Rows, Columns &amp; Keys</strong> — Know what a <strong>Primary Key</strong> (<code>id</code> uniquely identifying a row) and a <strong>Foreign Key</strong> (linking a row in <code>orders</code> to a user in <code>users</code>) do.</li>
+<li class="task"><strong>Write Core CRUD Queries</strong> — Read data (<code>SELECT ... FROM ... WHERE ... ORDER BY ... LIMIT</code>), insert rows (<code>INSERT INTO</code>), update rows (<code>UPDATE ... SET ... WHERE</code>), and delete rows (<code>DELETE FROM ... WHERE</code>).</li>
+<li class="task"><strong>Combine Tables with <code>JOIN</code> &amp; <code>GROUP BY</code></strong> — Use <code>INNER JOIN</code> / <code>LEFT JOIN</code> to connect related tables (e.g., users + roles) and <code>COUNT()</code> / <code>GROUP BY</code> to summarize logs or records.</li>
+<li class="task"><strong>Explore Database System Metadata</strong> — Understand what <code>information_schema</code> (MySQL/PostgreSQL) or <code>sqlite_master</code> (SQLite) stores—the map of all tables and columns inside a database.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can create two small SQLite tables (<code>users</code> and <code>logins</code>), insert sample rows, and write a <code>JOIN</code> query to list failed logins by username.</p>
+<h3 id="phase-2-sql-vs-nosql-schemas--database-authentication">Phase 2: SQL vs NoSQL, Schemas &amp; Database Authentication</h3>
+<ul>
+<li class="task"><strong>Compare Major Database Engines</strong> — Recognize default ports and use cases for <strong>PostgreSQL</strong> (<code>5432</code>), <strong>MySQL / MariaDB</strong> (<code>3306</code>), <strong>Microsoft SQL Server (MSSQL)</strong> (<code>1433</code>), <strong>SQLite</strong> (single local file), <strong>MongoDB</strong> (<code>27017</code>, document NoSQL), and <strong>Redis</strong> (<code>6379</code>, in-memory key-value store).</li>
+<li class="task"><strong>Understand NoSQL Data Models</strong> — Read basic JSON-like document queries (e.g., MongoDB <code>{ &quot;username&quot;: &quot;alice&quot;, &quot;role&quot;: &quot;user&quot; }</code>) and key-value caches (Redis <code>GET</code>/<code>SET</code>), and know why Redis or MongoDB left exposed without auth is a top breach cause.</li>
+<li class="task"><strong>Grasp Database Users, Roles &amp; Privileges</strong> — Understand why an application should connect as a low-privilege DB user (e.g., read/write only to <code>app_db</code>) instead of <code>root</code>, <code>postgres</code>, or <code>sa</code> (which on MSSQL can sometimes execute OS commands via <code>xp_cmdshell</code>).</li>
+<li class="task"><strong>Understand Encryption at Rest &amp; In Transit</strong> — Know the difference between encrypting the DB connection with TLS (in transit) vs encrypting the underlying disk/tables (at rest) vs hashing sensitive columns like passwords.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can name the default ports for PostgreSQL, MySQL, MSSQL, MongoDB, and Redis, and explain why a web app should never connect to its database as <code>sa</code> or <code>root</code>.</p>
+<h3 id="phase-3-how-apps-connect-to-databases-and-where-bugs-happen">Phase 3: How Apps Connect to Databases (And Where Bugs Happen)</h3>
+<ul>
+<li class="task"><strong>Trace the App-to-DB Connection Flow</strong> — Follow how a user submits a web form -&gt; backend reads connection string (<code>DB_HOST</code>, <code>DB_USER</code>, <code>DB_PASS</code>) from environment variables -&gt; backend runs a query -&gt; returns only safe fields to the browser.</li>
+<li class="task"><strong>Compare String Concatenation vs Parameterized Queries</strong> — Understand in plain code why building SQL by gluing user input (<code>&quot;SELECT * FROM users WHERE name = &#39;&quot; + user + &quot;&#39;&quot;</code>) creates <strong>SQL Injection</strong>, while <strong>parameterized queries / prepared statements</strong> (<code>WHERE name = ?</code>) separate code from data completely.</li>
+<li class="task"><strong>Recognize ORMs &amp; Query Builders</strong> — Know what ORMs (Django ORM, SQLAlchemy, Prisma) do, and that raw query escape hatches (<code>.raw()</code>, string interpolation) still reintroduce SQLi if misused.</li>
+<li class="task"><strong>Spot Common Database Exposure Traps</strong> — Recognize leaked <code>.env</code> connection strings, publicly exposed database ports (<code>3306</code>/<code>5432</code>/<code>6379</code> open to <code>0.0.0.0</code>), unencrypted <code>.sql</code> / <code>.sqlite</code> backup files on web servers, and NoSQL operator injection (<code>$ne</code>).</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can look at a 10-line Python/SQL snippet, spot whether it is vulnerable to SQL injection or properly parameterized, and fix it cleanly.</p>
+<h3 id="phase-4-production-database-security">Phase 4: Production Database Security</h3>
+<p>In production, one shared admin account can turn a small bug into a full data breach.</p>
+<ul>
+<li class="task">Create <strong>separate accounts</strong> for the app, migrations, reports, and backups, and give each one only the rights it needs</li>
+<li class="task">Use <strong>row-level security</strong> in PostgreSQL to separate customers, and test that it holds when the app has a bug</li>
+<li class="task">Set up <strong>encrypted backups, audit logs, and a tested restore</strong>, and learn to read a query plan with <code>EXPLAIN</code></li>
+</ul>
+<p><strong>Portfolio Project:</strong> Build a two-customer app database in PostgreSQL with row-level security, limited roles, and audit logs. Publish the schema, tests, and a timed restore exercise.</p>
+<p><strong>You are ready to move on when...</strong> a test that logs in as customer A cannot read any row of customer B, even when the query has no <code>WHERE</code> clause.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="safe-local-sqlite-practice-copy-pasteable">Safe Local SQLite Practice (Copy-Pasteable)</h3>
+<p>Run this completely safe local sandbox in Linux/macOS/WSL (or <code>sqlite3</code> on Windows):</p>
+<div class="code"><pre tabindex="0"><code># Create an isolated local SQLite practice database
+sqlite3 lab_practice.db &lt;&lt;'EOF'
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY,
+  username TEXT NOT NULL UNIQUE,
+  role TEXT NOT NULL
+);
+CREATE TABLE audit_logs (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER,
+  action TEXT NOT NULL,
+  status TEXT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+INSERT INTO users (username, role) VALUES ('alice', 'analyst'), ('bob', 'admin');
+INSERT INTO audit_logs (user_id, action, status) VALUES
+  (1, 'login', 'success'),
+  (1, 'export_report', 'denied'),
+  (2, 'login', 'success');
+
+-- Query joined records cleanly
+SELECT u.username, u.role, a.action, a.status
+FROM audit_logs a
+JOIN users u ON a.user_id = u.id;
+EOF</code></pre></div>
+<h3 id="safe-parameterized-query-example-python">Safe Parameterized Query Example (Python)</h3>
+<div class="code"><pre tabindex="0"><code>import sqlite3
+
+conn = sqlite3.connect(&quot;lab_practice.db&quot;)
+cur = conn.cursor()
+
+# SAFE: '?' placeholder separates SQL logic from user input
+target_user = &quot;alice&quot;
+cur.execute(&quot;SELECT id, username, role FROM users WHERE username = ?&quot;, (target_user,))
+print(cur.fetchall())
+conn.close()</code></pre></div>
+<h3 id="tryhackme-hands-on-rooms">TryHackMe Hands-On Rooms</h3>
+<ul>
+<li><a href="https://tryhackme.com/room/sqlilab" target="_blank" rel="noopener noreferrer">SQL Injection Lab</a> — See firsthand how unsafe SQL concatenation behaves in a legal lab</li>
+<li><a href="https://tryhackme.com/room/sqlinjectionlm" target="_blank" rel="noopener noreferrer">SQL Injection (sqlinjectionlm)</a> — Beginner-friendly SQLi concepts and database enumeration</li>
+<li><a href="https://tryhackme.com/room/injection" target="_blank" rel="noopener noreferrer">Injection</a> — How unsanitized inputs break backend queries and commands</li>
+<li><a href="https://tryhackme.com/room/poster" target="_blank" rel="noopener noreferrer">Poster</a> — Hands-on PostgreSQL service inspection in a lab</li>
+<li><a href="https://tryhackme.com/room/couch" target="_blank" rel="noopener noreferrer">Couch</a> — Hands-on NoSQL (CouchDB) lab fundamentals</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Thinking Input Blacklists Stop SQL Injection:</strong> Filtering out spaces or the word <code>SELECT</code> fails easily (<code>SeLeCt</code>, comments <code>/**/</code>, encodings). Always use <strong>parameterized queries</strong>.</li>
+<li><strong>Connecting Apps as <code>root</code> / <code>postgres</code> / <code>sa</code>:</strong> If an attacker finds a bug in your web app, high-privilege DB credentials let them read other databases, dump hashes, or even run OS commands.</li>
+<li><strong>Exposing Database Ports Directly to the Internet:</strong> Databases belong on private internal subnets—never exposed publicly on <code>0.0.0.0:3306</code> or <code>0.0.0.0:6379</code> unless strictly firewalled and TLS-authenticated.</li>
+<li><strong>Testing <code>sqlmap</code> on Real Websites:</strong> Never run automated SQL injection tools against live websites you do not have written permission to test. Use local SQLite/Docker labs or TryHackMe rooms only.</li>
+<li><strong>Storing Plaintext Passwords or Backups in Public Folders:</strong> Leaving <code>backup.sql</code> or <code>users.db</code> inside <code>/var/www/html/</code> lets anyone download your entire database over HTTP.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>SQLBolt</strong></td>
+<td align="left">Fast interactive browser lessons for SQL syntax</td>
+<td align="left"><a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">sqlbolt.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>DB Browser for SQLite</strong></td>
+<td align="left">Free GUI to inspect local <code>.db</code> / <code>.sqlite</code> files</td>
+<td align="left"><a href="https://sqlitebrowser.org/" target="_blank" rel="noopener noreferrer">sqlitebrowser.org</a></td>
+</tr>
+<tr>
+<td align="left"><strong>PostgreSQL / SQLite Docs</strong></td>
+<td align="left">Official query and security documentation</td>
+<td align="left"><a href="https://www.sqlite.org/" target="_blank" rel="noopener noreferrer">sqlite.org</a> · <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">postgresql.org</a></td>
+</tr>
+<tr>
+<td align="left"><strong>OWASP SQL Injection Prevention Cheat Sheet</strong></td>
+<td align="left">Gold-standard defensive coding patterns</td>
+<td align="left"><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">cheatsheetseries.owasp.org</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Next in Foundations:</strong> Learn how browsers, cookies, JWTs, and APIs sit in front of databases in <a href="web-technologies-and-browser-internals.html">Web Technologies &amp; Browser Internals</a>.</li>
+<li><strong>Defensive Path:</strong> Secure code and database patterns in <a href="appsec-and-devsecops.html">AppSec &amp; DevSecOps</a>.</li>
+<li><strong>Offensive Path:</strong> Master web and database exploitation legally in <a href="web-application-security.html">Web Application Security</a> and <a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

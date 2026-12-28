@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat Hunting &amp; Detection Engineering | Cyber Mind Space</title>
+<meta name="description" content="Waiting passively for vendor alerts leaves huge blind spots against attackers who abuse built-in admin tools (&quot;living off the land&quot;) or novel exploits....">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/threat-hunting-and-detection-engineering.html">
+<meta property="og:title" content="Threat Hunting &amp; Detection Engineering">
+<meta property="og:description" content="Waiting passively for vendor alerts leaves huge blind spots against attackers who abuse built-in admin tools (&quot;living off the land&quot;) or novel exploits....">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Threat Hunting &amp; Detection Engineering</h1>
+<p><a href="../../index.html#/threat-hunting-and-detection-engineering">Open this lesson with task ticks and the star map</a></p>
+<p>Waiting passively for vendor alerts leaves huge blind spots against attackers who abuse built-in admin tools (&quot;living off the land&quot;) or novel exploits. This playbook teaches you how to map adversary behavior with <strong>MITRE ATT&amp;CK</strong>, engineer high-signal endpoint telemetry (<strong>Sysmon</strong> and <strong>Osquery</strong>), write portable detections as code (<strong>Sigma</strong> and <strong>YARA</strong>), run hypothesis-driven hunts, and validate coverage with purple teaming.</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Think of out-of-the-box antivirus and SIEM alerts as basic smoke alarms: they catch obvious fires, but a quiet intruder who uses stolen credentials, PowerShell, and scheduled tasks looks almost identical to a normal IT admin—until someone goes looking for them.</p>
+<p><strong>Threat Hunting</strong> is proactive detective work: instead of waiting for an alarm, you start from a question (<em>&quot;If an attacker got onto a laptop today, how would they dump passwords or stay persistent without triggering our current rules?&quot;</em>) and search your logs for statistical outliers—things that happen on 1 machine out of 500.</p>
+<p><strong>Detection Engineering</strong> is turning every confirmed hunt, threat-intel report, and pentest finding into clean, tested, version-controlled rules (<strong>Sigma</strong>, <strong>YARA</strong>, <strong>SPL/KQL</strong>) so your SOC catches that exact behavior automatically next time—without flooding analysts with false positives.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Build these fundamentals before writing Sigma rules or hunting across fleet telemetry:</p>
+<ul>
+<li><a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> — Understand LSASS, WMI, Registry Run keys, DLL loading, and Linux <code>auditd</code> / <code>/proc</code>.</li>
+<li><a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a> — Know how logs are ingested, normalized (CIM/ECS), and searched in Splunk, Elastic, or Wazuh.</li>
+<li><a href="network-defense-and-pcap-analysis.html">Network Defense &amp; PCAP Analysis</a> — Recognize Zeek network telemetry, DNS anomalies, and C2 beaconing patterns.</li>
+<li><a href="programming-and-scripting.html">Programming &amp; Scripting</a> — Comfort with YAML, regex, SQL (for Osquery), and Python automation.</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>Progress from understanding <em>what</em> to detect (ATT&amp;CK &amp; Pyramid of Pain) and collecting clean telemetry, to running structured hunts and shipping tested Sigma/YARA rules, to operationalizing CTI and purple-team testing.</p>
+<h3 id="phase-1-mitre-attck-mapping--telemetry-engineering">Phase 1: MITRE ATT&amp;CK Mapping &amp; Telemetry Engineering</h3>
+<p>In plain English, you cannot detect what you never logged, and blocking single file hashes is a losing game. Phase 1 teaches you how to aim for attacker <em>behaviors</em> and configure Sysmon/Osquery so the right evidence actually exists.</p>
+<h4 id="the-pyramid-of-pain--detection-maturity">The Pyramid of Pain &amp; Detection Maturity</h4>
+<p>David Bianco&#39;s <strong>Pyramid of Pain</strong> ranks how annoying it is for an attacker when you detect/block different indicators:</p>
+<ol>
+<li><strong>Hash Values</strong> (Trivial — attacker changes 1 byte and your hash is useless)</li>
+<li><strong>IP Addresses</strong> (Easy — attacker spins up a new VPS in 30 seconds)</li>
+<li><strong>Domain Names</strong> (Simple — attacker switches to a backup domain)</li>
+<li><strong>Network / Host Artifacts</strong> (Annoying — User-Agents, mutexes, weird filenames)</li>
+<li><strong>Tools</strong> (Challenging — forcing them to ditch <code>Mimikatz</code> or <code>SharpHound</code>)</li>
+<li><strong>TTPs / Behaviors (Tough)</strong> — Detecting <em>credential dumping from LSASS</em> or <em>kerberoasting behavior</em> regardless of which tool they recompiled.</li>
+</ol>
+<h4 id="mitre-attck-navigation">MITRE ATT&amp;CK Navigation</h4>
+<ul>
+<li>Map <strong>Tactics</strong> (the <em>why</em>: Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, C2, Exfiltration, Impact) to <strong>Techniques</strong> (<code>T1059.001</code> PowerShell, <code>T1003.001</code> LSASS Memory, <code>T1053.005</code> Scheduled Task).</li>
+<li>Audit your real data sources against ATT&amp;CK Navigator: never color a box green just because &quot;we own an EDR&quot;—verify the exact telemetry field (<code>CommandLine</code>, <code>GrantedAccess</code>, <code>TargetImage</code>) actually reaches your SIEM.</li>
+</ul>
+<h4 id="telemetry-engineering-sysmon--osquery">Telemetry Engineering (<code>Sysmon</code> + <code>Osquery</code>)</h4>
+<ul>
+<li><strong>Sysmon</strong>: Deploy modular configurations (<code>SwiftOnSecurity</code> or <code>olafhartong/sysmon-modular</code>) tuned to log high-signal events—Process Create (<code>1</code>), Network (<code>3</code>), ImageLoad (<code>7</code> for unsigned/non-System32 DLLs), CreateRemoteThread (<code>8</code>), ProcessAccess targeting <code>lsass.exe</code> (<code>10</code>), FileCreate (<code>11</code>), WMI (<code>19–21</code>), DNS (<code>22</code>)—while excluding noisy benign OS chatter so you don&#39;t melt disk I/O or SIEM quotas.</li>
+<li><strong>Osquery</strong>: Query live endpoints across Windows, Linux, and macOS using standard SQL (<code>listening_ports</code>, <code>processes</code>, <code>startup_items</code>, <code>chrome_extensions</code>, <code>yara</code>).</li>
+</ul>
+<h4 id="phase-1-checklist">Phase 1 Checklist</h4>
+<ul>
+<li class="task">Explain why detecting <code>T1003.001</code> (process reading <code>lsass.exe</code> memory) beats blocking a <code>Mimikatz.exe</code> SHA-256 hash.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/mitre" target="_blank" rel="noopener noreferrer">MITRE</a> and map 5 techniques from a real incident report in ATT&amp;CK Navigator.</li>
+<li class="task">Inspect <code>SwiftOnSecurity</code> vs <code>sysmon-modular</code> XML configs and identify how <code>Exclude</code> vs <code>Include</code> rules filter noise.</li>
+<li class="task">Write an Osquery SQL query that joins <code>listening_ports</code> with <code>processes</code> to spot binaries listening from <code>/tmp</code> or <code>C:\Users\</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can pick any ATT&amp;CK technique (like Scheduled Task persistence or LSASS dumping), name the exact Windows/Sysmon/Linux event IDs required to observe it, and query live endpoint state with Osquery.</p>
+</blockquote>
+<h3 id="phase-2-hypothesis-driven-hunting--detection-as-code-sigma--yara">Phase 2: Hypothesis-Driven Hunting &amp; Detection-as-Code (Sigma &amp; YARA)</h3>
+<p>In plain English, good threat hunting is science, not random keyword searching: you state a guess, check the data for rare outliers, and turn every true catch into an automated rule stored in Git.</p>
+<h4 id="the-4-step-structured-threat-hunting-loop">The 4-Step Structured Threat Hunting Loop</h4>
+<ol>
+<li><strong>Form a Hypothesis</strong>: Grounded in threat intel, a new CVE, or an ATT&amp;CK gap (e.g., <em>&quot;An attacker could abuse <code>rundll32.exe</code> or <code>mshta.exe</code> to run remote payloads without dropping an <code>.exe</code>&quot;</em>).</li>
+<li><strong>Verify Data Exists</strong>: Confirm your SIEM actually collects <code>ParentImage</code>, <code>Image</code>, <code>CommandLine</code>, and <code>DestinationIp</code> for the hosts in scope.</li>
+<li><strong>Hunt via Stacking &amp; Outliers</strong>:<ul>
+<li><strong>Least-frequent occurrence (&quot;stack counting&quot;)</strong>: Sort parent-child process pairs from rarest to most common—legitimate admin tools run thousands of times; <code>winword.exe -&gt; cmd.exe -&gt; regsvr32.exe</code> happens once.</li>
+<li><strong>Anomalies</strong>: Unsigned binaries running from <code>C:\Users\Public\</code>, service accounts logging in interactively (<code>LogonType 2/10</code>), first-ever outbound connections to rare ASNs.</li>
+</ul>
+</li>
+<li><strong>Operationalize</strong>: Turn confirmed detections into version-controlled <strong>Sigma</strong> or <strong>YARA</strong> rules—or file a hardening ticket so the underlying misconfiguration gets fixed permanently.</li>
+</ol>
+<h4 id="detection-as-code-with-sigma--yara">Detection-as-Code with Sigma &amp; YARA</h4>
+<ul>
+<li><strong>Sigma</strong>: Write vendor-neutral YAML rules once and transpile them (<code>sigma-cli</code> / <code>pySigma</code>) into Splunk SPL, Elastic KQL, Microsoft Sentinel KQL, or QRadar AQL.</li>
+<li><strong>YARA</strong>: Sweep memory and disk across thousands of endpoints using Velociraptor, Osquery (<code>yara</code> table), or Wazuh.</li>
+<li><strong>CI/CD Discipline</strong>: Treat detections like production software—store rules in Git, require PR peer review, lint syntax, run unit tests against recorded attack logs (<code>EVTX-ATTACK-SAMPLES</code> / <code>Attack-Range</code>), and graduate rules from <code>experimental</code> -&gt; <code>test</code> -&gt; <code>stable</code> only after measuring false positives.</li>
+</ul>
+<h4 id="phase-2-checklist">Phase 2 Checklist</h4>
+<ul>
+<li class="task">Run a stack-counting hunt (<code>stats count by ParentImage, Image | sort count</code>) on lab Windows logs to spot the rarest process trees.</li>
+<li class="task">Write a clean Sigma YAML rule with <code>logsource</code>, <code>selection</code>, <code>filter_legit</code>, <code>condition</code>, <code>level</code>, and <code>tags</code> (<code>attack.t...</code>), and transpile it with <code>sigma-cli</code>.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/yara" target="_blank" rel="noopener noreferrer">YARA</a> and <a href="https://tryhackme.com/room/bpsplunk" target="_blank" rel="noopener noreferrer">BP: Splunk</a>.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/dllhijacking" target="_blank" rel="noopener noreferrer">DLL Hijacking</a>, <a href="https://tryhackme.com/room/linuxfunctionhooking" target="_blank" rel="noopener noreferrer">Linux Function Hooking</a>, and <a href="https://tryhackme.com/room/linuxbackdoors" target="_blank" rel="noopener noreferrer">Linux Backdoors</a> to see how host persistence actually looks in logs.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can start from a plain-English attacker TTP, design a hunting query, convert it into a valid Sigma rule with a false-positive filter, and verify it compiles cleanly to your target SIEM language.</p>
+</blockquote>
+<h3 id="phase-3-cyber-threat-intelligence-cti-breach-monitoring--purple-teaming">Phase 3: Cyber Threat Intelligence (CTI), Breach Monitoring &amp; Purple Teaming</h3>
+<p>In plain English, detections rot over time unless you feed them fresh real-world attacker behavior and test whether your alarms still ring when an attack runs.</p>
+<h4 id="operationalizing-cti">Operationalizing CTI</h4>
+<ul>
+<li><strong>4 Levels of CTI</strong>: <strong>Strategic</strong> (executive risk trends) -&gt; <strong>Operational</strong> (active campaigns &amp; actor TTPs) -&gt; <strong>Tactical</strong> (ATT&amp;CK procedures &amp; Sigma/YARA logic) -&gt; <strong>Technical</strong> (IPs/domains/hashes with strict expiration TTLs—because attacker IPs go stale fast).</li>
+<li><strong>STIX / TAXII &amp; MISP</strong>: Ingest structured feeds safely and enable <strong>warning-list filtering</strong> so a noisy feed never tricks your firewall into blocking <code>8.8.8.8</code>, Cloudflare, or Microsoft Update IPs.</li>
+<li><strong>Breach, Leak &amp; Domain Monitoring</strong>: Monitor exposed employee passwords, leaked API keys in public repos/pastes, and lookalike phishing domains (<code>dnstwist</code>, <code>PhishTank</code>, <code>Netcraft</code>). Pair with the <a href="osint-roadmap.html">OSINT Roadmap</a> for infrastructure pivoting.</li>
+</ul>
+<h4 id="purple-teaming--continuous-validation">Purple Teaming &amp; Continuous Validation</h4>
+<ul>
+<li>Run safe adversary simulations (<strong>Atomic Red Team</strong>, <strong>MITRE Caldera</strong>, tracked in <strong>VECTR</strong>) side-by-side with Red/Blue operators.</li>
+<li>Measure three truths for every test:<ol>
+<li>Did the <strong>telemetry</strong> get logged?</li>
+<li>Did the <strong>detection rule</strong> fire an alert?</li>
+<li>Did the <strong>analyst</strong> triage and document it within SLA?</li>
+</ol>
+</li>
+<li>Understand deep OS &amp; hardware edge cases (like CPU speculative execution in <a href="https://tryhackme.com/room/meltdownexplained" target="_blank" rel="noopener noreferrer">Meltdown Explained</a>) so you can separate real enterprise risk from media hype.</li>
+</ul>
+<h4 id="phase-3-checklist">Phase 3 Checklist</h4>
+<ul>
+<li class="task">Complete <a href="https://tryhackme.com/room/btmisp" target="_blank" rel="noopener noreferrer">BT: MISP</a> and explain why technical IOCs need an expiration date (TTL).</li>
+<li class="task">Run <code>dnstwist</code> against a domain you own or an authorized lab domain to see how typosquatted lookalikes are spotted early.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/c2carnage" target="_blank" rel="noopener noreferrer">Carnage</a>, <a href="https://tryhackme.com/room/dunklematerieptxc9" target="_blank" rel="noopener noreferrer">Dunkle Materie</a>, <a href="https://tryhackme.com/room/solar" target="_blank" rel="noopener noreferrer">Solar, exploiting log4j</a>, and <a href="https://tryhackme.com/room/meltdownexplained" target="_blank" rel="noopener noreferrer">Meltdown Explained</a>.</li>
+<li class="task">Execute 2 safe Atomic Red Team tests in an isolated lab VM and verify your Sigma/SIEM rule fires on both.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can read a fresh threat report or CVE advisory, extract its behavioral TTPs (not just hashes), write a detection rule, and prove with a controlled lab test that the rule fires end-to-end.</p>
+</blockquote>
+<h3 id="phase-4-detection-engineering-as-a-product">Phase 4: Detection Engineering as a Product</h3>
+<p>A mature team can prove what it detects today and knows when a rule stops working.</p>
+<ul>
+<li class="task">Build a <strong>detection pipeline</strong>: a rule in Git, a schema check, a test against saved attack logs, a test against normal logs, then deployment</li>
+<li class="task">Find rules that <strong>fail silently</strong> by checking that each data source still arrives and that a scheduled test still fires</li>
+<li class="task">Score each detection for <strong>robustness</strong>: how cheaply could an attacker avoid it without giving up the goal?</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Publish a detection-as-code repo with at least eight Sigma rules, sample logs, automated tests, and a short design note for each rule that covers known ways around it.</p>
+<blockquote>
+<p><strong>Done When:</strong> If someone breaks a rule or a field name changes, your tests fail before the change reaches production.</p>
+</blockquote>
+<h2 id="practice">Practice</h2>
+<h3 id="1-sigma-rule-example-non-system-process-reading-lsass-memory-t1003001">1. Sigma Rule Example: Non-System Process Reading LSASS Memory (<code>T1003.001</code>)</h3>
+<div class="code"><pre tabindex="0"><code>title: Suspicious LSASS Access by Non-System Process
+id: 7a8b9c0d-1111-4222-9333-abcdef123456
+status: experimental
+description: Detects processes outside System32/Program Files opening handles to lsass.exe with memory-read access masks.
+logsource:
+    category: process_access
+    product: windows
+detection:
+    selection:
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess|contains:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x1fffff'
+    filter_legit:
+        SourceImage|startswith:
+            - 'C:\Windows\System32\'
+            - 'C:\Program Files\'
+            - 'C:\Program Files (x86)\'
+    condition: selection and not filter_legit
+falsepositives:
+    - Legitimate AV/EDR or diagnostic tools installed in custom paths (scope by signer + path)
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1003.001</code></pre></div>
+<p>Convert it to Splunk or Elastic in one command with <code>sigma-cli</code>:</p>
+<div class="code"><pre tabindex="0"><code>sigma convert -t splunk -p sysmon lsass_access.yml
+sigma convert -t elasticsearch -p ecs_windows lsass_access.yml</code></pre></div>
+<h3 id="2-osquery-live-hunting-queries">2. Osquery Live Hunting Queries</h3>
+<div class="code"><pre tabindex="0"><code>-- Find processes running from user-writable temp/public folders with active network sockets
+SELECT p.pid, p.name, p.path, p.cmdline, s.remote_address, s.remote_port
+FROM processes p
+JOIN process_open_sockets s ON p.pid = s.pid
+WHERE p.path LIKE '%\Temp\%'
+   OR p.path LIKE '%\Public\%'
+   OR p.path LIKE '/tmp/%'
+   OR p.path LIKE '/dev/shm/%';
+
+-- List all listening ports and the binary owning each port
+SELECT lp.port, lp.protocol, lp.address, p.pid, p.name, p.path
+FROM listening_ports lp
+JOIN processes p ON lp.pid = p.pid
+WHERE lp.port != 0;</code></pre></div>
+<h3 id="3-safe-hunting-walkthrough-weekly-rare-parent-child-hunt">3. Safe Hunting Walkthrough (Weekly &quot;Rare Parent-Child&quot; Hunt)</h3>
+<ol>
+<li>Pick one hypothesis: <em>&quot;Attackers running scripts from Microsoft Office (<code>winword.exe</code>, <code>excel.exe</code>, <code>outlook.exe</code>, <code>powerpnt.exe</code>).&quot;</em></li>
+<li>Run a 7-day stack count in your SIEM grouping <code>ParentImage</code>, <code>Image</code>, and <code>count()</code>.</li>
+<li>Filter out known benign helpers (e.g., <code>splwow64.exe</code> for printing) cleanly by exact path.</li>
+<li>Inspect every remaining hit (<code>cmd.exe</code>, <code>powershell.exe</code>, <code>wscript.exe</code>, <code>mshta.exe</code>, <code>curl.exe</code>)—if any exist, pivot immediately to <code>CommandLine</code> and <code>Sysmon 3/22</code>!</li>
+</ol>
+<h3 id="tryhackme-hands-on-practice">TryHackMe Hands-On Practice</h3>
+<ol>
+<li><strong>Frameworks &amp; Detection Languages</strong><ul>
+<li><a href="https://tryhackme.com/room/mitre" target="_blank" rel="noopener noreferrer">MITRE</a> — ATT&amp;CK Navigator, TTP mapping, CAR/Shield concepts</li>
+<li><a href="https://tryhackme.com/room/yara" target="_blank" rel="noopener noreferrer">YARA</a> — Writing and testing YARA detection rules</li>
+<li><a href="https://tryhackme.com/room/btmisp" target="_blank" rel="noopener noreferrer">BT: MISP</a> — Threat intelligence sharing and IOC correlation</li>
+<li><a href="https://tryhackme.com/room/bpsplunk" target="_blank" rel="noopener noreferrer">BP: Splunk</a> — Hunting adversary activity across logs</li>
+</ul>
+</li>
+<li><strong>Tradecraft &amp; Hardware/Kernel Threat Awareness</strong><ul>
+<li><a href="https://tryhackme.com/room/meltdownexplained" target="_blank" rel="noopener noreferrer">Meltdown Explained</a> — Speculative execution &amp; side-channel hardware vulnerability mechanics</li>
+<li><a href="https://tryhackme.com/room/c2carnage" target="_blank" rel="noopener noreferrer">Carnage</a> · <a href="https://tryhackme.com/room/dunklematerieptxc9" target="_blank" rel="noopener noreferrer">Dunkle Materie</a> — Extracting TTPs from real campaign artifacts</li>
+<li><a href="https://tryhackme.com/room/solar" target="_blank" rel="noopener noreferrer">Solar, exploiting log4j</a> — Understanding CVE-2021-44228 behavior to build JNDI/LDAP egress detections</li>
+<li><a href="https://tryhackme.com/room/dllhijacking" target="_blank" rel="noopener noreferrer">DLL Hijacking</a> · <a href="https://tryhackme.com/room/linuxfunctionhooking" target="_blank" rel="noopener noreferrer">Linux Function Hooking</a> · <a href="https://tryhackme.com/room/linuxbackdoors" target="_blank" rel="noopener noreferrer">Linux Backdoors</a></li>
+</ul>
+</li>
+<li><strong>OSINT &amp; Breach Intelligence</strong><ul>
+<li><a href="osint-roadmap.html">OSINT Roadmap</a> — Breach/leak hunting, IP/domain intel, and email reputation workflows</li>
+</ul>
+</li>
+</ol>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ol>
+<li><strong>Writing detections purely on file hashes or single IP addresses</strong>:<ul>
+<li><em>Why it fails</em>: Attackers recompile a binary or rotate a cloud IP in seconds, turning hours of rule work obsolete immediately.</li>
+<li><em>Do this instead</em>: Hunt and write rules around <strong>behaviors</strong> (parent-child chains, access masks, command flags, protocol anomalies) at the top of the Pyramid of Pain.</li>
+</ul>
+</li>
+<li><strong>Shipping untested rules straight to production SOC queues</strong>:<ul>
+<li><em>Why it fails</em>: One untested rule that fires 3,000 times overnight teaches analysts to ignore <em>all</em> your rules.</li>
+<li><em>Do this instead</em>: Always backtest against 7–30 days of historical logs in <code>experimental</code> / shadow mode first; verify daily alert volume before waking up Tier 1.</li>
+</ul>
+</li>
+<li><strong>Checking &quot;ATT&amp;CK Green&quot; on paper without testing live telemetry</strong>:<ul>
+<li><em>Why it fails</em>: Assuming Sysmon or EDR logs something doesn&#39;t mean the field actually reaches your SIEM or that your rule handles <code>pwsh.exe</code> as well as <code>powershell.exe</code>.</li>
+<li><em>Do this instead</em>: Run Atomic Red Team / Caldera purple-team tests quarterly and confirm the alert actually fires end-to-end.</li>
+</ul>
+</li>
+<li><strong>Ingesting raw CTI feeds straight into automated firewall blocks without warning lists</strong>:<ul>
+<li><em>Why it fails</em>: Bad open-source feeds occasionally list Google DNS (<code>8.8.8.8</code>), Cloudflare, or Office 365 IPs—causing instant outages if auto-blocked.</li>
+<li><em>Do this instead</em>: Apply MISP warning lists, confidence thresholds, and short TTLs before automating blocks.</li>
+</ul>
+</li>
+<li><strong>Hunting without recording what you checked (&quot;Nothing bad found&quot;)</strong>:<ul>
+<li><em>Why it fails</em>: Next month another hunter wastes 4 hours running the exact same dead-end query—or misses a telemetry gap you already noticed.</li>
+<li><em>Do this instead</em>: Log every hunt&#39;s hypothesis, query, date range, telemetry gaps found, and outcome in a shared hunt notebook.</li>
+</ul>
+</li>
+</ol>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Category</th>
+<th align="left">Tools &amp; References</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Detection Languages</strong></td>
+<td align="left">Sigma (<code>sigma-cli</code> / <code>pySigma</code>), YARA (<code>yara-python</code>), KQL / SPL / EQL</td>
+</tr>
+<tr>
+<td align="left"><strong>Endpoint Telemetry &amp; Hunting</strong></td>
+<td align="left">Sysmon, Osquery, Velociraptor, <a href="https://www.ossec.net" target="_blank" rel="noopener noreferrer">OSSEC</a>, <a href="https://sysdig.com" target="_blank" rel="noopener noreferrer">Sysdig Falco</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Network &amp; Web Shell Hunts</strong></td>
+<td align="left"><a href="https://www.zeek.org" target="_blank" rel="noopener noreferrer">Zeek</a>, <a href="https://suricata.io" target="_blank" rel="noopener noreferrer">Suricata</a>, <a href="https://github.com/CiscoCXSecurity/NeoPI" target="_blank" rel="noopener noreferrer">NeoPI</a>, <a href="https://github.com/matterpreter/DefenderCheck" target="_blank" rel="noopener noreferrer">DefenderCheck</a></td>
+</tr>
+<tr>
+<td align="left"><strong>CTI &amp; Brand / Leak Monitoring</strong></td>
+<td align="left">MISP, OpenCTI, <a href="https://github.com/elceef/dnstwist" target="_blank" rel="noopener noreferrer">dnstwist</a>, <a href="https://phishtank.com" target="_blank" rel="noopener noreferrer">PhishTank</a>, <a href="https://toolbar.netcraft.com" target="_blank" rel="noopener noreferrer">Netcraft</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Validation &amp; Attack Simulation</strong></td>
+<td align="left">Atomic Red Team, MITRE Caldera, VECTR, <code>EVTX-ATTACK-SAMPLES</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li>Deepen Sysmon, EDR, and Windows Event Forwarding skills in <a href="endpoint-security-edr-and-sysmon.html">Endpoint Security, EDR &amp; Sysmon</a>.</li>
+<li>Master intelligence lifecycles and ATT&amp;CK mapping in <a href="threat-intelligence-and-mitre-attack.html">Threat Intelligence &amp; MITRE ATT&amp;CK</a>.</li>
+<li>Pair hunting workflows with triage queues in <a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a> and harden cloud targets in <a href="cloud-and-infrastructure-hardening.html">Cloud &amp; Infrastructure Hardening</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

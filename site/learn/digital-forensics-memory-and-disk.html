@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Forensics: Memory &amp; Disk | Cyber Mind Space</title>
+<meta name="description" content="When a computer is hacked, the attacker almost always leaves footprints behind—even if they delete their malware and clear the obvious event logs. Digital...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/digital-forensics-memory-and-disk.html">
+<meta property="og:title" content="Digital Forensics: Memory &amp; Disk">
+<meta property="og:description" content="When a computer is hacked, the attacker almost always leaves footprints behind—even if they delete their malware and clear the obvious event logs. Digital...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Digital Forensics: Memory &amp; Disk</h1>
+<p><a href="../../index.html#/digital-forensics-memory-and-disk">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>When a computer is hacked, the attacker almost always leaves footprints behind—even if they delete their malware and clear the obvious event logs. <strong>Digital Forensics</strong> is the science of capturing those footprints safely without accidentally smudging them, and reconstructing <strong>exactly what happened, minute by minute</strong>.</p>
+<p>Why split <strong>Memory (RAM)</strong> and <strong>Disk</strong> forensics?</p>
+<ul>
+<li><strong>Memory (RAM)</strong> is like the crime scene <em>while the intruder is still inside</em>: it holds running hidden processes, injected shellcode, unencrypted payloads, active network connections, and passwords sitting in plaintext—all of which <strong>vanish the instant someone pulls the power cord</strong>.</li>
+<li><strong>Disk</strong> is the long-term filing cabinet: even after a reboot or file deletion, Windows and Linux quietly track every program ever launched, every USB drive plugged in, every folder opened, and every file created or renamed inside hidden system databases.</li>
+</ul>
+<p>This roadmap walks you step-by-step through forensic acquisition (Order of Volatility and Chain of Custody), live <strong>Volatility 3</strong> memory analysis, deep <strong>Windows NTFS/Registry/Execution artifacts</strong> (<code>$MFT</code>, <code>$UsnJrnl</code>, Amcache, Shimcache, Prefetch), and building investigations with <strong>Eric Zimmerman&#39;s tools</strong> and <strong>Autopsy</strong>.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Make sure you know how operating systems store files, processes, and logs before dissecting raw disk/RAM images:</p>
+<ul>
+<li><a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> — Windows Registry hives, processes/DLLs, NTFS file paths, and Linux <code>/proc</code></li>
+<li><a href="incident-response-and-dfir.html">Incident Response &amp; DFIR</a> — The big-picture PICERL response lifecycle and containment rules</li>
+<li><a href="cryptography-and-pki.html">Cryptography &amp; PKI</a> — Why <code>SHA-256</code> hashing proves evidence was never altered</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>In forensics, <strong>process matters as much as skill</strong>: mishandling evidence can destroy volatile clues or make findings inadmissible.</p>
+<h3 id="phase-1-order-of-volatility-acquisition--chain-of-custody">Phase 1: Order of Volatility, Acquisition &amp; Chain of Custody</h3>
+<p>Capture evidence in the right order and prove nobody tampered with it.</p>
+<ul>
+<li class="task">Memorize <strong>RFC 3227 Order of Volatility</strong> (most fragile first):<ol>
+<li>CPU registers &amp; cache</li>
+<li><strong>RAM / Memory</strong> (plus swap/pagefile)</li>
+<li>Live network connections, ARP cache, routing table, running process list</li>
+<li>Temporary filesystems (<code>/tmp</code>, mounted RAM disks)</li>
+<li><strong>Hard Disk / SSD / Cloud EBS Volume Snapshots</strong></li>
+<li>Remote logs, backups, archival media</li>
+</ol>
+</li>
+<li class="task">Practice <strong>Memory Acquisition</strong> safely on lab VMs using <strong>WinPmem</strong> or <strong>Magnet RAM Capture</strong> (Windows), <strong>AVML</strong> or <strong>LiME</strong> (Linux), or hypervisor snapshots (<code>.vmem</code> / <code>.mem</code>)</li>
+<li class="task">Practice <strong>Disk Acquisition</strong> using <strong>FTK Imager</strong>, <strong><code>dd</code> / <code>dc3dd</code></strong>, or <strong>KAPE</strong> (for fast targeted triage collections instead of waiting hours to copy a 2 TB drive!)</li>
+<li class="task">Maintain <strong>Chain of Custody &amp; Integrity</strong>: compute <code>SHA-256</code> hashes at collection time, document <em>who/what/when/where</em> in UTC, lock originals in read-only storage (hardware write-blockers for physical drives), and <strong>always analyze a verified copy</strong></li>
+</ul>
+<p><strong>Done When:</strong> You can acquire a memory dump and a targeted triage image from a lab VM, generate <code>SHA-256</code> hashes for both, and explain why shutting down a suspect server before dumping RAM is usually a mistake.</p>
+<h3 id="phase-2-memory-forensics-with-volatility-3">Phase 2: Memory Forensics with Volatility 3</h3>
+<p>Uncover stealthy malware, injected code, and network activity directly from RAM dumps.</p>
+<ul>
+<li class="task">Set up <strong>Volatility 3</strong> cleanly (Python 3 virtual environment) and verify symbol table downloads</li>
+<li class="task">Run the core <strong>Windows Memory Triage Workflow</strong>:<ul>
+<li><code>windows.info</code> — OS build, architecture, kernel base, capture timestamp</li>
+<li><code>windows.pstree</code> vs. <code>windows.psscan</code> — spot hidden/unlinked processes (<code>psscan</code> finds processes <code>pslist</code> misses!) and weird parent-child trees (<code>winword.exe</code> -&gt; <code>cmd.exe</code>, or <code>svchost.exe</code> not under <code>services.exe</code>)</li>
+<li><code>windows.cmdline</code> &amp; <code>windows.envars</code> — recover full attacker command lines and staged variables</li>
+<li><code>windows.netscan</code> — find active, listening, or recently closed C2 sockets and which PID owned them</li>
+<li><code>windows.malfind</code> — locate <code>PAGE_EXECUTE_READWRITE</code> memory regions containing unbacked shellcode or injected PE headers (<code>4d 5a</code> / <code>MZ</code>)</li>
+<li><code>windows.dlllist</code> &amp; <code>windows.handles</code> — verify loaded DLLs and open file/mutex/registry handles</li>
+<li><code>windows.dumpfiles</code> / <code>--dump</code> — carve suspicious executables or injected DLLs straight out of RAM for malware analysis</li>
+</ul>
+</li>
+<li class="task">Run core <strong>Linux Memory Triage</strong> (<code>linux.bash</code>, <code>linux.pslist</code>, <code>linux.lsof</code>, <code>linux.check_syscall</code>, <code>linux.lsmod</code>) to catch hidden rootkits and in-memory bash commands</li>
+</ul>
+<p><strong>Done When:</strong> Given a Windows memory dump, you can identify the malicious process by abnormal parent/path, extract its network C2 IP, locate an injected memory region with <code>malfind</code>, and dump the suspicious binary out of RAM.</p>
+<h3 id="phase-3-windows-disk-artifacts-zimmerman-tools--autopsy">Phase 3: Windows Disk Artifacts, Zimmerman Tools &amp; Autopsy</h3>
+<p>Reconstruct attacker activity across weeks or months using filesystem, execution, and Registry forensics.</p>
+<ul>
+<li class="task">Master <strong>NTFS Filesystem Forensics</strong>:<ul>
+<li><strong><code>$MFT</code> (Master File Table)</strong>: every file&#39;s size, parent folder, and MACB timestamps; compare <code>$STANDARD_INFORMATION</code> (<code>$SI</code>) vs. <code>$FILE_NAME</code> (<code>$FN</code>) timestamps to catch <strong>timestomping</strong>!</li>
+<li><strong><code>$UsnJrnl</code> (<code>$J</code>)</strong> &amp; <strong><code>$LogFile</code></strong>: NTFS change journal recording file creations, renames, and deletions (crucial for tracing ransomware encryption or deleted attacker tools)</li>
+</ul>
+</li>
+<li class="task">Master <strong>Evidence of Program Execution</strong> on Windows:<ul>
+<li><strong>Prefetch (<code>C:\Windows\Prefetch\*.pf</code>)</strong>: run count, last 8 execution timestamps, and files/DLLs referenced</li>
+<li><strong>Amcache (<code>Amcache.hve</code>)</strong>: SHA-1 hashes, paths, publisher info of executed binaries</li>
+<li><strong>Shimcache (<code>SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatCache</code>)</strong>: programs observed by OS compatibility engine (even if deleted!)</li>
+<li><strong>BAM / DAM</strong> &amp; <strong>UserAssist</strong> (GUI launches in <code>NTUSER.DAT</code>, ROT-13 encoded)</li>
+<li><strong>SRUM (<code>SRUDB.dat</code>)</strong>: per-application network bytes sent/received and CPU usage over 30–60 days</li>
+</ul>
+</li>
+<li class="task">Master <strong>Registry, Folder Access &amp; Persistence Artifacts</strong>:<ul>
+<li><strong>Shellbags</strong> (<code>UsrClass.dat</code> / <code>NTUSER.DAT</code>): proves a user opened specific folders—even deleted ones or network/USB shares!</li>
+<li><strong>LNK Files &amp; Jump Lists</strong>: target paths, volume serial numbers, timestamps of opened files</li>
+<li><strong>USB History</strong>: <code>SYSTEM\CurrentControlSet\Enum\USBSTOR</code></li>
+</ul>
+</li>
+<li class="task">Process artifacts cleanly using <strong>Eric Zimmerman&#39;s CLI Tools</strong> (<code>MFTECmd</code>, <code>PECmd</code>, <code>AmcacheParser</code>, <code>AppCompatCacheParser</code>, <code>RECmd</code>, <code>EvtxECmd</code> + <strong>Timeline Explorer</strong>), <strong>Autopsy</strong>, and <strong>Plaso (<code>log2timeline</code>)</strong> super-timelines</li>
+</ul>
+<p><strong>Done When:</strong> You can parse <code>$MFT</code>, Prefetch, and <code>NTUSER.DAT</code> from a test Windows image using Eric Zimmerman tools or Autopsy, spot a simulated timestomped or deleted executable, and assemble a chronological UTC timeline.</p>
+<h3 id="phase-4-defensible-findings-and-expert-reporting">Phase 4: Defensible Findings and Expert Reporting</h3>
+<p>A finding is only useful if another examiner can repeat it and a non-technical reader can trust it.</p>
+<ul>
+<li class="task">Validate every key finding with a <strong>second tool or by hand</strong> (for example, parse one Prefetch or <code>$MFT</code> record in a hex editor)</li>
+<li class="task">Separate <strong>fact, interpretation, and opinion</strong> in writing, and state what the evidence cannot prove (Shimcache alone does not prove execution on modern Windows)</li>
+<li class="task">Plan acquisition for <strong>encrypted disks, SSDs with TRIM, cloud snapshots, and mobile devices</strong>, where the classic pull-the-plug method loses evidence</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Work a public practice image from start to finish and publish a full report: chain of custody, hashes, method, UTC timeline, findings, limits, and an executive summary.</p>
+<p><strong>Done When:</strong> A peer can follow your report with the same image and reach the same three main findings without asking you a question.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="1-volatility-3-essential-investigation-commands">1. Volatility 3 Essential Investigation Commands</h3>
+<div class="code"><pre tabindex="0"><code># 1. Verify OS profile and dump metadata
+python3 vol.py -f suspect.raw windows.info
+
+# 2. Check process tree (normal vs. pool scan for hidden/terminated processes)
+python3 vol.py -f suspect.raw windows.pstree
+python3 vol.py -f suspect.raw windows.psscan
+
+# 3. Inspect command lines and network sockets
+python3 vol.py -f suspect.raw windows.cmdline
+python3 vol.py -f suspect.raw windows.netscan
+
+# 4. Hunt injected code / process hollowing and dump suspicious memory pages
+mkdir -p ./carved
+python3 vol.py -f suspect.raw -o ./carved windows.malfind --dump</code></pre></div>
+<h3 id="2-eric-zimmerman-cli-workflow-windows-dfir-workstation">2. Eric Zimmerman CLI Workflow (Windows DFIR Workstation)</h3>
+<div class="code"><pre tabindex="0"><code># Parse $MFT to CSV for super-fast searching in Timeline Explorer
+MFTECmd.exe -f &quot;D:\Evidence\C\`$MFT&quot; --csv &quot;D:\Analysis\CSV&quot; --csvf mft.csv
+
+# Parse NTFS $UsnJrnl ($J) alongside $MFT to resolve full paths of deleted files
+MFTECmd.exe -f &quot;D:\Evidence\C\`$Extend\`$UsnJrnl:`$J&quot; -m &quot;D:\Evidence\C\`$MFT&quot; --csv &quot;D:\Analysis\CSV&quot; --csvf usnjrnl.csv
+
+# Parse all Prefetch files into a single execution timeline CSV
+PECmd.exe -d &quot;D:\Evidence\C\Windows\Prefetch&quot; --csv &quot;D:\Analysis\CSV&quot; --csvf prefetch.csv
+
+# Parse Amcache and Shimcache
+AmcacheParser.exe -f &quot;D:\Evidence\C\Windows\AppCompat\Programs\Amcache.hve&quot; --csv &quot;D:\Analysis\CSV&quot;
+AppCompatCacheParser.exe -f &quot;D:\Evidence\C\Windows\System32\config\SYSTEM&quot; --csv &quot;D:\Analysis\CSV&quot;
+
+# Parse all exported .evtx logs into one unified CSV
+EvtxECmd.exe -d &quot;D:\Evidence\C\Windows\System32\winevt\Logs&quot; --csv &quot;D:\Analysis\CSV&quot; --csvf evtx.csv</code></pre></div>
+<h3 id="3-hands-on-labs-tryhackme">3. Hands-On Labs (TryHackMe)</h3>
+<ul>
+<li><a href="https://tryhackme.com/room/memoryforensics" target="_blank" rel="noopener noreferrer">Memory Forensics</a> — Extract processes, command history, and hidden artifacts from RAM</li>
+<li><a href="https://tryhackme.com/room/bpvolatility" target="_blank" rel="noopener noreferrer">BP: Volatility</a> — Full Volatility memory-analysis challenge</li>
+<li><a href="https://tryhackme.com/room/autopsy2ze0" target="_blank" rel="noopener noreferrer">Autopsy</a> — Disk image ingestion, deleted file recovery, and artifact timeline analysis</li>
+<li><a href="https://tryhackme.com/room/forensics" target="_blank" rel="noopener noreferrer">Forensics</a> — Foundational disk and memory investigation skills</li>
+<li><a href="https://tryhackme.com/room/revilcorp" target="_blank" rel="noopener noreferrer">REvil Corp</a> — Investigate a realistic ransomware intrusion</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Rebooting or shutting down a compromised machine &quot;to be safe&quot;</strong>: Turning off power wipes RAM—destroying fileless malware, encryption keys, unlogged network sockets, and injected shellcode forever. Use network isolation (<code>EDR isolate</code> or pull the Ethernet cable / disable Wi-Fi) first.</li>
+<li><strong>Running forensic tools directly off a live suspect drive without capturing first (or writing output to the suspect disk)</strong>: Writing 2 GB of output logs onto <code>C:\</code> overwrites unallocated clusters containing the exact deleted malware or <code>$UsnJrnl</code> entries you wanted to recover!</li>
+<li><strong>Trusting <code>$STANDARD_INFORMATION</code> timestamps blindly</strong>: Tools like <code>timestomp</code> easily backdate <code>$SI</code> Created/Modified times to match <code>2019</code> Windows system files. Always cross-check <code>$FN</code> (<code>$FILE_NAME</code>) timestamps in <code>$MFT</code> and <code>$UsnJrnl</code> sequence numbers.</li>
+<li><strong>Confusing Shimcache (<code>AppCompatCache</code>) with guaranteed execution</strong>: Shimcache records binaries Windows <em>examined</em> (for example, just browsing a folder in Explorer or checking compatibility)—unlike <strong>Prefetch</strong> or <strong>BAM</strong>, Shimcache alone does not prove a binary actually ran without corroboration.</li>
+<li><strong>Mixing local timezones in timelines</strong>: Daylight savings and different user timezones ruin incident reconstruction. Convert <strong>every</strong> artifact and log strictly to <strong>UTC</strong> from minute one.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Volatility 3</strong></td>
+<td align="left">Industry-standard open-source RAM forensics framework</td>
+<td align="left"><a href="https://www.volatilityfoundation.org/" target="_blank" rel="noopener noreferrer">volatilityfoundation.org</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Eric Zimmerman Tools + Timeline Explorer</strong></td>
+<td align="left">Gold-standard suite for <code>$MFT</code>, <code>$UsnJrnl</code>, Prefetch, Registry &amp; EVTX</td>
+<td align="left"><a href="https://ericzimmerman.github.io/" target="_blank" rel="noopener noreferrer">ericzimmerman.github.io</a></td>
+</tr>
+<tr>
+<td align="left"><strong>KAPE</strong></td>
+<td align="left">Fast targeted artifact collection &amp; automated parsing (free for individual/triage use)</td>
+<td align="left"><a href="https://www.kroll.com/en/services/cyber-risk/incident-response-litigation-support/kroll-artifact-parser-extractor-kape" target="_blank" rel="noopener noreferrer">kroll.com/en/services/cyber-risk/incident-response-litigation-support/kroll-artifact-parser-extractor-kape</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Autopsy / The Sleuth Kit</strong></td>
+<td align="left">Graphical open-source disk image browser, file carver &amp; timeline tool</td>
+<td align="left"><a href="https://www.autopsy.com/" target="_blank" rel="noopener noreferrer">autopsy.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Velociraptor</strong></td>
+<td align="left">Remote fleet-wide artifact collection &amp; live DFIR</td>
+<td align="left"><a href="https://docs.velociraptor.app/" target="_blank" rel="noopener noreferrer">docs.velociraptor.app</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Plaso (<code>log2timeline</code>) &amp; Timesketch</strong></td>
+<td align="left">Build and collaborate on massive multi-source UTC super-timelines</td>
+<td align="left"><a href="https://timesketch.org/" target="_blank" rel="noopener noreferrer">timesketch.org</a></td>
+</tr>
+<tr>
+<td align="left"><strong>SANS DFIR Posters</strong></td>
+<td align="left">Free printable cheat sheets for Windows Artifacts, Memory &amp; Linux Forensics</td>
+<td align="left"><a href="https://www.sans.org/posters/" target="_blank" rel="noopener noreferrer">sans.org/posters</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li>Tie forensic discoveries back into full-scale containment and recovery in <a href="incident-response-and-dfir.html">Incident Response &amp; DFIR</a></li>
+<li>Reverse engineer binaries you carved out of RAM or disk in <a href="malware-analysis-and-reverse-engineering.html">Malware Analysis &amp; Reverse Engineering</a></li>
+<li>Correlate host forensic timelines with packet captures in <a href="network-defense-and-pcap-analysis.html">Network Defense &amp; PCAP Analysis</a></li>
+</ul>
+
+</main>
+</body>
+</html>

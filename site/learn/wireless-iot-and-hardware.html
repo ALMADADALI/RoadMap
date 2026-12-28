@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless, IoT &amp; Hardware Hacking | Cyber Mind Space</title>
+<meta name="description" content="Offensive assessment of 802.11 Wi-Fi networks, Bluetooth/BLE, software-defined radio (SDR), embedded IoT firmware, hardware debug interfaces...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/wireless-iot-and-hardware.html">
+<meta property="og:title" content="Wireless, IoT &amp; Hardware Hacking">
+<meta property="og:description" content="Offensive assessment of 802.11 Wi-Fi networks, Bluetooth/BLE, software-defined radio (SDR), embedded IoT firmware, hardware debug interfaces...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Wireless, IoT &amp; Hardware Hacking</h1>
+<p><a href="../../index.html#/wireless-iot-and-hardware">Open this lesson with task ticks and the star map</a></p>
+<p>Offensive assessment of 802.11 Wi-Fi networks, Bluetooth/BLE, software-defined radio (SDR), embedded IoT firmware, hardware debug interfaces (UART/JTAG/SPI), and industrial control systems (ICS/OT).</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Not every computer looks like a laptop or cloud server. Wi-Fi routers, smart locks, medical sensors, factory controllers, and wireless key fobs all run small computers inside plastic boxes—and many of them ship with weak wireless settings, hardcoded root passwords inside their firmware, or exposed debugging pins right on the circuit board.</p>
+<p>This roadmap takes you from the airwaves down to the silicon in three layers:</p>
+<ul>
+<li><strong>Wireless (Wi-Fi &amp; Bluetooth):</strong> Auditing how devices talk over radio waves (<code>802.11</code> Wi-Fi, BLE) in a home lab Faraday/isolated setup.</li>
+<li><strong>Firmware &amp; Radio (IoT &amp; SDR):</strong> Unpacking the software image (<code>firmware.bin</code>) inside a router or camera to find hardcoded secrets, and inspecting sub-GHz radio signals with a cheap USB SDR dongle.</li>
+<li><strong>Physical Board &amp; Industrial Systems (Hardware &amp; ICS/OT):</strong> Connecting directly to circuit-board debug ports (<code>UART</code>, <code>SPI</code>, <code>JTAG</code>) and understanding industrial protocols like Modbus safely.</li>
+</ul>
+<p>Because wireless signals cross walls and hardware devices can be permanently bricked—or control physical machinery—strict physical isolation and explicit authorization matter here more than anywhere else.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Make sure your networking, Linux CLI, and basic cryptography skills are solid before attaching wireless adapters or hardware probes:</p>
+<ul>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — MAC addresses, 802.11 frames vs. Ethernet, DHCP/EAP, and TCP/UDP basics</li>
+<li><a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a> — Linux network interfaces, SquashFS/embedded Linux filesystems, and serial terminals</li>
+<li><a href="cryptography-and-pki.html">Cryptography &amp; PKI</a> — PSK vs. Enterprise PKI/RADIUS (<code>PEAP</code>/<code>EAP-TLS</code>), hashing, and why weak passphrases crack fast</li>
+<li><a href="reconnaissance-and-footprinting.html">Reconnaissance and Footprinting</a> — Using Shodan/Censys safely to understand exposed IoT/OT footprints (never touching live targets)</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-80211-wireless-fundamentals-and-iot-recon">Phase 1: 802.11 Wireless Fundamentals and IoT Recon</h3>
+<p>In Phase 1, you learn how Wi-Fi works at the packet level and practice capturing and auditing handshakes strictly against your <strong>own</strong> dedicated lab router.</p>
+<ul>
+<li class="task">Understand <strong>802.11 architecture &amp; monitor mode</strong>: channels, BSSID vs. ESSID, management/control/data frames, managed vs. monitor mode, and compatible USB Wi-Fi chipsets (packet injection support)</li>
+<li class="task">Practice <strong>WEP, WPA/WPA2-PSK, and PMKID auditing</strong> on your own test AP: capture a 4-way EAPOL handshake or clientless PMKID (<code>hcxdumptool</code>) and crack test passphrases with <code>aircrack-ng</code> or <code>hashcat</code> (<code>-m 22000</code>)</li>
+<li class="task">Understand <strong>WPS risks &amp; passive mapping</strong>: WPS PIN / Pixie Dust flaws (<code>reaver</code>, <code>bully</code>) and passive Wi-Fi logging (<code>Kismet</code>, <code>WiGLE</code>)</li>
+<li class="task">Perform <strong>passive IoT/hardware recon</strong>: look up hardware internals, PCB photos, and operating frequencies for devices you own using <a href="https://www.fcc.gov/oet/ea/fccid" target="_blank" rel="noopener noreferrer">FCC ID Search</a> before opening a single screw</li>
+</ul>
+<p><strong>Done When:</strong> Using your own isolated test router and a spare client device, you can switch a compatible adapter into monitor mode, capture a WPA2 4-way handshake cleanly, convert it to <code>.hc22000</code>, and crack a lab test password with <code>hashcat</code>.</p>
+<h3 id="phase-2-evil-twin-wpa3-bluetoothble-and-firmware-analysis">Phase 2: Evil Twin, WPA3, Bluetooth/BLE, and Firmware Analysis</h3>
+<p>In Phase 2, you audit enterprise wireless authentication, Bluetooth Low Energy (BLE) devices, and extract real embedded Linux filesystems from vendor firmware images.</p>
+<ul>
+<li class="task">Understand <strong>Rogue AP &amp; Evil Twin attacks</strong> (authorized engagements/labs only): captive portals (<code>Wifiphisher</code>) and Enterprise RADIUS impersonation (<code>hostapd-wpe</code>, <code>eaphammer</code>) targeting <code>PEAP</code>/<code>MSCHAPv2</code> when client devices skip certificate validation</li>
+<li class="task">Study <strong>WPA3-SAE security</strong>: Dragonblood downgrade risks in WPA2/WPA3 transition mode, timing side-channels, and why enforcing pure WPA3 + strong passphrases matters</li>
+<li class="task">Audit <strong>Bluetooth Classic &amp; BLE</strong> on devices you own: passive/active scanning (<code>bluetoothctl</code>, <code>hcitool</code>), enumerating GATT services and characteristics (<code>gatttool</code>, <code>bettercap</code>), sniffing connections (<code>BtleJack</code>, <code>Ubertooth</code>), and testing replay/unauthenticated writes</li>
+<li class="task">Extract and analyze <strong>embedded firmware</strong>: download a vendor <code>.bin</code> update for a lab router, unpack its filesystem (<code>binwalk</code>, <code>unsquashfs</code>, <code>jefferson</code>), hunt for hardcoded credentials/private keys (<code>grep</code> or <code>EMBA</code>), and emulate extracted ARM/MIPS binaries with <code>QEMU</code></li>
+</ul>
+<p><strong>Done When:</strong> You can download a sample router firmware image, extract its SquashFS filesystem with <code>binwalk</code>, locate hardcoded scripts or web binaries, and emulate one binary locally using <code>qemu-arm-static</code> or <code>qemu-mips-static</code>.</p>
+<h3 id="phase-3-rfsdr-hardware-buses-uartjtagspi-and-icsot">Phase 3: RF/SDR, Hardware Buses (UART/JTAG/SPI), and ICS/OT</h3>
+<p>In Phase 3, you step down to radio waveforms, physical PCB serial/flash interfaces, and industrial control protocols in dedicated lab setups.</p>
+<ul>
+<li class="task">Explore <strong>Software-Defined Radio (SDR)</strong>: capture and demodulate sub-GHz ISM signals (433MHz / 868MHz / 915MHz) from your own key fobs/weather sensors using RTL-SDR or HackRF One, <code>gqrx</code>, <code>rtl_433</code>, and <code>Universal Radio Hacker (URH)</code></li>
+<li class="task">Interface with <strong>Hardware Debug Buses</strong> safely (always verify voltage—3.3V vs. 5V—with a multimeter first!):<ul>
+<li><strong>UART:</strong> Identify <code>GND</code>/<code>TX</code>/<code>RX</code> pins and connect a USB-to-TTL adapter (<code>screen</code>/<code>minicom</code> at 115200/9600 baud) to inspect boot logs or <code>U-Boot</code> / root shells</li>
+<li><strong>SPI / I2C / NAND Flash:</strong> Dump flash chips (<code>flashrom</code>, SOIC-8 clips, Bus Pirate, FT232H) when firmware images aren&#39;t publicly downloadable</li>
+<li><strong>JTAG / SWD:</strong> Discover debug pinouts (<code>JTAGulator</code>), halt CPUs, dump RAM, and attach <code>OpenOCD</code> + <code>GDB</code></li>
+</ul>
+</li>
+<li class="task">Learn <strong>ICS / OT &amp; SCADA protocol basics</strong> in virtualized labs ONLY: inspect Modbus TCP (502), S7comm (102), DNP3, BACnet, and EtherNet/IP safely (<code>s7scan</code>, <code>plcscan</code>, <code>pymodbus</code>)</li>
+</ul>
+<p><strong>Done When:</strong> On a cheap sacrificial lab router or microcontroller, you can identify UART pins with a multimeter, read the boot console over USB-TTL, or capture and decode a 433MHz sensor signal in <code>URH</code> / <code>rtl_433</code>.</p>
+<h3 id="phase-4-full-product-security-assessments">Phase 4: Full Product Security Assessments</h3>
+<p>A product is a device, an app, a cloud service, and an update system. Test all four.</p>
+<ul>
+<li class="task">Threat model the <strong>whole product</strong>: device, radio, mobile app, cloud API, updates, factory, and end of life</li>
+<li class="task">Review <strong>secure boot, signed updates, and key storage</strong>, and check whether one device&#39;s key opens every device</li>
+<li class="task">Learn the <strong>rules</strong> that apply, such as ETSI EN 303 645 and the EU Cyber Resilience Act, and how to report a flaw to a hardware vendor</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Buy a cheap device you own and publish an assessment: photos, firmware analysis, network traffic, threat model, and advice. Report unfixed issues to the vendor before you publish.</p>
+<p><strong>Done When:</strong> You can explain which single weakness puts all devices of that model at risk, and what the vendor should change in the next version.</p>
+<h2 id="practice">Practice</h2>
+<p>Wireless and hardware testing requires patience and physical safety:</p>
+<ol>
+<li><strong>Build an isolated test bench:</strong> Use a spare router disconnected from your home/work internet, set up a sacrificial SSID (e.g., <code>LAB-TEST-ONLY</code>), and verify the exact BSSID before running any capture or deauth command.</li>
+<li><strong>Read hardware specs before touching a soldering iron:</strong> Check the FCC ID first—it often gives you high-res internal board photos and chip model numbers without risking damage.</li>
+<li><strong>Never connect an unknown pin without measuring voltage first:</strong> Putting 5V onto a 3.3V UART pin or shorting <code>VCC</code> to <code>GND</code> permanently fries test boards.</li>
+<li><strong>Analyze firmware offline first:</strong> 80% of IoT security bugs are found statically inside unpacked <code>/etc</code>, <code>/www</code>, and <code>/usr/sbin</code> directories before you ever touch hardware probes.</li>
+</ol>
+<h3 id="practical-command-playbook">Practical Command Playbook</h3>
+<div class="code"><pre tabindex="0"><code># 1. Enable monitor mode &amp; capture a WPA2 handshake on YOUR lab AP (replace BSSID &amp; channel)
+sudo airmon-ng check kill
+sudo airmon-ng start wlan0
+sudo airodump-ng -c 6 --bssid AA:BB:CC:DD:EE:FF -w lab_capture wlan0mon
+sudo aireplay-ng -0 5 -a AA:BB:CC:DD:EE:FF wlan0mon
+
+# 2. Crack lab WPA2 handshake with aircrack-ng or hashcat
+aircrack-ng -w /usr/share/wordlists/rockyou.txt lab_capture-01.cap
+hcxpcapngtool -o hash.hc22000 lab_capture-01.cap
+hashcat -m 22000 hash.hc22000 /usr/share/wordlists/rockyou.txt
+
+# 3. Extract and inspect an IoT firmware image
+binwalk -e firmware.bin
+grep -rIlE &quot;BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|passw(or)?d&quot; _firmware.bin.extracted/squashfs-root/
+
+# 4. Emulate an extracted ARM web binary locally with QEMU user-mode
+qemu-arm-static -L ./squashfs-root ./squashfs-root/usr/sbin/httpd
+
+# 5. Inspect BLE GATT services on an owned test device
+sudo hcitool lescan
+gatttool -b AA:BB:CC:DD:EE:FF --primary
+gatttool -b AA:BB:CC:DD:EE:FF --characteristics</code></pre></div>
+<h3 id="mapped-tryhackme-labs">Mapped TryHackMe Labs</h3>
+<ul>
+<li><a href="https://tryhackme.com/room/wifihacking101" target="_blank" rel="noopener noreferrer">Wi-Fi Hacking 101</a></li>
+<li><a href="https://tryhackme.com/room/iotintro" target="_blank" rel="noopener noreferrer">Intro to IoT Pentesting</a></li>
+<li><a href="https://tryhackme.com/room/rfirmware" target="_blank" rel="noopener noreferrer">Firmware / Reverse Firmware (rfirmware)</a></li>
+<li><a href="https://tryhackme.com/room/attackingics1" target="_blank" rel="noopener noreferrer">Attacking ICS Plant #1</a></li>
+<li><a href="https://tryhackme.com/room/attackingics2" target="_blank" rel="noopener noreferrer">Attacking ICS Plant #2</a></li>
+<li><a href="https://tryhackme.com/room/printerhacking101" target="_blank" rel="noopener noreferrer">Printer Hacking 101</a></li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>NEVER send deauthentication frames, Evil Twin portals, or RF transmissions against neighbors&#39; Wi-Fi or public networks:</strong> Wi-Fi jamming/deauth and unauthorized RF interference violate both computer crime laws and telecommunications regulations (such as FCC rules). Test strictly on your own BSSID or inside an authorized engagement.</li>
+<li><strong>NEVER probe or interact with live ICS/OT or medical devices found on Shodan:</strong> Industrial PLCs, water valves, power relays, and medical devices have zero tolerance for malformed packets—even a basic port scan can crash a PLC and cause physical safety hazards or outages. Use virtual ICS labs only.</li>
+<li><strong>Don&#39;t transmit on restricted radio frequencies with an SDR:</strong> Receiving with an RTL-SDR is passive; transmitting with a HackRF without a license or RF shielding/Faraday cage can interfere with emergency, aviation, or cellular bands.</li>
+<li><strong>Don&#39;t skip checking BSSID and channel filters in <code>aireplay-ng</code>:</strong> Running deauth without locking the exact target BSSID and channel can disrupt nearby networks you have no permission to touch.</li>
+<li><strong>Don&#39;t wire UART <code>VCC</code> by accident:</strong> USB-to-TTL serial debugging only needs <code>GND</code>, <code>TX</code>, and <code>RX</code> when the target board is already powered by its own adapter.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<ul>
+<li><strong>Wi-Fi Auditing:</strong> <a href="https://www.aircrack-ng.org/" target="_blank" rel="noopener noreferrer">Aircrack-ng</a>, <a href="https://www.kismetwireless.net/" target="_blank" rel="noopener noreferrer">Kismet</a>, <a href="https://github.com/ZerBea/hcxdumptool" target="_blank" rel="noopener noreferrer">hcxdumptool / hcxtools</a>, <a href="https://github.com/t6x/reaver-wps-fork-t6x" target="_blank" rel="noopener noreferrer">Reaver</a>, <a href="https://github.com/savio-code/fern-wifi-cracker" target="_blank" rel="noopener noreferrer">Fern Wifi Cracker</a>, <a href="https://wifiphisher.org/" target="_blank" rel="noopener noreferrer">Wifiphisher</a>, <a href="https://wigle.net/" target="_blank" rel="noopener noreferrer">WiGLE</a></li>
+<li><strong>BLE &amp; RF / SDR:</strong> <a href="https://www.bettercap.org/" target="_blank" rel="noopener noreferrer">BetterCAP</a>, <a href="https://github.com/virtualabs/btlejack" target="_blank" rel="noopener noreferrer">BtleJack</a>, <a href="https://github.com/zenware/bluemaho" target="_blank" rel="noopener noreferrer">BlueMaho</a>, <a href="https://github.com/jopohl/urh" target="_blank" rel="noopener noreferrer">Universal Radio Hacker (URH)</a>, <a href="https://github.com/merbanan/rtl_433" target="_blank" rel="noopener noreferrer">rtl_433</a>, <a href="https://gqrx.dk/" target="_blank" rel="noopener noreferrer">gqrx</a></li>
+<li><strong>Firmware &amp; Hardware:</strong> <a href="https://www.fcc.gov/oet/ea/fccid" target="_blank" rel="noopener noreferrer">FCC ID Search</a>, <a href="https://github.com/ReFirmLabs/binwalk" target="_blank" rel="noopener noreferrer">binwalk</a>, <a href="https://github.com/e-m-b-a/emba" target="_blank" rel="noopener noreferrer">EMBA</a>, <a href="https://www.flashrom.org/" target="_blank" rel="noopener noreferrer">flashrom</a>, <a href="https://openocd.org/" target="_blank" rel="noopener noreferrer">OpenOCD</a>, <a href="https://github.com/rapid7/IoTSeeker" target="_blank" rel="noopener noreferrer">IoTSeeker</a></li>
+<li><strong>OT / ICS (Lab Reference):</strong> <a href="https://github.com/klsecservices/s7scan" target="_blank" rel="noopener noreferrer">s7scan</a>, <a href="https://code.google.com/archive/p/plcscan/" target="_blank" rel="noopener noreferrer">plcscan</a>, <a href="https://github.com/digitalbond/Redpoint" target="_blank" rel="noopener noreferrer">Redpoint</a>, <a href="https://github.com/woj-ciech/Kamerka-GUI" target="_blank" rel="noopener noreferrer">Kamerka-GUI</a></li>
+</ul>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Reverse &amp; Exploit Extracted Binaries:</strong> Move to <a href="exploit-dev-and-binary-exploitation.html">Exploit Development and Binary Exploitation</a> to hunt memory corruption bugs inside extracted MIPS/ARM firmware binaries.</li>
+<li><strong>Crack Captured Handshakes Efficiently:</strong> Learn mask/rule optimization in <a href="password-cracking-and-credential-attacks.html">Password Cracking and Credential Attacks</a>.</li>
+<li><strong>Explore Mobile Hardware &amp; Radios:</strong> Read the <a href="android-hacking.html">Android Hacking Guide</a> for Radio Interface Layer (RIL) and mobile hardware/rooting topics.</li>
+<li><strong>Cross-Links:</strong> <a href="offensive-security.html">Offensive Security Index</a> · <a href="reconnaissance-and-footprinting.html">Reconnaissance and Footprinting</a> · <a href="osint-roadmap.html">OSINT Roadmap</a> · <a href="tryhackme-roadmap.html">TryHackMe Rooms Roadmap</a></li>
+</ul>
+
+</main>
+</body>
+</html>

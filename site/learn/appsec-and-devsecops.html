@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppSec &amp; DevSecOps | Cyber Mind Space</title>
+<meta name="description" content="Fixing a security bug in design or inside a pull request costs a fraction of cleaning up a breached production database. This playbook covers Secure SDLC,...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/appsec-and-devsecops.html">
+<meta property="og:title" content="AppSec &amp; DevSecOps">
+<meta property="og:description" content="Fixing a security bug in design or inside a pull request costs a fraction of cleaning up a breached production database. This playbook covers Secure SDLC,...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>AppSec &amp; DevSecOps</h1>
+<p><a href="../../index.html#/appsec-and-devsecops">Open this lesson with task ticks and the star map</a></p>
+<p>Fixing a security bug in design or inside a pull request costs a fraction of cleaning up a breached production database. This playbook covers <strong>Secure SDLC</strong>, <strong>STRIDE threat modeling</strong>, automated <strong>SAST / DAST / SCA / secret-scanning</strong> pipeline gates, <strong>SBOM</strong> and software supply-chain security, defensive HTTP security headers, and concrete code remediation patterns.</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Most security teams used to show up <strong>two days before launch</strong>, run a slow scan, hand developers a 200-page PDF of bugs, and get hated by everyone. <strong>AppSec &amp; DevSecOps</strong> fixes that by baking fast, helpful guardrails right into how software is designed, coded, built, and deployed.</p>
+<p>Instead of blocking every commit over trivia, you put lightweight automated checks in the developer workflow: <strong>secret scanners</strong> catch leaked API keys before they hit Git history, <strong>SAST</strong> catches dangerous patterns in your own code, <strong>SCA</strong> flags vulnerable open-source libraries, <strong>DAST</strong> pokes the running staging site for missing headers or injection bugs, and <strong>SBOMs</strong> track every third-party ingredient in your release so you know in seconds when the next Log4j hits.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Get comfortable with how web apps, code, and security fundamentals fit together first:</p>
+<ul>
+<li><a href="programming-and-scripting.html">Programming &amp; Scripting</a> — Read functions, variables, SQL queries, APIs, and Git workflows comfortably.</li>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — Understand HTTP methods, headers, cookies, CORS, and TLS.</li>
+<li><a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> — Know AuthN vs. AuthZ, trust boundaries, and STRIDE basics.</li>
+<li><a href="cloud-and-infrastructure-hardening.html">Cloud &amp; Infrastructure Hardening</a> — Pair app security with container and cloud IAM controls.</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>Move from securing software design on a whiteboard, to automating scanners inside CI/CD pipelines, to locking down software supply chains and fixing the highest-impact code bugs directly.</p>
+<h3 id="phase-1-secure-sdlc--threat-modeling-stride">Phase 1: Secure SDLC &amp; Threat Modeling (STRIDE)</h3>
+<p>In plain English, the cheapest bug you will ever fix is the one you spot on a whiteboard before anyone writes a single line of code. Phase 1 teaches you where security fits in the software lifecycle and how to run practical 30-minute threat models.</p>
+<h4 id="shifting-security-left-without-slowing-teams-down">Shifting Security Left Without Slowing Teams Down</h4>
+<ol>
+<li><strong>Design</strong>: Architecture review + lightweight <strong>STRIDE</strong> threat modeling whenever adding new services, auth flows, payment endpoints, or third-party integrations.</li>
+<li><strong>Code (IDE &amp; Pre-Commit)</strong>: Pre-commit secret hooks (<code>gitleaks</code>), IDE linters, and secure-by-default framework wrappers (ORMs, auto-escaping templates).</li>
+<li><strong>Build / CI</strong>: Fast SAST, SCA, IaC/container scans, and artifact signing.</li>
+<li><strong>Staging / Deploy</strong>: DAST smoke checks against ephemeral preview environments + verifying HTTP security headers.</li>
+<li><strong>Production</strong>: WAF rules, runtime telemetry, and a clear vulnerability disclosure policy (<code>/.well-known/security.txt</code>).</li>
+</ol>
+<h4 id="threat-modeling-with-stride">Threat Modeling with STRIDE</h4>
+<p>Draw the trust boundaries (Browser -&gt; API Gateway -&gt; Auth Service -&gt; Database) and ask six questions at every boundary:</p>
+<ul>
+<li><strong>S</strong>poofing -&gt; Can someone pretend to be another user/service? (<em>Fix: strong OIDC/FIDO2, strict JWT <code>alg</code>/<code>iss</code>/<code>aud</code> verification</em>).</li>
+<li><strong>T</strong>ampering -&gt; Can someone alter data in transit or storage? (<em>Fix: TLS, HMACs, parameterized SQL, strict server-side schema validation</em>).</li>
+<li><strong>R</strong>epudiation -&gt; Could someone deny performing an action? (<em>Fix: immutable structured audit logs with user IDs &amp; correlation IDs</em>).</li>
+<li><strong>I</strong>nformation Disclosure -&gt; Can someone read data they shouldn&#39;t? (<em>Fix: generic error messages, object-level authorization checks on every ID to kill IDOR/BOLA</em>).</li>
+<li><strong>D</strong>enial of Service -&gt; Can one user crash or starve the app? (<em>Fix: rate limits, pagination caps, upload size limits, regex timeouts</em>).</li>
+<li><strong>E</strong>levation of Privilege -&gt; Can a regular user hit admin routes? (<em>Fix: server-side default-deny RBAC/ABAC on every single endpoint</em>).</li>
+</ul>
+<h4 id="phase-1-checklist">Phase 1 Checklist</h4>
+<ul>
+<li class="task">Sketch a 4-box data-flow diagram for a login + file-upload feature, mark two trust boundaries, and list one STRIDE threat per letter.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/owasptop10" target="_blank" rel="noopener noreferrer">OWASP Top 10</a>, <a href="https://tryhackme.com/room/webfundamentals" target="_blank" rel="noopener noreferrer">Web Fundamentals</a>, and <a href="https://tryhackme.com/room/webappsec101" target="_blank" rel="noopener noreferrer">WebAppSec 101</a>.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/walkinganapplication" target="_blank" rel="noopener noreferrer">Walking An Application</a> and <a href="https://tryhackme.com/room/vulnerabilities101" target="_blank" rel="noopener noreferrer">Vulnerabilities 101</a>.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> Before a new API endpoint is built, you can run a 20-minute STRIDE review, pinpoint where AuthZ or input validation is needed, and list concrete acceptance criteria for developers.</p>
+</blockquote>
+<h3 id="phase-2-automated-testing-sast-dast-sca--secret-scanning">Phase 2: Automated Testing (SAST, DAST, SCA &amp; Secret Scanning)</h3>
+<p>In plain English, humans miss repetitive mistakes when shipping fast. Phase 2 puts four different security robots into CI/CD—each watching a different blind spot—while keeping noise low enough that engineers don&#39;t bypass them.</p>
+<h4 id="know-what-each-scanner-actually-finds">Know What Each Scanner Actually Finds</h4>
+<ul>
+<li><strong>Secret Scanning (<code>Gitleaks</code>, <code>TruffleHog</code>)</strong>: Catches AWS keys, database passwords, and <code>.env</code> files <em>before</em> they land in Git history. Remember: <code>git revert</code> or deleting a file later <strong>does not</strong> remove a leaked secret from Git history or forks—<strong>rotate the secret immediately</strong>.</li>
+<li><strong>SAST (Static Application Security Testing)</strong>: Reads your source code / AST without running the app (<strong>Semgrep</strong>, <strong>CodeQL</strong>, Checkmarx <code>CxSAST</code>, Veracode, Flawfinder/Splint for C/C++). Write custom Semgrep rules tailored to your exact framework so findings have near-zero false positives.</li>
+<li><strong>SCA (Software Composition Analysis)</strong>: Scans <code>package.json</code>, <code>requirements.txt</code>, <code>pom.xml</code>, <code>go.mod</code> for vulnerable third-party libraries and risky licenses (<strong>Snyk</strong>, Dependabot, OWASP Dependency-Check, Trivy, Retire.js).</li>
+<li><strong>DAST (Dynamic Application Security Testing)</strong>: Attacks a live running staging/preview app over HTTP to spot missing headers, reflected XSS, SQLi, and misconfigured CORS (<strong>OWASP ZAP</strong>, Nuclei, Burp Enterprise, Nikto, Wapiti).</li>
+</ul>
+<h4 id="smart-cicd-rollout-strategy">Smart CI/CD Rollout Strategy</h4>
+<ol>
+<li>Start non-blocking (<code>warn</code> / PR comment) for 2 weeks so you can tune out noisy rules.</li>
+<li>Only <strong>block merges</strong> on high-confidence, actionable bugs (leaked active secrets, high-confidence SQLi/RCE patterns, reachable Critical CVEs <em>that have a patch available</em>).</li>
+<li>Give developers the <strong>one-line fix</strong>, not just a generic CVE link.</li>
+</ol>
+<h4 id="phase-2-checklist">Phase 2 Checklist</h4>
+<ul>
+<li class="task">Explain the difference between SAST, DAST, SCA, and Secret Scanning—and give one blind spot for each.</li>
+<li class="task">Run <code>gitleaks</code> or inspect exposed Git history lessons via <a href="https://tryhackme.com/room/githappens" target="_blank" rel="noopener noreferrer">Git Happens</a> and <a href="https://tryhackme.com/room/gitandcrumpets" target="_blank" rel="noopener noreferrer">Git and Crumpets</a>.</li>
+<li class="task">Run an automated baseline scan against a practice app in <a href="https://tryhackme.com/room/learnowaspzap" target="_blank" rel="noopener noreferrer">Learn OWASP ZAP</a>.</li>
+<li class="task">Practice finding and understanding real web flaws in <a href="https://tryhackme.com/room/owaspjuiceshop" target="_blank" rel="noopener noreferrer">OWASP Juice Shop</a>, <a href="https://tryhackme.com/room/dvwa" target="_blank" rel="noopener noreferrer">DVWA</a>, <a href="https://tryhackme.com/room/webgoat" target="_blank" rel="noopener noreferrer">WebGoat</a>, and <a href="https://tryhackme.com/room/owaspmutillidae" target="_blank" rel="noopener noreferrer">OWASP Mutillidae II</a>.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can wire a basic GitHub Actions / CI pipeline with Gitleaks + Semgrep + Trivy + ZAP baseline, read the output, and explain which findings should block a merge vs. go to triage.</p>
+</blockquote>
+<h3 id="phase-3-supply-chain-sbom-security-headers--code-remediation">Phase 3: Supply Chain (SBOM), Security Headers &amp; Code Remediation</h3>
+<p>In plain English, modern apps are 80% third-party packages and 20% your own code. Phase 3 teaches you how to track what is inside your builds (<strong>SBOMs</strong>), lock down browser protections (<strong>Security Headers</strong>), and write the exact code fixes for the bugs attackers exploit most.</p>
+<h4 id="software-supply-chain--sbom">Software Supply Chain &amp; SBOM</h4>
+<ul>
+<li><strong>SBOM (Software Bill of Materials)</strong>: Auto-generate a machine-readable ingredient list (<code>CycloneDX</code> or <code>SPDX</code> via <strong>Syft</strong> or <strong>Trivy</strong>) on every build so you can answer <em>&quot;Which services run Log4j or this compromised npm package?&quot;</em> in 10 seconds instead of 10 days.</li>
+<li><strong>Build Integrity</strong>: Commit lockfiles (<code>package-lock.json</code>, <code>poetry.lock</code>), pin GitHub Actions to <strong>full 40-char commit SHAs</strong> (not mutable <code>@v4</code> tags), sign artifacts/containers (<code>Sigstore Cosign</code>), and work toward <strong>SLSA</strong> build provenance.</li>
+</ul>
+<h4 id="defense-in-depth-http-security-headers--cookie-flags">Defense-in-Depth HTTP Security Headers &amp; Cookie Flags</h4>
+<p>Set these at your reverse proxy, API gateway, or framework middleware:</p>
+<ul>
+<li><code>Content-Security-Policy</code>: Nonce/hash-based <code>script-src</code>, <code>object-src &#39;none&#39;</code>, <code>frame-ancestors &#39;none&#39;</code> (kills most XSS impact and clickjacking).</li>
+<li><code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code> (forces HTTPS).</li>
+<li><code>X-Content-Type-Options: nosniff</code> (stops MIME-sniffing).</li>
+<li><code>Referrer-Policy: strict-origin-when-cross-origin</code>.</li>
+<li>Session Cookies: <code>HttpOnly; Secure; SameSite=Lax</code> (or <code>Strict</code> for sensitive apps).</li>
+</ul>
+<h4 id="high-impact-code-remediation-patterns">High-Impact Code Remediation Patterns</h4>
+<ul>
+<li><strong>SQL Injection (SQLi)</strong>: Parameterized queries / prepared statements—never concatenate user input into SQL strings.</li>
+<li><strong>Cross-Site Scripting (XSS)</strong>: Context-aware auto-escaping (React/Vue/Django templates); avoid <code>dangerouslySetInnerHTML</code>/<code>innerHTML</code>, or sanitize strictly with DOMPurify.</li>
+<li><strong>SSRF (Server-Side Request Forgery)</strong>: Allowlist exact schemes/hosts, resolve DNS and block RFC 1918 private IPs + cloud metadata (<code>169.254.169.254</code>) <em>at connect time</em>, and disable automatic HTTP redirects.</li>
+<li><strong>IDOR / Broken Object Level Authorization (BOLA)</strong>: Never trust <code>?invoice_id=1042</code> alone—always scope database queries by the authenticated owner (<code>WHERE id = ? AND owner_id = ?</code>).</li>
+</ul>
+<h4 id="phase-3-checklist">Phase 3 Checklist</h4>
+<ul>
+<li class="task">Generate a CycloneDX SBOM for a sample app or container image using <code>syft</code> or <code>trivy</code>.</li>
+<li class="task">Pin a GitHub Action step to a full commit SHA instead of a floating version tag.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/injection" target="_blank" rel="noopener noreferrer">Injection</a>, <a href="https://tryhackme.com/room/sqlinjectionlm" target="_blank" rel="noopener noreferrer">SQL Injection Lab / LM</a>, <a href="https://tryhackme.com/room/learnssti" target="_blank" rel="noopener noreferrer">SSTI</a>, <a href="https://tryhackme.com/room/django" target="_blank" rel="noopener noreferrer">Django</a>, and <a href="https://tryhackme.com/room/flask" target="_blank" rel="noopener noreferrer">Flask</a>.</li>
+<li class="task">Fix one vulnerable SQLi or IDOR code snippet by hand using parameterized queries and server-side ownership scoping.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can generate an SBOM, inspect a live app&#39;s response headers/cookies for gaps, and rewrite vulnerable SQLi, XSS, SSRF, and IDOR snippets into secure production code.</p>
+</blockquote>
+<h3 id="phase-4-running-an-appsec-program">Phase 4: Running an AppSec Program</h3>
+<p>One secure app is a project. Fifty secure apps need a program that developers actually want to use.</p>
+<ul>
+<li class="task">Build a <strong>paved road</strong>: a starter template with safe defaults (auth, headers, logging, CI checks) so the secure way is also the fastest way</li>
+<li class="task">Set <strong>gate rules by risk</strong>: block a merge only for new, high-confidence, exploitable findings, and send everything else to a backlog with an owner</li>
+<li class="task">Measure the program with <strong>escaped defects</strong> (bugs found in production), time to fix, and percentage of repos on the paved road, not with the number of findings</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Take a deliberately vulnerable app and publish a repo with its threat model, a CI pipeline (SAST, SCA, secrets, SBOM), five fixed bugs, and a regression test for each fix.</p>
+<blockquote>
+<p><strong>Done When:</strong> A pull request that brings back any of the five bugs fails your pipeline, and the error message tells the developer how to fix it.</p>
+</blockquote>
+<h2 id="practice">Practice</h2>
+<h3 id="1-local-devsecops-cli-checks-run-before-pushing-code">1. Local DevSecOps CLI Checks (Run Before Pushing Code)</h3>
+<div class="code"><pre tabindex="0"><code># 1. Scan full Git commit history for leaked secrets
+gitleaks detect --source . --verbose
+
+# 2. Run Semgrep SAST with OWASP/security rulesets
+semgrep scan --config auto --severity ERROR ./src
+
+# 3. Generate a CycloneDX SBOM and scan dependencies for High/Critical CVEs
+trivy fs --format cyclonedx --output sbom.json .
+trivy fs --severity HIGH,CRITICAL .</code></pre></div>
+<h3 id="2-vulnerable-vs-fixed-code-side-by-side-idor--sqli">2. Vulnerable vs. Fixed Code Side-by-Side (IDOR + SQLi)</h3>
+<p><strong>Vulnerable (SQLi + Missing Ownership Check):</strong></p>
+<div class="code"><pre tabindex="0"><code># BAD: string formatting allows SQLi, and any logged-in user can read anyone's invoice
+query = f&quot;SELECT * FROM invoices WHERE id = {request.args['id']}&quot;
+row = db.execute(query).fetchone()</code></pre></div>
+<p><strong>Fixed (Parameterized Query + Server-Side Tenant/User Scope):</strong></p>
+<div class="code"><pre tabindex="0"><code># GOOD: parameterized placeholder prevents SQLi, and user_id comes strictly from verified session
+invoice_id = int(request.args[&quot;id&quot;])
+row = db.execute(
+    &quot;SELECT id, amount, status FROM invoices WHERE id = ? AND owner_id = ?&quot;,
+    (invoice_id, current_user.id),
+).fetchone()</code></pre></div>
+<h3 id="3-minimal-github-actions-ci-security-gate-concept">3. Minimal GitHub Actions CI Security Gate Concept</h3>
+<div class="code"><pre tabindex="0"><code># Fast, low-noise PR gate order:
+# 1. Gitleaks (secrets)         -&gt; fail fast (&lt;10s)
+# 2. Semgrep (SAST high-conf)   -&gt; fail on ERROR severity in changed files
+# 3. Trivy (SCA / container)    -&gt; fail on CRITICAL with fix available
+# 4. ZAP Baseline (staging URL) -&gt; report headers &amp; passive alerts on preview deploy</code></pre></div>
+<h3 id="tryhackme-hands-on-practice">TryHackMe Hands-On Practice</h3>
+<ol>
+<li><strong>Web Security &amp; OWASP Foundations</strong><ul>
+<li><a href="https://tryhackme.com/room/owasptop10" target="_blank" rel="noopener noreferrer">OWASP Top 10</a> — Core web vulnerability classes and defenses</li>
+<li><a href="https://tryhackme.com/room/webfundamentals" target="_blank" rel="noopener noreferrer">Web Fundamentals</a> · <a href="https://tryhackme.com/room/webappsec101" target="_blank" rel="noopener noreferrer">WebAppSec 101</a></li>
+<li><a href="https://tryhackme.com/room/walkinganapplication" target="_blank" rel="noopener noreferrer">Walking An Application</a> · <a href="https://tryhackme.com/room/vulnerabilities101" target="_blank" rel="noopener noreferrer">Vulnerabilities 101</a></li>
+</ul>
+</li>
+<li><strong>Vulnerable Apps &amp; Remediation Labs</strong><ul>
+<li><a href="https://tryhackme.com/room/owaspjuiceshop" target="_blank" rel="noopener noreferrer">OWASP Juice Shop</a> · <a href="https://tryhackme.com/room/dvwa" target="_blank" rel="noopener noreferrer">DVWA</a> · <a href="https://tryhackme.com/room/webgoat" target="_blank" rel="noopener noreferrer">WebGoat</a> · <a href="https://tryhackme.com/room/owaspmutillidae" target="_blank" rel="noopener noreferrer">OWASP Mutillidae II</a></li>
+<li><a href="https://tryhackme.com/room/learnowaspzap" target="_blank" rel="noopener noreferrer">Learn OWASP ZAP</a> — Automated &amp; interactive DAST scanning</li>
+</ul>
+</li>
+<li><strong>Source Code, Secrets &amp; Framework Risks</strong><ul>
+<li><a href="https://tryhackme.com/room/githappens" target="_blank" rel="noopener noreferrer">Git Happens</a> · <a href="https://tryhackme.com/room/gitandcrumpets" target="_blank" rel="noopener noreferrer">Git and Crumpets</a> — Git history &amp; exposed secret hygiene</li>
+<li><a href="https://tryhackme.com/room/injection" target="_blank" rel="noopener noreferrer">Injection</a> · <a href="https://tryhackme.com/room/sqlinjectionlm" target="_blank" rel="noopener noreferrer">SQL Injection Lab / LM</a> · <a href="https://tryhackme.com/room/learnssti" target="_blank" rel="noopener noreferrer">SSTI</a></li>
+<li><a href="https://tryhackme.com/room/django" target="_blank" rel="noopener noreferrer">Django</a> · <a href="https://tryhackme.com/room/flask" target="_blank" rel="noopener noreferrer">Flask</a> — Web framework architecture &amp; common pitfalls</li>
+</ul>
+</li>
+</ol>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ol>
+<li><strong>Blocking every PR over Info/Low SAST findings on Day 1</strong>:<ul>
+<li><em>Why it fails</em>: Developers get blocked on 140 noisy warnings when trying to ship a hotfix—so leadership tells them to disable the security scanner entirely.</li>
+<li><em>Do this instead</em>: Start in comment-only mode, tune out false positives, and block builds <strong>only</strong> on high-confidence criticals and leaked secrets.</li>
+</ul>
+</li>
+<li><strong>Thinking <code>git rm .env &amp;&amp; git commit</code> fixes a leaked API key</strong>:<ul>
+<li><em>Why it fails</em>: The secret still lives forever in earlier Git commits, CI caches, and anyone who pulled the branch.</li>
+<li><em>Do this instead</em>: <strong>Revoke and rotate the credential immediately</strong>, then scrub history only as cleanup.</li>
+</ul>
+</li>
+<li><strong>Treating <code>100% clean SAST</code> as proof an app has no bugs</strong>:<ul>
+<li><em>Why it fails</em>: SAST cannot reliably catch business-logic flaws, broken authorization (IDOR/BOLA), or runtime misconfigurations.</li>
+<li><em>Do this instead</em>: Combine SAST + SCA + DAST + manual threat modeling/code review on auth and payment flows.</li>
+</ul>
+</li>
+<li><strong>Using mutable <code>@v3</code> tags on third-party GitHub Actions</strong>:<ul>
+<li><em>Why it fails</em>: If an upstream maintainer&#39;s account gets hijacked, they can silently overwrite <code>@v3</code> to steal your CI/CD secrets on the next build.</li>
+<li><em>Do this instead</em>: Pin third-party actions to full commit SHAs (<code>uses: owner/action@&lt;40-char-sha&gt;</code>) and update them via Dependabot.</li>
+</ul>
+</li>
+<li><strong>Assuming a WAF replaces fixing vulnerable code</strong>:<ul>
+<li><em>Why it fails</em>: WAF regex rules can be bypassed via encoding, JSON/GraphQL quirks, or HTTP smuggling—a WAF buys time while you patch, not permanent immunity.</li>
+<li><em>Do this instead</em>: Fix the root vulnerability in code and keep the WAF as defense-in-depth.</li>
+</ul>
+</li>
+</ol>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Category</th>
+<th align="left">Tools &amp; References</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>SAST &amp; Code Auditing</strong></td>
+<td align="left">Semgrep, CodeQL, <a href="https://www.veracode.com/" target="_blank" rel="noopener noreferrer">Veracode</a>, <a href="https://www.checkmarx.com" target="_blank" rel="noopener noreferrer">CxSAST (Checkmarx)</a>, <a href="https://dwheeler.com" target="_blank" rel="noopener noreferrer">Flawfinder</a>, <a href="https://github.com/splintchecker/splint" target="_blank" rel="noopener noreferrer">Splint</a>, <a href="https://www.kiuwan.com/" target="_blank" rel="noopener noreferrer">Kiuwan</a></td>
+</tr>
+<tr>
+<td align="left"><strong>SCA &amp; Supply Chain</strong></td>
+<td align="left"><a href="https://snyk.io" target="_blank" rel="noopener noreferrer">Snyk</a>, <a href="https://retirejs.github.io" target="_blank" rel="noopener noreferrer">Retire.js</a>, <code>Trivy</code>, <code>Syft</code>, <code>Gitleaks</code>, <code>Sigstore Cosign</code></td>
+</tr>
+<tr>
+<td align="left"><strong>DAST &amp; Web Scanners</strong></td>
+<td align="left"><a href="https://www.owasp.org" target="_blank" rel="noopener noreferrer">OWASP ZAP</a>, <a href="https://www.portswigger.net" target="_blank" rel="noopener noreferrer">Burp Suite</a>, <a href="https://cirt.net/Nikto2" target="_blank" rel="noopener noreferrer">Nikto</a>, <a href="http://wapiti.sourceforge.net" target="_blank" rel="noopener noreferrer">Wapiti</a>, <a href="https://www.acunetix.com/" target="_blank" rel="noopener noreferrer">Acunetix</a></td>
+</tr>
+<tr>
+<td align="left"><strong>WAF &amp; Runtime Shielding</strong></td>
+<td align="left">ModSecurity + OWASP CRS, <a href="https://www.qualys.com" target="_blank" rel="noopener noreferrer">Qualys WAF</a>, <a href="https://www.barracuda.com" target="_blank" rel="noopener noreferrer">Barracuda WAF</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Reference Checklists</strong></td>
+<td align="left"><a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener noreferrer">OWASP ASVS</a>, <a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP Cheat Sheet Series</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li>Pair defensive coding with offensive verification in <a href="web-application-security.html">Web Application Security</a> and <a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a>.</li>
+<li>Harden where your built apps actually run in <a href="cloud-and-infrastructure-hardening.html">Cloud &amp; Infrastructure Hardening</a> and <a href="kubernetes-and-container-security.html">Kubernetes &amp; Container Security</a>.</li>
+<li>Connect secure SDLC evidence and exception tracking to audits in <a href="grc-risk-and-compliance.html">GRC, Risk &amp; Compliance</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

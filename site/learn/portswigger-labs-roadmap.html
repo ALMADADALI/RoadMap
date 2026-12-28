@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PortSwigger Labs Roadmap | Cyber Mind Space</title>
+<meta name="description" content="Complete progression through the free PortSwigger Web Security Academy from Apprentice to Practitioner to Expert, culminating in Burp Suite Certified...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/portswigger-labs-roadmap.html">
+<meta property="og:title" content="PortSwigger Labs Roadmap">
+<meta property="og:description" content="Complete progression through the free PortSwigger Web Security Academy from Apprentice to Practitioner to Expert, culminating in Burp Suite Certified...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>PortSwigger Labs Roadmap</h1>
+<p><a href="../../index.html#/portswigger-labs-roadmap">Open this lesson with task ticks and the star map</a></p>
+<p>Complete progression through the free <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a> from <strong>Apprentice</strong> to <strong>Practitioner</strong> to <strong>Expert</strong>, culminating in <strong>Burp Suite Certified Practitioner (BSCP)</strong> exam readiness.</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>If you want to get genuinely good at web application hacking or bug bounties, <strong>PortSwigger Web Security Academy</strong> is the single best free training ground on the internet. Every single web vulnerability class comes with clear written lessons and live interactive labs you attack directly through your browser and Burp Suite.</p>
+<p>The Academy organizes labs into three tiers:</p>
+<ul>
+<li><strong>Apprentice:</strong> Teaches the core concept cleanly (&quot;Here is what SQL injection or XSS looks like when nothing is blocking you&quot;).</li>
+<li><strong>Practitioner:</strong> Adds realistic obstacles—filters, custom encodings, blind responses, race windows, and OAuth/JWT quirks.</li>
+<li><strong>Expert:</strong> Combines advanced protocol smuggling, cache poisoning, deserialization gadget chains, and multi-step filter bypasses.</li>
+</ul>
+<p>Working through all three tiers builds the <strong>muscle memory</strong> to look at an HTTP request in Burp Repeater and immediately spot what could go wrong.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Make sure you have basic HTTP and proxy fundamentals down so Burp Suite feels natural:</p>
+<ul>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — HTTP/1.1 vs. HTTP/2, headers, cookies, redirects, and TLS</li>
+<li><a href="programming-and-scripting.html">Programming &amp; Scripting</a> — Reading JavaScript, HTML DOM sinks, and writing small helper scripts</li>
+<li><a href="cryptography-and-pki.html">Cryptography &amp; PKI</a> — Base64, HMAC, RSA keys, and signatures (for JWT and OAuth modules)</li>
+<li><a href="web-application-security.html">Web Application Security</a> — Core OWASP Top 10 concepts and TryHackMe web primer rooms</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-apprentice-labs-and-burp-suite-fundamentals">Phase 1: Apprentice Labs and Burp Suite Fundamentals</h3>
+<p>In Phase 1, you build fluent Burp Suite habits and solve every <strong>Apprentice</strong> lab so basic web bugs become instant reflexes.</p>
+<ul>
+<li class="task">Configure your browser (or Burp&#39;s built-in Chromium browser) to proxy through <code>127.0.0.1:8080</code> with the PortSwigger CA certificate trusted</li>
+<li class="task">Master <strong>Burp Suite&#39;s core tools</strong>: <strong>Proxy</strong> (HTTP History + Intercept), <strong>Repeater</strong> (fast manual payload testing), <strong>Decoder</strong> (URL/Base64/Hex/HTML), and <strong>Intruder</strong> / <strong>Turbo Intruder</strong></li>
+<li class="task">Complete <strong>Apprentice SQL Injection</strong>: <code>WHERE</code> clause bypass (<code>&#39; OR 1=1--</code>), login bypass, basic <code>UNION SELECT</code> column-count &amp; data-type probing</li>
+<li class="task">Complete <strong>Apprentice Cross-Site Scripting (XSS)</strong>: Reflected XSS in HTML, Stored XSS in comments, basic DOM XSS (<code>document.write</code>, <code>innerHTML</code>, <code>location.search</code>)</li>
+<li class="task">Complete <strong>Apprentice Auth &amp; Access Control</strong>: username enumeration via response/timing differences, brute-force rate-limit bypasses, unprotected admin panels, IDOR (<code>?id=</code> tampering), and role parameter manipulation</li>
+<li class="task">Complete <strong>Apprentice Path Traversal &amp; Command Injection</strong>: <code>../../../etc/passwd</code> reads and <code>; whoami</code> / <code>| id</code> OS command injection</li>
+<li class="task">Complete <strong>Apprentice CSRF &amp; Clickjacking</strong>: auto-submitting HTML POST forms and <code>&lt;iframe&gt;</code> opacity overlays without <code>X-Frame-Options</code> / <code>frame-ancestors</code></li>
+<li class="task">Complete <strong>Apprentice Info Disclosure, Business Logic, File Upload &amp; SSRF</strong>: stack traces, exposed <code>.git</code>/debug routes, negative quantity/price tampering, workflow skipping, simple PHP web shell upload, and <code>http://localhost/admin</code> SSRF</li>
+</ul>
+<p><strong>Done When:</strong> You have solved all Apprentice-level labs across the core OWASP topics without peeking at the solution box before trying at least three distinct payloads in Burp Repeater.</p>
+<h3 id="phase-2-practitioner-labs-and-chained-exploitation">Phase 2: Practitioner Labs and Chained Exploitation</h3>
+<p>In Phase 2, you move from simple proof-of-concept inputs into blind extraction, filter bypasses, modern auth protocols, and race conditions.</p>
+<h4 id="injection--server-side-modules">Injection &amp; Server-Side Modules</h4>
+<ul>
+<li class="task">Complete <strong>SQL Injection (Practitioner)</strong>: Oracle/MySQL/PostgreSQL/MSSQL fingerprinting, Blind Boolean conditional responses/errors, Time-based (<code>pg_sleep</code>, <code>WAITFOR DELAY</code>), OOB DNS/HTTP via Collaborator, and XML encoding filter bypasses</li>
+<li class="task">Complete <strong>NoSQL Injection</strong>: operator injection (<code>$ne</code>, <code>$gt</code>, <code>$where</code>, <code>$regex</code>) for login bypass and blind character-by-character extraction</li>
+<li class="task">Complete <strong>OS Command Injection &amp; XXE</strong>: blind command injection via output redirection or Collaborator OOB; XXE file read, blind XXE via external DTDs, <code>XInclude</code>, and SVG upload XXE</li>
+<li class="task">Complete <strong>SSRF (Practitioner)</strong>: bypass IP/domain blacklists and whitelists (<code>127.1</code>, octal/hex IP, <code>@</code> URL confusion, open redirects) to reach internal admin endpoints</li>
+<li class="task">Complete <strong>Server-Side Template Injection (SSTI)</strong>: fingerprint ERB, Tornado, Jinja2, Freemarker, Handlebars, and Velocity and escalate to RCE via object gadgets</li>
+<li class="task">Complete <strong>File Upload (Practitioner)</strong>: <code>Content-Type</code> spoofing, path traversal in <code>Content-Disposition</code> filenames, uploading <code>.htaccess</code>/<code>web.config</code>, and polyglot image webshells</li>
+</ul>
+<h4 id="client-side-auth-and-protocol-modules">Client-Side, Auth, and Protocol Modules</h4>
+<ul>
+<li class="task">Complete <strong>XSS (Practitioner)</strong>: bypass tag/attribute blocklists, break out of JS strings/template literals, escape AngularJS/Vue sandboxes, and weaponize XSS to steal cookies/CSRF tokens or change account email</li>
+<li class="task">Complete <strong>CORS, CSRF, &amp; WebSockets</strong>: <code>Origin</code> reflection + credentials, <code>null</code> origin trust, CSRF <code>Referer</code>/token validation bypasses, <code>SameSite</code> Lax/Strict bypasses, and Cross-Site WebSocket Hijacking (CSWSH)</li>
+<li class="task">Complete <strong>JWT, OAuth 2.0, &amp; Auth (Practitioner)</strong>: <code>alg: none</code>, weak HMAC cracking, <code>jwk</code>/<code>jku</code> header injection, <code>kid</code> path traversal, OAuth <code>redirect_uri</code> flaws, and MFA/2FA logic bypasses</li>
+<li class="task">Complete <strong>HTTP Host Header &amp; GraphQL</strong>: password reset poisoning via <code>Host</code>/<code>X-Forwarded-Host</code>, routing-based SSRF, GraphQL introspection recovery, and batching/alias rate-limit bypasses</li>
+<li class="task">Complete <strong>Race Conditions</strong>: limit-overrun and multi-endpoint state-machine races using Burp Repeater&#39;s single-packet attack (<code>Send group in parallel</code>)</li>
+</ul>
+<p><strong>Done When:</strong> You can solve Practitioner Mystery Labs without looking up the vulnerability category ahead of time—identifying the bug class purely by inspecting HTTP responses in Burp.</p>
+<h3 id="phase-3-expert-labs-and-bscp-exam-preparation">Phase 3: Expert Labs and BSCP Exam Preparation</h3>
+<p>In Phase 3, you tackle deep HTTP protocol quirks, deserialization gadget chains, prototype pollution, and timed 3-stage exam simulations.</p>
+<ul>
+<li class="task">Master <strong>HTTP Request Smuggling</strong>: <code>CL.TE</code>, <code>TE.CL</code>, <code>TE.TE</code> obfuscation, <code>H2.CL</code> and <code>H2.TE</code> HTTP/2 downgrade smuggling, request tunneling, and smuggling to steal victim tokens or bypass front-end access controls</li>
+<li class="task">Master <strong>Web Cache Poisoning &amp; Cache Deception</strong>: unkeyed headers (<code>X-Forwarded-Host</code>, <code>X-Forwarded-Scheme</code>), unkeyed cookies/query parameters, fat <code>GET</code> requests, parameter cloaking, and cache-key normalization deception</li>
+<li class="task">Master <strong>Insecure Deserialization</strong>: PHP gadget chains, Java <code>ysoserial</code> (<code>CommonsCollections</code>), Ruby YAML/Marshal gadgets, and building custom gadget chains</li>
+<li class="task">Master <strong>Prototype Pollution</strong>: client-side DOM prototype pollution (<code>__proto__</code>, <code>constructor.prototype</code>) and server-side Node.js prototype pollution escalating to RCE via <code>child_process</code> gadgets</li>
+<li class="task">Practice <strong>LLM &amp; Advanced SQLi/XSS/SSTI</strong>: indirect prompt injection in web LLM integrations, strict WAF-bypassing XSS, and blind OOB SSTI/SQLi chains</li>
+<li class="task">Run <strong>BSCP (Burp Suite Certified Practitioner) Exam Drills</strong>:<ol>
+<li><strong>Master the 3-Stage Exam Chain:</strong> <strong>Stage 1 (Low-Priv Foothold: auth bypass, SQLi, XSS, CORS, or CSRF)</strong> -&gt; <strong>Stage 2 (Admin Escalation: JWT, Host header, SSTI, Access Control, or Request Smuggling)</strong> -&gt; <strong>Stage 3 (Arbitrary File Read / RCE: Deserialization, XXE, Command Injection, File Upload, or SSTI)</strong></li>
+<li><strong>Tune Your Burp Extensions:</strong> Have <code>Autorize</code>, <code>Param Miner</code>, <code>JWT Editor</code>, and <code>HTTP Request Smuggler</code> configured and tested</li>
+<li><strong>Pass Timed Mock Exams:</strong> Solve 2 full 3-stage Mystery Apps under a 4-hour timer without hints before booking BSCP</li>
+</ol>
+</li>
+</ul>
+<p><strong>Done When:</strong> You consistently complete Expert labs and solve two randomized 3-stage Mystery Apps back-to-back within 3 hours using Burp Suite cleanly.</p>
+<h3 id="phase-4-from-labs-to-original-web-research">Phase 4: From Labs to Original Web Research</h3>
+<p>After the labs, the next step is to understand new techniques early and adapt them.</p>
+<ul>
+<li class="task">Rebuild one <strong>published research technique</strong> in a local test app, and explain each parser or browser behavior it depends on</li>
+<li class="task">Write a small <strong>Burp extension or BCheck</strong> that automates a check you often do by hand</li>
+<li class="task">Finish the <a href="https://portswigger.net/web-security/llm-attacks" target="_blank" rel="noopener noreferrer">Web LLM attacks</a> topic, then continue with <a href="ai-and-llm-security.html">AI and LLM Security</a></li>
+</ul>
+<p><strong>Portfolio Project:</strong> Publish your Burp extension or BCheck with a vulnerable demo app, a safe version, and a short guide that shows when the check gives a wrong result.</p>
+<p><strong>Done When:</strong> Your check finds the bug in the vulnerable app, stays quiet on the safe version, and works for another person after they read your guide.</p>
+<h2 id="practice">Practice</h2>
+<p>Follow these rules so PortSwigger labs translate directly into real pentests and bug bounties:</p>
+<ol>
+<li><strong>Always check the Request/Response before reading hints:</strong> Keep Burp Proxy open while clicking around the lab app. Look for hidden comments, cookies, JWTs, API calls, and reflection points.</li>
+<li><strong>Use <code>Mystery Lab</code> mode as soon as you finish a topic:</strong> Knowing beforehand that a lab is &quot;SQL Injection&quot; makes it 10x easier than real life. Randomizing the category via Mystery Labs builds true bug-hunting intuition.</li>
+<li><strong>Save your own payload &amp; methodology notes:</strong> Whenever a Practitioner or Expert lab teaches a new trick (like single-packet race conditions or <code>H2.CL</code> smuggling), write a 5-line recipe in your personal notes.</li>
+<li><strong>Practice Collaborator/OOB workflows early:</strong> Note that Burp Collaborator requires Burp Suite Professional; if you are using <strong>Burp Suite Community</strong>, you can study the OOB mechanics in the lessons or test against local/free webhook/DNS catchers in self-hosted labs.</li>
+</ol>
+<h3 id="practical-burp-workflow-checklist">Practical Burp Workflow Checklist</h3>
+<div class="code"><pre tabindex="0"><code>1. Proxy -&gt; Walk every page, login, registration, password reset, and profile update.
+2. Target -&gt; Review Site Map, JavaScript files, and interesting headers (Set-Cookie, X-Cache, Access-Control-*).
+3. Repeater -&gt; Send suspicious endpoints to Repeater; test one character/header at a time.
+4. Intruder / Turbo Intruder -&gt; Fuzz numeric IDs, parameters, or single-packet race groups.
+5. Extensions -&gt; Param Miner (unkeyed headers/params), JWT Editor (token tampering), HTTP Request Smuggler.</code></pre></div>
+<h3 id="mapped-tryhackme-companion-rooms">Mapped TryHackMe Companion Rooms</h3>
+<p>Pair PortSwigger Academy modules with these TryHackMe rooms for proxy practice and full-box web exploitation:</p>
+<ul>
+<li><a href="https://tryhackme.com/room/burpsuitebasics" target="_blank" rel="noopener noreferrer">Burp Suite Basics</a> &amp; <a href="https://tryhackme.com/room/burpsuiterepeater" target="_blank" rel="noopener noreferrer">Burp Suite Repeater</a></li>
+<li><a href="https://tryhackme.com/room/owaspjuiceshop" target="_blank" rel="noopener noreferrer">OWASP Juice Shop</a>, <a href="https://tryhackme.com/room/dvwa" target="_blank" rel="noopener noreferrer">DVWA</a>, <a href="https://tryhackme.com/room/webgoat" target="_blank" rel="noopener noreferrer">WebGoat</a></li>
+<li><a href="https://tryhackme.com/room/sqlilab" target="_blank" rel="noopener noreferrer">SQLi Lab</a>, <a href="https://tryhackme.com/room/sqhell" target="_blank" rel="noopener noreferrer">SQHell</a>, <a href="https://tryhackme.com/room/learnssti" target="_blank" rel="noopener noreferrer">Learn SSTI</a></li>
+<li><a href="https://tryhackme.com/room/nahamstore" target="_blank" rel="noopener noreferrer">NahamStore</a> — Bug-bounty-style multi-app web testing</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Only run Burp Suite active scans, Intruder brute-forces, or smuggling probes on PortSwigger labs or explicitly authorized targets:</strong> Running HTTP Request Smuggling probes or automated Burp Active Scanner on random websites can corrupt live user sessions or poison real caches—which is illegal without permission.</li>
+<li><strong>Don&#39;t read the solution tab after 5 minutes:</strong> Struggling for 20–30 minutes in Repeater is where pattern recognition actually grows. If you read the solution immediately, you memorize the answer instead of the debugging process.</li>
+<li><strong>Don&#39;t skip Apprentice labs thinking they are &quot;too easy&quot;:</strong> Apprentice labs teach the exact baseline primitives that Practitioner and Expert chains build on top of.</li>
+<li><strong>Don&#39;t skip writing down the root cause:</strong> Knowing a payload worked isn&#39;t enough—ask yourself <em>why</em> the backend code failed to validate it, so you can spot variants on real targets.</li>
+<li><strong>Don&#39;t ignore Burp Community vs. Pro differences before BSCP:</strong> Note that the BSCP exam permits Burp Suite Pro (including Collaborator and Active Scanner); check PortSwigger&#39;s current exam requirements before scheduling.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<ul>
+<li><strong>Training Platform:</strong> <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a> (100% free labs &amp; topic guides)</li>
+<li><strong>Proxy:</strong> <a href="https://portswigger.net/burp/communitydownload" target="_blank" rel="noopener noreferrer">Burp Suite Community Edition</a>, <a href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer">OWASP ZAP</a></li>
+<li><strong>Key BApp Extensions:</strong> <code>Param Miner</code>, <code>JWT Editor</code>, <code>HTTP Request Smuggler</code>, <code>Autorize</code>, <code>Turbo Intruder</code></li>
+<li><strong>Exam Guide:</strong> <a href="https://portswigger.net/web-security/certification" target="_blank" rel="noopener noreferrer">PortSwigger BSCP Certification Overview</a></li>
+<li><strong>Cheat Sheets:</strong> <a href="https://pentestbook.six2dez.com/" target="_blank" rel="noopener noreferrer">Pentest Book</a> &amp; <a href="https://portswigger.net/web-security/cross-site-scripting/cheat-sheet" target="_blank" rel="noopener noreferrer">PortSwigger XSS Cheat Sheet</a></li>
+</ul>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Broaden Full-Stack Web &amp; API Skills:</strong> Pair PortSwigger labs with <a href="web-application-security.html">Web Application Security</a> and <a href="api-and-graphql-hacking.html">API and GraphQL Hacking</a>.</li>
+<li><strong>Apply Web Skills to Real-World Formats:</strong> Continue into <a href="bug-bounty-methodology.html">Bug Bounty Methodology</a>, <a href="source-code-review-for-pentesters.html">Source Code Review for Pentesters</a>, and <a href="hackthebox-roadmap.html">HackTheBox Roadmap</a> (CWES prep).</li>
+<li><strong>Cross-Links:</strong> <a href="offensive-security.html">Offensive Security Index</a> · <a href="reconnaissance-and-footprinting.html">Reconnaissance and Footprinting</a> · <a href="osint-roadmap.html">OSINT Roadmap</a> · <a href="android-hacking.html">Android Hacking Guide</a> · <a href="tryhackme-roadmap.html">TryHackMe Rooms Roadmap</a></li>
+</ul>
+
+</main>
+</body>
+</html>

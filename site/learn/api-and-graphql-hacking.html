@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API &amp; GraphQL Hacking | Cyber Mind Space</title>
+<meta name="description" content="A beginner-friendly, hands-on playbook for testing REST and GraphQL APIs—covering OWASP API Top 10 flaws, broken object-level authorization (BOLA/IDOR),...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/api-and-graphql-hacking.html">
+<meta property="og:title" content="API &amp; GraphQL Hacking">
+<meta property="og:description" content="A beginner-friendly, hands-on playbook for testing REST and GraphQL APIs—covering OWASP API Top 10 flaws, broken object-level authorization (BOLA/IDOR),...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>API &amp; GraphQL Hacking</h1>
+<p><a href="../../index.html#/api-and-graphql-hacking">Open this lesson with task ticks and the star map</a></p>
+<p>A beginner-friendly, hands-on playbook for testing REST and GraphQL APIs—covering OWASP API Top 10 flaws, broken object-level authorization (BOLA/IDOR), function-level bypasses, mass assignment, GraphQL introspection/batching, and OAuth2/JWT workflows in Burp Suite and Postman.</p>
+<blockquote>
+<p><strong>Authorization Only:</strong> Only test APIs you own or have explicit written permission to assess (such as PortSwigger labs, OWASP crAPI, or an authorized bug bounty scope). Never probe production endpoints, enumerate user IDs, or fuzz rate limits without authorization.</p>
+</blockquote>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Modern web apps and mobile apps rarely send whole HTML pages back and forth anymore. Instead, the frontend (browser or phone app) talks to a backend server using <strong>APIs</strong> (usually JSON over HTTP, or <strong>GraphQL</strong>).</p>
+<p>Because APIs are meant to be consumed by code rather than humans, developers often assume nobody is looking closely at the raw requests. They might hide an admin button in the UI without checking permissions on the API endpoint, trust whatever user ID the client sends, or leave an entire GraphQL schema exposed so an attacker can read every query and mutation the backend supports.</p>
+<p>API hacking is mostly about <strong>speaking directly to the backend</strong>—capturing the JSON or GraphQL traffic in a proxy, reading how the app handles identity and objects, and asking: <em>&quot;What happens if I change this ID, add this field, or call this endpoint as a different user?&quot;</em></p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Build these fundamentals first so API requests, tokens, and proxy workflows feel natural:</p>
+<ul>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — HTTP methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>), status codes, headers, and TLS</li>
+<li><a href="programming-and-scripting.html">Programming &amp; Scripting</a> — Reading JSON, writing quick Python <code>requests</code> scripts, and parsing responses</li>
+<li><a href="cryptography-and-pki.html">Cryptography &amp; PKI</a> — Base64 encoding vs. signing/encryption (crucial for understanding JWTs)</li>
+<li><a href="web-application-security.html">Web Application Security</a> — Basic proxy interception and web vulnerability concepts</li>
+<li><a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a> — Getting comfortable with Burp Proxy, Repeater, and Intruder</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>Work through these four phases in order. Do not rush to automated scanners before you can spot an authorization bug by hand in Burp Repeater.</p>
+<h3 id="phase-1-rest-anatomy-postman-burp-and-bolabfla">Phase 1: REST Anatomy, Postman, Burp, and BOLA/BFLA</h3>
+<ul>
+<li class="task">Learn the difference between REST endpoints, HTTP verbs (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>), and JSON/XML payloads.</li>
+<li class="task">Configure a clean proxy chain: Postman or <code>curl</code> -&gt; Burp Suite (<code>127.0.0.1:8080</code>) -&gt; target API lab.</li>
+<li class="task">Import an OpenAPI / Swagger (<code>swagger.json</code> / <code>openapi.json</code>) specification into Postman and send all endpoints through Burp to populate your Site Map.</li>
+<li class="task">Test for <strong>BOLA / IDOR (API1:2023)</strong> by creating two test accounts (User A and User B) and swapping resource IDs (<code>user_id</code>, <code>order_id</code>, <code>uuid</code>) across requests.</li>
+<li class="task">Test for <strong>BFLA (Broken Function Level Authorization — API5:2023)</strong> by calling admin-only routes (<code>/api/admin/users</code>, <code>DELETE /api/users/12</code>) using a standard user&#39;s token.</li>
+<li class="task">Check for <strong>Excessive Data Exposure</strong> by inspecting full JSON responses (the UI might show only <code>username</code>, while the API returns <code>email</code>, <code>password_hash</code>, <code>internal_notes</code>, or <code>ssn</code>).</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can import a Swagger/OpenAPI file into Postman, route traffic through Burp Suite, and reliably verify BOLA and BFLA flaws between two test users on OWASP crAPI or vAPI without guessing blindly.</p>
+</blockquote>
+<h3 id="phase-2-jwt-oauth2-mass-assignment-and-rate-limits">Phase 2: JWT, OAuth2, Mass Assignment, and Rate Limits</h3>
+<ul>
+<li class="task">Decode and analyze <strong>JWTs</strong> (<code>header.payload.signature</code>): test <code>alg: none</code>, weak HMAC secrets, <code>kid</code> injection, and RS256-to-HS256 key confusion.</li>
+<li class="task">Audit <strong>OAuth 2.0</strong> flows for <code>redirect_uri</code> bypasses, missing <code>state</code> CSRF checks, authorization code reuse, and implicit token leaks in browser history or <code>Referer</code> headers.</li>
+<li class="task">Test for <strong>Mass Assignment (API3:2023)</strong> by adding privileged fields (<code>&quot;role&quot;:&quot;admin&quot;</code>, <code>&quot;is_verified&quot;:true</code>, <code>&quot;balance&quot;:9999</code>) to <code>POST</code>, <code>PUT</code>, or <code>PATCH</code> JSON bodies.</li>
+<li class="task">Probe <strong>HTTP Method Tampering &amp; Content-Type Switching</strong> (e.g., changing <code>POST</code> to <code>PUT</code>, or <code>application/json</code> to <code>application/x-www-form-urlencoded</code> to bypass validation).</li>
+<li class="task">Check <strong>Unrestricted Resource Consumption (API4:2023)</strong> safely in labs: missing pagination limits (<code>?limit=100000</code>), OTP brute-force via IP rotation headers (<code>X-Forwarded-For</code>), and business-logic flow skipping.</li>
+<li class="task">Automate repetitive auth-matrix checks using Burp&#39;s <strong>Autorize</strong> extension (replay User A&#39;s traffic with User B&#39;s or unauthenticated cookies/tokens).</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can set up Burp Autorize to test an entire API collection in one pass, catch at least one mass-assignment or JWT flaw, and explain how OAuth <code>redirect_uri</code> validation fails.</p>
+</blockquote>
+<h3 id="phase-3-graphql-api-gateway-bypasses-and-chaining">Phase 3: GraphQL, API Gateway Bypasses, and Chaining</h3>
+<ul>
+<li class="task">Understand <strong>GraphQL</strong> building blocks: single endpoint (<code>/graphql</code>, <code>/api/graphql</code>), <strong>Queries</strong> (reads), <strong>Mutations</strong> (writes), <strong>Subscriptions</strong>, and <strong>Fragments</strong>.</li>
+<li class="task">Test for <strong>Introspection exposure</strong> and reconstruct schemas when introspection is disabled using field suggestion error messages (e.g., with <code>clairvoyance</code>).</li>
+<li class="task">Exploit <strong>GraphQL Batching &amp; Aliasing</strong> to bypass naive per-HTTP-request rate limits (sending 100 login/OTP guesses inside one JSON array or 100 aliased mutations).</li>
+<li class="task">Identify <strong>GraphQL-specific BOLA and DoS</strong> patterns: traversing nested object relationships (<code>user -&gt; orders -&gt; paymentMethod</code>) to reach unauthorized fields, or deeply nested circular queries.</li>
+<li class="task">Test <strong>SSRF and Injection inside APIs (API7:2023)</strong>—webhook URLs, PDF/invoice generators, file-import URLs, and JSON-backed SQL/NoSQL injection.</li>
+<li class="task">Hunt <strong>Shadow / Deprecated API Versions (API9:2023)</strong>: compare <code>/api/v1/</code> and <code>/api/v2/</code> endpoints where older versions lack modern auth or rate-limiting middleware.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can map an undocumented GraphQL API, execute an aliased/batched check in a lab, and chain an API discovery finding (like a leaked internal endpoint or ID) into a verified vulnerability.</p>
+</blockquote>
+<h3 id="phase-4-testing-whole-api-ecosystems">Phase 4: Testing Whole API Ecosystems</h3>
+<p>Real companies run hundreds of APIs. Professionals test the trust between them, not only single endpoints.</p>
+<ul>
+<li class="task">Build an <strong>authorization matrix</strong> (role × object × action) and automate it, so every endpoint is checked with every test account</li>
+<li class="task">Test <strong>service-to-service trust</strong>: gRPC, message queues, internal gateways, webhooks, and token scopes that are too wide</li>
+<li class="task">Test <strong>business flows</strong> end to end, such as refunds, invites, trials, and approvals, where each single request looks valid</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Pick an open-source API you run locally. Publish its authorization matrix, an automated test script, your findings, and a pull request or patch for one weakness.</p>
+<blockquote>
+<p><strong>Done When:</strong> Your script finds an authorization bug you added on purpose, and gives no false alarms on the fixed version.</p>
+</blockquote>
+<h2 id="practice">Practice</h2>
+<h3 id="1-essential-burp--postman-workflow">1. Essential Burp + Postman Workflow</h3>
+<div class="code"><pre tabindex="0"><code># Step 1: Proxy curl requests directly through Burp Suite (ignore lab self-signed cert with -k)
+curl -x http://127.0.0.1:8080 -k https://target.local/api/v1/users/101 \
+  -H &quot;Authorization: Bearer &lt;USER_A_JWT&gt;&quot;
+
+# Step 2: Check for common OpenAPI / Swagger / GraphQL endpoints with ffuf (in lab)
+ffuf -u https://target.local/FUZZ \
+  -w /usr/share/seclists/Discovery/Web-Content/api/api-endpoints.txt \
+  -mc 200,201,301,302,401,403</code></pre></div>
+<h3 id="2-graphql-introspection--alias-batching-examples-lab-only">2. GraphQL Introspection &amp; Alias Batching Examples (Lab Only)</h3>
+<div class="code"><pre tabindex="0"><code># Standard GraphQL Introspection Query (paste into InQL / Burp Repeater)
+query IntrospectionQuery {
+  __schema {
+    types {
+      name
+      fields {
+        name
+        args { name type { name kind } }
+      }
+    }
+  }
+}</code></pre></div>
+<div class="code"><pre tabindex="0"><code># GraphQL Aliasing Concept (test rate-limiting in a safe lab like DVGA)
+mutation {
+  try1: login(username: &quot;admin&quot;, password: &quot;password1&quot;) { token }
+  try2: login(username: &quot;admin&quot;, password: &quot;password2&quot;) { token }
+  try3: login(username: &quot;admin&quot;, password: &quot;123456&quot;) { token }
+}</code></pre></div>
+<h3 id="3-jwt-quick-check-workflow">3. JWT Quick Check Workflow</h3>
+<div class="code"><pre tabindex="0"><code># Inspect JWT header/payload locally without sending tokens to third-party websites
+python3 -c &quot;import sys,base64,json; p=sys.argv[1].split('.'); print(json.loads(base64.urlsafe_b64decode(p[0]+'==')), json.loads(base64.urlsafe_b64decode(p[1]+'==')))&quot; &quot;&lt;YOUR_JWT&gt;&quot;
+
+# Test weak HMAC secret on a lab token with hashcat (mode 16500)
+hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt</code></pre></div>
+<h3 id="4-recommended-free-labs">4. Recommended Free Labs</h3>
+<ul>
+<li><strong>PortSwigger Web Security Academy:</strong><ul>
+<li><a href="https://portswigger.net/web-security/api-testing" target="_blank" rel="noopener noreferrer">API Testing Labs</a></li>
+<li><a href="https://portswigger.net/web-security/graphql" target="_blank" rel="noopener noreferrer">GraphQL API Vulnerabilities Labs</a></li>
+<li><a href="https://portswigger.net/web-security/jwt" target="_blank" rel="noopener noreferrer">JWT Attacks</a> &amp; <a href="https://portswigger.net/web-security/oauth" target="_blank" rel="noopener noreferrer">OAuth 2.0 Authentication</a></li>
+</ul>
+</li>
+<li><strong>Local Vulnerable API Labs (Docker):</strong><ul>
+<li><a href="https://github.com/OWASP/crAPI" target="_blank" rel="noopener noreferrer">OWASP crAPI (Completely Ridiculous API)</a> — Realistic modern REST + microservices lab</li>
+<li><a href="https://github.com/roottusk/vapi" target="_blank" rel="noopener noreferrer">vAPI (Vulnerable Adversely Programmed Interface)</a> — Covers all OWASP API Top 10 categories with Postman collections</li>
+<li><a href="https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application" target="_blank" rel="noopener noreferrer">DVGA (Damn Vulnerable GraphQL Application)</a> — Focused GraphQL exploitation and defense</li>
+</ul>
+</li>
+<li><strong>TryHackMe:</strong> <a href="https://tryhackme.com/room/owaspapisecuritytop10" target="_blank" rel="noopener noreferrer">OWASP API Security Top 10</a> &amp; <a href="https://tryhackme.com/room/jwtsecurity" target="_blank" rel="noopener noreferrer">JWT Security</a></li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Pasting real client or bounty JWTs into public online decoders:</strong> Websites like <code>jwt.io</code> are handy for dummy lab tokens, but pasting sensitive production tokens into third-party sites can leak credentials or session data. Decode locally in Burp (<code>JWT Editor</code>) or Python.</li>
+<li><strong>Running high-thread <code>ffuf</code> or <code>sqlmap</code> against live APIs without checking rate limits:</strong> APIs often trigger autoscaling costs, account lockouts, or WAF bans—or worse, write garbage records into real customer databases.</li>
+<li><strong>Assuming <code>403</code> on <code>GET</code> means <code>POST</code>/<code>PUT</code>/<code>DELETE</code> are protected too:</strong> Many developers put auth middleware only on the default route or method. Always verify every verb on the endpoint.</li>
+<li><strong>Ignoring <code>Content-Type</code> and API versioning:</strong> Testing <code>/api/v2/profile</code> and walking away misses <code>/api/v1/profile</code> or <code>/mobile/api/profile</code>, which often lack newer security fixes.</li>
+<li><strong>Deleting or modifying another user&#39;s real data during a BOLA test:</strong> Never prove BOLA by overwriting or deleting a real person&#39;s account. Create two accounts you own, or perform a harmless <code>GET</code> on your second test account and stop.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>OWASP API Security Top 10</strong></td>
+<td align="left">Canonical checklist of modern API flaw classes</td>
+<td align="left"><a href="https://owasp.org/API-Security/" target="_blank" rel="noopener noreferrer">owasp.org/API-Security</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Burp Suite Community + InQL + Autorize</strong></td>
+<td align="left">Proxy, GraphQL schema extraction, automated auth-matrix testing</td>
+<td align="left"><a href="https://portswigger.net/burp" target="_blank" rel="noopener noreferrer">portswigger.net/burp</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Postman / Insomnia</strong></td>
+<td align="left">Importing OpenAPI/Swagger specs and managing auth environments</td>
+<td align="left"><a href="https://www.postman.com/" target="_blank" rel="noopener noreferrer">postman.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Kiterunner</strong></td>
+<td align="left">Context-aware API route discovery using OpenAPI wordlists</td>
+<td align="left"><a href="https://github.com/assetnote/kiterunner" target="_blank" rel="noopener noreferrer">github.com/assetnote/kiterunner</a></td>
+</tr>
+<tr>
+<td align="left"><strong>GraphQL Voyager / Clairvoyance</strong></td>
+<td align="left">Visualizing schemas and recovering disabled introspection</td>
+<td align="left"><a href="https://github.com/nikitastupin/clairvoyance" target="_blank" rel="noopener noreferrer">github.com/nikitastupin/clairvoyance</a></td>
+</tr>
+<tr>
+<td align="left"><strong>jwt_tool</strong></td>
+<td align="left">Auditing and tampering with JWT signing and header claims</td>
+<td align="left"><a href="https://github.com/ticarpi/jwt_tool" target="_blank" rel="noopener noreferrer">github.com/ticarpi/jwt_tool</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ol>
+<li>Complete the PortSwigger API, GraphQL, and JWT Practitioner labs in <a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a>.</li>
+<li>Apply this workflow to real-world scoping and reporting in <a href="bug-bounty-methodology.html">Bug Bounty Methodology</a>.</li>
+<li>Learn how API backends actually enforce auth in code with <a href="source-code-review-for-pentesters.html">Source Code Review for Pentesters</a>, or examine mobile API clients in <a href="mobile-app-pentesting-ios-and-android.html">Mobile App Pentesting (iOS and Android)</a>.</li>
+<li>See how defenders design and gate APIs in <a href="appsec-and-devsecops.html">AppSec and DevSecOps</a>.</li>
+</ol>
+
+</main>
+</body>
+</html>

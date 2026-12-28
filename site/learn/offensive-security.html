@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offensive Security | Cyber Mind Space</title>
+<meta name="description" content="A structured, end-to-end learning path for offensive security, penetration testing, exploit development, cloud/container attacks, and red team operations....">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/offensive-security.html">
+<meta property="og:title" content="Offensive Security">
+<meta property="og:description" content="A structured, end-to-end learning path for offensive security, penetration testing, exploit development, cloud/container attacks, and red team operations....">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Offensive Security</h1>
+<p><a href="../../index.html#/offensive-security">Open this lesson with task ticks and the star map</a></p>
+<p>A structured, end-to-end learning path for offensive security, penetration testing, exploit development, cloud/container attacks, and red team operations. Each module progresses from <strong>Beginner</strong> to <strong>Intermediate</strong>, <strong>Advanced</strong>, and <strong>Professional</strong> in plain English—with step-by-step checklists, <strong>&quot;Done When&quot;</strong> milestones, practical lab playbooks, TryHackMe/HTB/PortSwigger mappings, and strict authorized-only guardrails.</p>
+<blockquote>
+<p><strong>Scope &amp; Authorization:</strong> All techniques, tools, and labs documented here are intended <strong>strictly</strong> for authorized penetration tests, isolated home labs, CTFs, and defensive research. Never test systems without explicit written permission.</p>
+</blockquote>
+<h2 id="prerequisites-foundations-first">Prerequisites: Foundations First</h2>
+<p>Before diving into offensive tooling, make sure you are comfortable with core networking, Linux/Windows OS internals, scripting, and cryptography from the <a href="foundations.html">Foundations Roadmap</a>:</p>
+<ul>
+<li><a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a></li>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a></li>
+<li><a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a></li>
+<li><a href="programming-and-scripting.html">Programming &amp; Scripting</a></li>
+<li><a href="cryptography-and-pki.html">Cryptography &amp; PKI</a></li>
+</ul>
+<h2 id="core-domain-roadmaps">Core Domain Roadmaps</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Track</th>
+<th>Focus Areas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="reconnaissance-and-footprinting.html">Reconnaissance and Footprinting</a></td>
+<td>Passive/active recon, OSINT, DNS/subdomain enumeration, port scanning, service fingerprinting</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="web-application-security.html">Web Application Security</a></td>
+<td>OWASP Top 10, HTTP/Burp proxy mastery, Auth/JWT, SQLi, XSS, CSRF/CORS, SSRF, XXE, Deserialization</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="active-directory-and-windows-attacks.html">Active Directory and Windows Attacks</a></td>
+<td>AD architecture, BloodHound, Kerberoasting, AS-REP Roasting, PtH/PtT, ADCS, delegation, lateral movement</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="privilege-escalation.html">Privilege Escalation</a></td>
+<td>Linux (SUID, sudo, capabilities, cron, kernel, hijacking) &amp; Windows (services, tokens, registry, UAC, DLLs)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="exploit-dev-and-binary-exploitation.html">Exploit Development and Binary Exploitation</a></td>
+<td>x86/x64 assembly, calling conventions, stack/heap overflows, format strings, ROP, mitigations, fuzzing</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="wireless-iot-and-hardware.html">Wireless, IoT, and Hardware Hacking</a></td>
+<td>802.11 WPA2/WPA3/PMKID, Evil Twin, BLE, RF/SDR, firmware extraction, UART/JTAG/SPI, ICS/OT</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="cloud-and-container-offensive.html">Cloud and Container Offensive Security</a></td>
+<td>AWS/Azure/GCP IAM attack paths, IMDS SSRF, storage misconfigs, Docker escapes, Kubernetes RBAC, CI/CD</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="red-teaming-and-evasion.html">Red Teaming and Evasion</a></td>
+<td>Red team lifecycle, initial access, phishing, C2 architecture, AV/EDR/AMSI/ETW concepts, pivoting, reporting</td>
+</tr>
+</tbody></table></div>
+<h2 id="specialized-offensive-playbooks">Specialized Offensive Playbooks</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Specialized Track</th>
+<th>Focus Areas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>9</td>
+<td><a href="api-and-graphql-hacking.html">API and GraphQL Hacking</a></td>
+<td>OWASP API Top 10, BOLA/IDOR, BFLA, Mass Assignment, GraphQL introspection/batching, OAuth2/JWT, Postman &amp; Burp workflows</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="bug-bounty-methodology.html">Bug Bounty Methodology</a></td>
+<td>Target selection, strict scope reading, manual recon, low-hanging vs. high-impact bugs, clean PoC reports, avoiding bans</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="social-engineering-and-phishing-simulation.html">Social Engineering and Phishing Simulation</a></td>
+<td>Authorized awareness simulations only: OSINT pretexts, SPF/DKIM/DMARC gaps, Gophish lab concepts, metrics &amp; legal boundaries</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="mobile-app-pentesting-ios-and-android.html">Mobile App Pentesting (iOS and Android)</a></td>
+<td>Lab setup, ADB/APKTool/JADX/MobSF, Frida dynamic hooking basics, SSL pinning &amp; root/jailbreak detection concepts, iOS IPA basics</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="source-code-review-for-pentesters.html">Source Code Review for Pentesters</a></td>
+<td>White-box auditing: sources &amp; sinks in Python/JS/PHP/Java/Go, Semgrep, auth/deserialization/SQLi in code, reading open-source repos</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="network-pentesting-and-pivoting.html">Network Pentesting and Pivoting</a></td>
+<td>Internal network enumeration, Responder/LLMNR/NBT-NS, MITM6/NTLM relay concepts, SSHuttle/Chisel/Ligolo-ng pivoting, subnet mapping</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="password-cracking-and-credential-attacks.html">Password Cracking and Credential Attacks</a></td>
+<td>Hash identification, Hashcat &amp; John the Ripper, rules &amp; masks, custom wordlists (CeWL), spraying vs. lockout safety</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="pentest-reporting-and-client-communication.html">Pentest Reporting and Client Communication</a></td>
+<td>Executive summary vs. technical findings, CVSS v3.1/v4, reproducible PoCs, business impact, remediation, retesting &amp; debriefs</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="vulnerability-research-and-disclosure.html">Vulnerability Research and Disclosure</a></td>
+<td>Patch diffing, target selection, variant analysis, fuzzing, root cause analysis, CVE requests, coordinated disclosure</td>
+</tr>
+</tbody></table></div>
+<h2 id="platform-progression-tracks">Platform Progression Tracks</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Platform Track</th>
+<th>Focus Areas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17</td>
+<td><a href="hackthebox-roadmap.html">HackTheBox Roadmap</a></td>
+<td>Starting Point, Easy -&gt; Insane machines, AD/Web/Reversing tracks, Pro Labs, CPTS / CWES / CAPE prep</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a></td>
+<td>Complete Web Security Academy progression (Apprentice -&gt; Practitioner -&gt; Expert) and BSCP exam prep</td>
+</tr>
+</tbody></table></div>
+<h2 id="recommended-learning-sequence">Recommended Learning Sequence</h2>
+<ol>
+<li><strong>Start with Recon &amp; Web Foundations:</strong> Complete <a href="reconnaissance-and-footprinting.html">Reconnaissance and Footprinting</a> alongside <a href="web-application-security.html">Web Application Security</a>, <a href="api-and-graphql-hacking.html">API and GraphQL Hacking</a>, and Apprentice labs in <a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a>.</li>
+<li><strong>Build Host Exploitation &amp; Escalation Skills:</strong> Work through <a href="privilege-escalation.html">Privilege Escalation</a> and <a href="password-cracking-and-credential-attacks.html">Password Cracking and Credential Attacks</a> on both Linux and Windows before tackling unguided CTFs.</li>
+<li><strong>Master Enterprise Networks &amp; Pivoting:</strong> Progress into <a href="network-pentesting-and-pivoting.html">Network Pentesting and Pivoting</a>, <a href="active-directory-and-windows-attacks.html">Active Directory and Windows Attacks</a>, and <a href="red-teaming-and-evasion.html">Red Teaming and Evasion</a>.</li>
+<li><strong>Specialize &amp; Deliver Real Value:</strong> Branch into <a href="source-code-review-for-pentesters.html">Source Code Review for Pentesters</a>, <a href="bug-bounty-methodology.html">Bug Bounty Methodology</a>, <a href="mobile-app-pentesting-ios-and-android.html">Mobile App Pentesting (iOS and Android)</a>, <a href="exploit-dev-and-binary-exploitation.html">Exploit Development and Binary Exploitation</a>, <a href="wireless-iot-and-hardware.html">Wireless, IoT, and Hardware Hacking</a>, <a href="cloud-and-container-offensive.html">Cloud and Container Offensive Security</a>, or <a href="social-engineering-and-phishing-simulation.html">Social Engineering and Phishing Simulation</a>—and polish delivery with <a href="pentest-reporting-and-client-communication.html">Pentest Reporting and Client Communication</a> while validating hands-on skills in <a href="hackthebox-roadmap.html">HackTheBox Roadmap</a>.</li>
+</ol>
+<h2 id="cross-repository-links">Cross-Repository Links</h2>
+<ul>
+<li><a href="course-overview.html">Main Repository Index</a></li>
+<li><a href="foundations.html">Foundations Roadmap</a> — Core networking, OS internals, scripting, and cryptography prerequisites</li>
+<li><a href="defensive-security.html">Defensive Security Roadmap</a> — SOC, DFIR, detection engineering, AppSec, and hardening counterparts</li>
+<li><a href="osint-roadmap.html">OSINT Roadmap</a> — Deep-dive open-source intelligence modules and tools</li>
+<li><a href="android-hacking.html">Android Hacking Guide</a> — Mobile OS internals, APK reversing, rooting, and kernel exploitation</li>
+<li><a href="tryhackme-roadmap.html">TryHackMe Rooms Roadmap</a> — Full categorized TryHackMe room directory</li>
+<li><a href="https://pentestbook.six2dez.com/" target="_blank" rel="noopener noreferrer">Pentest Book</a> &amp; <a href="https://highon.coffee/blog/penetration-testing-tools-cheat-sheet/" target="_blank" rel="noopener noreferrer">HighOn.Coffee Pentest Cheat Sheet</a></li>
+</ul>
+
+</main>
+</body>
+</html>

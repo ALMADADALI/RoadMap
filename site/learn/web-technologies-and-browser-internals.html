@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Technologies &amp; Browser Internals | Cyber Mind Space</title>
+<meta name="description" content="More security bugs—and more bug bounties and corporate breaches—happen on the web than almost anywhere else. Before you can understand Cross-Site...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/web-technologies-and-browser-internals.html">
+<meta property="og:title" content="Web Technologies &amp; Browser Internals">
+<meta property="og:description" content="More security bugs—and more bug bounties and corporate breaches—happen on the web than almost anywhere else. Before you can understand Cross-Site...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Web Technologies &amp; Browser Internals</h1>
+<p><a href="../../index.html#/web-technologies-and-browser-internals">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>More security bugs—and more bug bounties and corporate breaches—happen on the web than almost anywhere else. Before you can understand Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF), CORS misconfigurations, or broken JWT authentication, you need to understand how a browser actually renders a page and talks to a backend API.</p>
+<p>Think of a modern website like a restaurant:</p>
+<ul>
+<li><strong>HTML</strong> is the skeleton of the dining room (walls, tables, buttons).</li>
+<li><strong>CSS</strong> is the paint, lighting, and decor.</li>
+<li><strong>JavaScript &amp; the DOM</strong> are the waiters running around updating your table without rebuilding the restaurant.</li>
+<li><strong>HTTP, Cookies &amp; JWTs</strong> are the order tickets and wrist-stamps proving you already paid at the door.</li>
+<li><strong>Same-Origin Policy (SOP) &amp; CORS</strong> are the security guards making sure a shady restaurant across the street cannot reach over and read your receipt.</li>
+</ul>
+<h3 id="see-it-happen">See it happen</h3>
+<p>This is a real request to a small web server on our own computer, captured with <code>curl -v</code>. Lines with <code>&gt;</code> were sent. Lines with <code>&lt;</code> came back.</p>
+<div class="code"><pre tabindex="0"><code>&gt; GET / HTTP/1.1
+&gt; Host: 127.0.0.1:8766
+&gt; User-Agent: curl/8.22.0
+&gt; Accept: */*
+&gt;
+&lt; HTTP/1.0 200 OK
+&lt; Server: BaseHTTP Python/3.15.0
+&lt; Date: Mon, 28 Dec 2026 07:06:28 GMT
+&lt; Content-Type: text/html; charset=utf-8
+&lt; Content-Length: 796</code></pre></div>
+<p>Look at the <code>Server</code> line. It tells every visitor which software runs here. Attackers read it too.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Prior Roadmaps:</strong> <a href="networking-and-protocols.html">Networking &amp; Protocols</a> and <a href="programming-and-scripting.html">Programming &amp; Scripting</a>.</li>
+<li><strong>Tools Needed:</strong> Any modern browser with <strong>Developer Tools</strong> (<code>F12</code> -&gt; Network, Console, Application/Storage tabs), <code>curl</code>, and optionally <a href="https://portswigger.net/burp/communitydownload" target="_blank" rel="noopener noreferrer">Burp Suite Community Edition</a> or OWASP ZAP.</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-html-css-javascript--the-dom">Phase 1: HTML, CSS, JavaScript &amp; the DOM</h3>
+<ul>
+<li class="task"><strong>Read Basic HTML &amp; Forms</strong> — Know how tags, attributes (<code>href</code>, <code>src</code>, <code>onclick</code>), <code>&lt;form action=&quot;...&quot; method=&quot;POST&quot;&gt;</code>, hidden inputs, and <code>&lt;iframe&gt;</code> elements work—and why user text inserted straight into HTML becomes dangerous.</li>
+<li class="task"><strong>Understand CSS Basics</strong> — Know how selectors style elements and how untrusted styles/URLs can sometimes leak data or mislead users (clickjacking overlays).</li>
+<li class="task"><strong>Grasp the DOM (Document Object Model)</strong> — Understand that browsers turn HTML into a live object tree (<code>document</code>) that JavaScript can read and change (<code>document.cookie</code>, <code>document.getElementById</code>, <code>innerHTML</code> vs safe <code>textContent</code>).</li>
+<li class="task"><strong>Inspect Traffic in Browser DevTools (<code>F12</code>)</strong> — Use the <strong>Elements</strong>, <strong>Console</strong>, <strong>Network</strong> (filter <code>Fetch/XHR</code>), and <strong>Application</strong> (Cookies, <code>localStorage</code>, <code>sessionStorage</code>) tabs to see every request a webpage sends behind the scenes.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can open DevTools (<code>F12</code>) on any webpage, edit text live in the DOM, filter Network requests to find an API call, and inspect what cookies or <code>localStorage</code> keys the site saved.</p>
+<h3 id="phase-2-http-requests-cookies-sessions--jwts">Phase 2: HTTP Requests, Cookies, Sessions &amp; JWTs</h3>
+<ul>
+<li class="task"><strong>Master Raw HTTP Requests &amp; Responses</strong> — Read a raw HTTP request line (<code>POST /api/login HTTP/1.1</code>), <code>Host</code> header, request body (form-encoded vs <code>application/json</code>), response status codes (<code>200</code>, <code>301/302</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>500</code>), and headers (<code>Set-Cookie</code>, <code>Location</code>, <code>Content-Type</code>).</li>
+<li class="task"><strong>Understand Why HTTP is Stateless (Sessions vs Cookies)</strong> — HTTP forgets you after every request. Websites solve this by giving your browser a <strong>Session ID</strong> inside a <code>Cookie</code> header that maps to your user record on the server.</li>
+<li class="task"><strong>Know Essential Cookie Security Flags</strong> — Understand what each flag stops:<ul>
+<li><code>HttpOnly</code> -&gt; JavaScript (<code>document.cookie</code>) cannot read the cookie (helps protect sessions during XSS).</li>
+<li><code>Secure</code> -&gt; Browser sends the cookie only over HTTPS, never plain HTTP.</li>
+<li><code>SameSite=Lax</code> / <code>Strict</code> -&gt; Controls whether cookies get sent on cross-site requests (defends against CSRF).</li>
+</ul>
+</li>
+<li class="task"><strong>Dissect JWTs (JSON Web Tokens)</strong> — Know the three Base64URL-encoded parts separated by dots (<code>header.payload.signature</code>). Remember: <strong>the payload is readable by anyone—it is signed, not encrypted!</strong> Understand why <code>localStorage</code> vs <code>HttpOnly</code> cookies trade off XSS vs CSRF exposure.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can decode a sample JWT&#39;s header and payload, explain what <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite</code> protect against, and read a raw HTTP request from top to bottom.</p>
+<h3 id="phase-3-browser-security-boundaries-cors--apis-rest--graphql">Phase 3: Browser Security Boundaries, CORS &amp; APIs (REST / GraphQL)</h3>
+<ul>
+<li class="task"><strong>Master the Same-Origin Policy (SOP)</strong> — Know the exact 3 parts of an <strong>Origin</strong>: <code>scheme</code> (<code>https</code>) + <code>host</code> (<code>app.example.com</code>) + <code>port</code> (<code>443</code>). Understand why <code>https://evil.com</code> cannot read responses from <code>https://bank.com</code> inside your browser, even if your browser holds valid cookies.</li>
+<li class="task"><strong>Understand CORS (Cross-Origin Resource Sharing)</strong> — Learn how servers intentionally relax SOP using headers (<code>Access-Control-Allow-Origin</code>, <code>Access-Control-Allow-Credentials</code>), why <code>OPTIONS</code> preflight requests happen, and why reflecting arbitrary origins with <code>Allow-Credentials: true</code> leaks private user data.</li>
+<li class="task"><strong>Learn Key Browser Security Headers</strong> — Recognize <code>Content-Security-Policy (CSP)</code>, <code>X-Frame-Options</code> / <code>frame-ancestors</code>, <code>Strict-Transport-Security (HSTS)</code>, and <code>X-Content-Type-Options: nosniff</code>.</li>
+<li class="task"><strong>Compare REST APIs vs GraphQL</strong> — Understand REST endpoints (<code>/api/v1/users/42</code> with <code>GET</code>/<code>POST</code>/<code>PUT</code>/<code>DELETE</code>) vs GraphQL (<code>/graphql</code> single endpoint accepting <code>query</code> / <code>mutation</code> JSON payloads and introspection schemas).</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can state whether two URLs share the same Origin, explain why CORS is a server-opted relaxation of SOP (not an access control replacement), and tell a REST request apart from a GraphQL query in DevTools.</p>
+<h3 id="phase-4-modern-browser-security-and-web-architecture">Phase 4: Modern Browser Security and Web Architecture</h3>
+<p>Browsers now include strong protections. Professionals know which ones to turn on and what they break.</p>
+<ul>
+<li class="task">Deploy a <strong>strict Content Security Policy</strong> with nonces and Trusted Types, starting in report-only mode</li>
+<li class="task">Understand <strong>site isolation, COOP, COEP, CORP, and Fetch Metadata</strong>, and which cross-site attacks they stop</li>
+<li class="task">Build sign-in with <strong>passkeys (WebAuthn)</strong> and OAuth with PKCE, and learn where tokens should and should not be stored</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Build a small app with passkey login, strict CSP, safe cookies, and Fetch Metadata checks. Publish an attack page that fails against it, with an explanation of each defense.</p>
+<p><strong>You are ready to move on when...</strong> your attack page works on the unprotected version, fails on the protected one, and you can name the exact control that stopped each attempt.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="safe-local-browser--curl-practice">Safe Local Browser &amp; <code>curl</code> Practice</h3>
+<div class="code"><pre tabindex="0"><code># 1. Inspect exact HTTP request &amp; response headers with curl
+curl -i -s https://httpbin.org/cookies/set/lab_cookie/hello_world
+
+# 2. Send a safe JSON POST request to a public echo testing service
+curl -s -X POST https://httpbin.org/post \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;user&quot;:&quot;learner&quot;,&quot;role&quot;:&quot;student&quot;}'
+
+# 3. Decode a sample JWT header and payload safely in Bash (never paste real prod tokens online!)
+JWT=&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0IiwibmFtZSI6ImFsaWNlIiwicm9sZSI6InVzZXIifQ.signature&quot;
+echo &quot;$JWT&quot; | cut -d'.' -f1,2 | tr '.' '\n' | while read part; do echo &quot;$part&quot; | base64 -d 2&gt;/dev/null; echo; done</code></pre></div>
+<h3 id="mini-project-map-a-web-app-in-devtools-f12">Mini-Project: Map a Web App in DevTools (<code>F12</code>)</h3>
+<p>Launch a local vulnerable practice app (like OWASP Juice Shop in Docker from <a href="home-lab-and-virtualization.html">Home Lab &amp; Virtualization</a>) or use a TryHackMe web room. Open <code>F12</code> -&gt; <strong>Network</strong>:</p>
+<ol>
+<li>Log in as a test user and find the exact login <code>POST</code> request.</li>
+<li>Check whether the server returned a <code>Set-Cookie</code> header or a JSON <code>token</code> (JWT).</li>
+<li>Inspect the <strong>Application</strong> tab to see if the token landed in Cookies or <code>localStorage</code>, and note which security flags (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>) are set.</li>
+</ol>
+<h3 id="tryhackme-hands-on-rooms">TryHackMe Hands-On Rooms</h3>
+<ul>
+<li><a href="https://tryhackme.com/room/httpindetail" target="_blank" rel="noopener noreferrer">HTTP in Detail</a> — Requests, responses, headers, cookies, status codes</li>
+<li><a href="https://tryhackme.com/room/walkinganapplication" target="_blank" rel="noopener noreferrer">Walking An Application</a> — Using Browser DevTools (<code>View Source</code>, <code>Inspector</code>, <code>Debugger</code>, <code>Network</code>)</li>
+<li><a href="https://tryhackme.com/room/webfundamentals" target="_blank" rel="noopener noreferrer">Web Fundamentals</a> — How websites, servers, and browsers interact</li>
+<li><a href="https://tryhackme.com/room/webappsec101" target="_blank" rel="noopener noreferrer">WebAppSec 101</a> — Core web security concepts</li>
+<li><a href="https://tryhackme.com/room/javascriptbasics" target="_blank" rel="noopener noreferrer">JavaScript Basics</a> — Understanding client-side code</li>
+<li><a href="https://tryhackme.com/room/burpsuitebasics" target="_blank" rel="noopener noreferrer">Burp Suite: The Basics</a> &amp; <a href="https://tryhackme.com/room/burpsuiterepeater" target="_blank" rel="noopener noreferrer">Burp Suite: Repeater</a> — Intercepting and inspecting HTTP traffic in a lab</li>
+<li><a href="https://tryhackme.com/room/juicydetails" target="_blank" rel="noopener noreferrer">Juicy Details</a> — Analyzing web access logs from a simulated web attack</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Thinking <code>HttpOnly</code> or Hidden HTML Fields Prevent Server Hacking:</strong> Users can edit hidden <code>&lt;input type=&quot;hidden&quot; value=&quot;price=1&quot;&gt;</code> fields or forge cookies directly with <code>curl</code> or Burp Suite. The server must always validate everything on the backend.</li>
+<li><strong>Confusing JWT Encoding with Encryption:</strong> Base64-decoding a JWT payload takes zero keys. Never put passwords, SSNs, or secret keys inside a standard JWT payload.</li>
+<li><strong>Misunderstanding CORS as a Firewall:</strong> CORS only stops <em>browsers</em> from letting another site read responses. Anyone using <code>curl</code> or Python can ignore CORS headers completely—so sensitive endpoints still need real authentication and authorization.</li>
+<li><strong>Pasting Real Work/Personal JWTs into Random Online Decoders:</strong> Decode production tokens offline using <code>jq</code>/Bash or CyberChef running locally, never random third-party websites.</li>
+<li><strong>Skipping DevTools and Jumping Straight to Scanners:</strong> Knowing how to read the <strong>Network</strong> tab and Burp Repeater manually finds far more bugs than clicking &quot;Auto-Scan.&quot;</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>MDN Web Docs (HTTP &amp; Security)</strong></td>
+<td align="left">Clear, authoritative reference for HTML, JS, SOP, CORS, headers</td>
+<td align="left"><a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">developer.mozilla.org</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Browser DevTools (<code>F12</code>)</strong></td>
+<td align="left">Built-in inspector for DOM, cookies, storage, and XHR/Fetch APIs</td>
+<td align="left">Built into Chrome / Firefox</td>
+</tr>
+<tr>
+<td align="left"><strong>Burp Suite Community Edition</strong></td>
+<td align="left">Industry-standard HTTP intercepting proxy for authorized labs</td>
+<td align="left"><a href="https://portswigger.net/burp/communitydownload" target="_blank" rel="noopener noreferrer">portswigger.net/burp</a></td>
+</tr>
+<tr>
+<td align="left"><strong>PortSwigger Web Security Academy</strong></td>
+<td align="left">Free world-class interactive web security labs</td>
+<td align="left"><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">portswigger.net/web-security</a></td>
+</tr>
+<tr>
+<td align="left"><strong>jwt.io / Local Python</strong></td>
+<td align="left">Understanding JWT structure (use local CLI for sensitive tokens)</td>
+<td align="left"><a href="https://jwt.io/" target="_blank" rel="noopener noreferrer">jwt.io</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Next in Foundations:</strong> Make sure you understand how cryptography protects HTTP and JWTs in <a href="cryptography-and-pki.html">Cryptography &amp; PKI</a>, or check your cloud/container setup in <a href="git-docker-and-cloud-basics.html">Git, Docker &amp; Cloud Basics</a>.</li>
+<li><strong>Defensive Path:</strong> Implement secure headers, CSP, and SDLC checks in <a href="appsec-and-devsecops.html">AppSec &amp; DevSecOps</a>.</li>
+<li><strong>Offensive Path:</strong> Dive straight into <a href="web-application-security.html">Web Application Security</a> and <a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

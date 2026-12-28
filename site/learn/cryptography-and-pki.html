@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptography &amp; PKI | Cyber Mind Space</title>
+<meta name="description" content="Cryptography is what stops anyone on public Wi-Fi from reading your passwords, guarantees that a software update truly came from Microsoft or Ubuntu, and...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/cryptography-and-pki.html">
+<meta property="og:title" content="Cryptography &amp; PKI">
+<meta property="og:description" content="Cryptography is what stops anyone on public Wi-Fi from reading your passwords, guarantees that a software update truly came from Microsoft or Ubuntu, and...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Cryptography &amp; PKI</h1>
+<p><a href="../../index.html#/cryptography-and-pki">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Cryptography is what stops anyone on public Wi-Fi from reading your passwords, guarantees that a software update truly came from Microsoft or Ubuntu, and proves a website is really your bank. Yet confusing encoding, hashing, and encryption is one of the most common mistakes in both software development and beginner security work.</p>
+<p>Think of it with three simple everyday objects:</p>
+<ul>
+<li><strong>Encoding (Base64, Hex)</strong> is like translating English into Morse code—anyone with the chart can read it instantly; it provides <strong>zero security</strong>.</li>
+<li><strong>Hashing (SHA-256)</strong> is like turning a potato into mashed potatoes—you can verify it came from that exact recipe, and it is virtually impossible to turn mashed potatoes back into the original potato (<strong>one-way</strong>).</li>
+<li><strong>Encryption (AES, RSA)</strong> is like locking a message inside a safe—only someone with the right key can unlock and read it (<strong>two-way with a secret key</strong>).</li>
+</ul>
+<p>This roadmap walks you cleanly through ciphers, password hashing, digital signatures, and TLS/PKI certificates without drowning you in advanced math.</p>
+<p><span class="figure diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" role="img" aria-label="A digital signature. The sender signs with a private key. Anyone checks it with the public key. If the message changed, the check fails."><text class="h" x="120" y="26" text-anchor="middle">Sender</text><text class="h" x="360" y="26" text-anchor="middle">Receiver</text><rect class="b" x="24" y="42" width="192" height="56" rx="6"/><text class="m" x="120.0" y="75.5" text-anchor="middle">Pay Maya 100</text><path class="l" d="M120 98L120 134"/><path class="a" d="M120.0 134.0L124.3 125.0L115.7 125.0Z"/><rect class="kb" x="24" y="138" width="192" height="64" rx="6"/><text class="kt" x="120.0" y="165.5" text-anchor="middle">Sign with the</text><text class="kt" x="120.0" y="185.5" text-anchor="middle">private key</text><path class="l" d="M120 202L120 238"/><path class="a" d="M120.0 238.0L124.3 229.0L115.7 229.0Z"/><rect class="b" x="24" y="242" width="192" height="56" rx="6"/><text class="t" x="120.0" y="275.5" text-anchor="middle">Message + signature</text><path class="l" d="M216 270L240 270L240 70L260 70"/><path class="a" d="M260.0 70.0L251.0 65.7L251.0 74.3Z"/><rect class="b" x="264" y="42" width="192" height="56" rx="6"/><text class="t" x="360.0" y="75.5" text-anchor="middle">Message + signature</text><path class="l" d="M360 98L360 134"/><path class="a" d="M360.0 134.0L364.3 125.0L355.7 125.0Z"/><rect class="kb" x="264" y="138" width="192" height="64" rx="6"/><text class="kt" x="360.0" y="165.5" text-anchor="middle">Check with the</text><text class="kt" x="360.0" y="185.5" text-anchor="middle">public key</text><path class="l" d="M320 202L320 238"/><path class="a" d="M320.0 238.0L324.3 229.0L315.7 229.0Z"/><path class="l" d="M400 202L400 238"/><path class="a" d="M400.0 238.0L404.3 229.0L395.7 229.0Z"/><rect class="b" x="264" y="242" width="92" height="56" rx="6"/><text class="h" x="310.0" y="275.5" text-anchor="middle">Valid</text><rect class="b" x="364" y="242" width="92" height="56" rx="6"/><text class="h" x="410.0" y="275.5" text-anchor="middle">Changed</text><text class="t" x="24" y="340">Only the sender has the private key.</text><text class="t" x="24" y="360">Everyone may have the public key.</text><text class="t" x="24" y="380">Change one character and the check fails.</text></svg></span></p>
+<h3 id="see-it-happen">See it happen</h3>
+<p>This is real output from OpenSSL 3.5. We signed a letter, checked it, changed <code>100</code> to <code>900</code>, and checked it again.</p>
+<div class="code"><pre tabindex="0"><code>$ openssl dgst -sha256 -sign private.pem -out letter.sig letter.txt
+$ openssl dgst -sha256 -verify public.pem -signature letter.sig letter.txt
+Verified OK
+
+$ printf 'Pay Maya 900 dollars\n' &gt; letter.txt
+$ openssl dgst -sha256 -verify public.pem -signature letter.sig letter.txt
+Verification failure</code></pre></div>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Prior Roadmaps:</strong> <a href="networking-and-protocols.html">Networking &amp; Protocols</a> (especially HTTP/TLS) and <a href="programming-and-scripting.html">Programming &amp; Scripting</a>.</li>
+<li><strong>Tools Needed:</strong> <code>openssl</code> CLI (built into Linux/macOS and Git Bash on Windows), Python 3, and <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a>.</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-encoding-vs-hashing-vs-encryption">Phase 1: Encoding vs Hashing vs Encryption</h3>
+<ul>
+<li class="task"><strong>Draw Hard Lines Between the Three</strong> — Never call Base64 &quot;encryption&quot; and never call SHA-256 &quot;encryption.&quot; Encoding is for transport (no key); hashing is for integrity (one-way); encryption is for confidentiality (keyed).</li>
+<li class="task"><strong>Recognize Common Encodings</strong> — Spot Base64 (<code>=</code> padding, <code>A-Za-z0-9+/=</code>), Hex (<code>0-9a-f</code>), and URL encoding (<code>%20</code>, <code>%2F</code>) instantly in logs and web traffic.</li>
+<li class="task"><strong>Understand Cryptographic Hashing Properties</strong> — Know what deterministic output, preimage resistance (cannot reverse), and collision resistance (two files shouldn&#39;t share a hash) mean.</li>
+<li class="task"><strong>Know Broken vs Modern Hash Functions</strong> — Avoid <code>MD5</code> and <code>SHA-1</code> for security integrity checks (collisions exist); use <code>SHA-256</code>, <code>SHA-512</code>, <code>SHA-3</code>, or <code>BLAKE2</code>/<code>BLAKE3</code>.</li>
+<li class="task"><strong>Learn HMAC (<code>HMAC-SHA256</code>)</strong> — Understand why combining a secret key with a hash proves both integrity and authenticity (preventing attackers from tampering with messages or cookies).</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can look at a Base64 string, an MD5/SHA-256 file checksum, and an encrypted ciphertext and explain which ones are reversible, which require a key, and why.</p>
+<h3 id="phase-2-symmetric-asymmetric--password-cryptography">Phase 2: Symmetric, Asymmetric &amp; Password Cryptography</h3>
+<ul>
+<li class="task"><strong>Understand Symmetric Encryption (<code>AES</code>, <code>ChaCha20</code>)</strong> — Know that the same secret key encrypts and decrypts, making it super fast for files, disks, and HTTPS data streams.</li>
+<li class="task"><strong>Compare Cipher Modes (ECB vs CBC vs AEAD)</strong> — Understand why <strong>ECB</strong> leaks visual patterns, why <strong>CBC</strong> needs random IVs and is fragile without authentication, and why <strong>AEAD modes (<code>AES-GCM</code>, <code>ChaCha20-Poly1305</code>)</strong> are the modern default (confidentiality + integrity tag together, never reuse a nonce/IV with the same key).</li>
+<li class="task"><strong>Understand Asymmetric (Public-Key) Crypto (<code>RSA</code>, <code>ECC</code>)</strong> — Know that a <strong>public key</strong> encrypts or verifies signatures, while a <strong>private key</strong> decrypts or creates signatures. Compare <code>RSA</code> (2048–4096-bit, needs <code>OAEP</code>/<code>PSS</code> padding) with smaller, faster <code>ECC</code> (<code>Curve25519</code> / <code>Ed25519</code>, <code>P-256</code>).</li>
+<li class="task"><strong>Grasp Diffie-Hellman (ECDHE) &amp; Forward Secrecy</strong> — Understand how two strangers agree on a shared secret over a public network, and why <strong>Perfect Forward Secrecy (PFS)</strong> ensures stolen server private keys cannot decrypt old recorded traffic.</li>
+<li class="task"><strong>Master Proper Password Hashing</strong> — Understand why fast hashes (<code>SHA-256</code>) are terrible for user passwords (GPUs guess billions per second) and why apps must use unique per-user <strong>salts</strong> + slow, memory-hard KDFs: <strong>Argon2id</strong> (best), <strong>scrypt / bcrypt</strong>, or <strong>PBKDF2-HMAC-SHA256</strong>.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can explain why TLS uses <em>both</em> asymmetric crypto (to verify identity and agree on a session key) and symmetric crypto (to encrypt the actual data), and why storing passwords with salted <code>Argon2id</code> defeats rainbow tables and GPU cracking.</p>
+<h3 id="phase-3-digital-signatures-pki--tls-certificates">Phase 3: Digital Signatures, PKI &amp; TLS Certificates</h3>
+<ul>
+<li class="task"><strong>Trace Digital Signatures</strong> — Follow how signing works: hash the message -&gt; encrypt/sign the digest with the sender&#39;s <strong>private key</strong> -&gt; anyone verifies with the sender&#39;s <strong>public key</strong>. Used in JWTs (<code>RS256</code>/<code>ES256</code>/<code>EdDSA</code>), SSH keys, Windows/Linux package signing, and TLS.</li>
+<li class="task"><strong>Read an X.509 Certificate</strong> — Identify the Subject, <strong>SAN (Subject Alternative Name)</strong>, Issuer, Validity dates, Public Key, Key Usage, and CA signature.</li>
+<li class="task"><strong>Follow the PKI Chain of Trust</strong> — Trace <code>Root CA</code> (pre-installed in your OS/browser) -&gt; <code>Intermediate CA</code> -&gt; <code>Leaf/Server Certificate</code>.</li>
+<li class="task"><strong>Understand Certificate Revocation &amp; Automation</strong> — Know what CRLs, OCSP, OCSP Stapling, and automated short-lived certs (ACME / Let&#39;s Encrypt) solve when a private key leaks.</li>
+<li class="task"><strong>Spot Real-World PKI Mistakes</strong> — Recognize self-signed certs in production, expired intermediate certs, weak TLS 1.0/1.1 protocols, and misconfigured internal Active Directory Certificate Services (AD CS).</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can inspect a website&#39;s TLS certificate chain with <code>openssl s_client</code>, read its SAN and issuer, and generate an <code>Ed25519</code> SSH keypair on your own machine.</p>
+<h3 id="phase-4-post-quantum-migration-and-crypto-agility">Phase 4: Post-Quantum Migration and Crypto Agility</h3>
+<p>A large quantum computer could break RSA and elliptic curves. Attackers can store encrypted data today and open it later.</p>
+<ul>
+<li class="task">Learn the <strong>new standards</strong>: ML-KEM (<a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer">FIPS 203</a>) for key exchange, and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures. AES-256 and SHA-2 stay in use</li>
+<li class="task">Know the <strong>timeline</strong>: <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener noreferrer">NIST IR 8547</a>, final since October 2026, sets out the move away from RSA and elliptic curves, with 2030 and 2035 as the key years</li>
+<li class="task">Automate <strong>certificate renewal</strong>: public TLS certificates are limited to 200 days since March 2026, and the limit falls to 47 days in March 2029</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Create a crypto inventory for your home lab: every protocol, algorithm, key size, certificate, expiry date, and owner. Add a migration plan that starts with data that must stay secret the longest.</p>
+<p><strong>You are ready to move on when...</strong> you can list every place your lab uses RSA or elliptic curves, and replace one certificate with no downtime and no manual step.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="safe-openssl--ssh-key-commands">Safe OpenSSL &amp; SSH Key Commands</h3>
+<div class="code"><pre tabindex="0"><code># 1. Generate a modern Ed25519 SSH keypair (safe local practice)
+ssh-keygen -t ed25519 -C &quot;lab-workstation&quot; -f ~/.ssh/id_ed25519_lab
+
+# 2. Hash a test string and Base64-encode/decode safely
+printf &quot;hello-security&quot; | sha256sum
+printf &quot;hello-security&quot; | base64
+printf &quot;aGVsbG8tc2VjdXJpdHk=&quot; | base64 -d
+
+# 3. Inspect a live HTTPS site's certificate chain and TLS version
+openssl s_client -connect example.com:443 -servername example.com -showcerts &lt;/dev/null
+
+# 4. Inspect a local X.509 certificate file in human-readable form
+openssl x509 -in server.crt -noout -text</code></pre></div>
+<h3 id="mini-project-decode--verify-in-cyberchef">Mini-Project: Decode &amp; Verify in CyberChef</h3>
+<ol>
+<li>Open <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a> in your browser.</li>
+<li>Take a sample text, apply <strong>To Base64</strong>, then <strong>To Hex</strong>, and practice reversing the recipe step-by-step.</li>
+<li>Use <strong>Generate All Hashes</strong> on a single word, change one letter to uppercase, and observe the <strong>avalanche effect</strong> (the entire hash changes completely).</li>
+</ol>
+<h3 id="tryhackme-hands-on-rooms">TryHackMe Hands-On Rooms</h3>
+<ol>
+<li><strong>Core Concepts &amp; Ciphers</strong><ul>
+<li><a href="https://tryhackme.com/room/cryptographyfordummies" target="_blank" rel="noopener noreferrer">Cryptography for Dummies</a> — Symmetric vs asymmetric, hashing, signatures</li>
+<li><a href="https://tryhackme.com/room/encryptioncrypto101" target="_blank" rel="noopener noreferrer">Encryption - Crypto 101</a> — RSA, AES, Diffie-Hellman, PGP, SSH keys</li>
+</ul>
+</li>
+<li><strong>Hash Identification &amp; Password Security</strong><ul>
+<li><a href="https://tryhackme.com/room/crackthehash" target="_blank" rel="noopener noreferrer">Crack the hash</a> — Identifying MD5, SHA, bcrypt, and salted hashes</li>
+<li><a href="https://tryhackme.com/room/crackthehashlevel2" target="_blank" rel="noopener noreferrer">Crack The Hash Level 2</a> — Wordlists, rules, and harder hash formats</li>
+<li><a href="https://tryhackme.com/room/passwordsecurity" target="_blank" rel="noopener noreferrer">Password Security</a> — Password hygiene, entropy, and cracking defenses</li>
+<li><a href="https://tryhackme.com/room/bruteit" target="_blank" rel="noopener noreferrer">Brute It</a> · <a href="https://tryhackme.com/room/agentsudoctf" target="_blank" rel="noopener noreferrer">Agent Sudo</a> — Practical auth and hash challenges</li>
+</ul>
+</li>
+</ol>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Rolling Your Own Crypto:</strong> Never invent a custom XOR cipher or homemade encryption function for real applications—subtle math or timing flaws break homemade crypto fast. Always use vetted libraries (<code>libsodium</code>, OpenSSL, Python <code>cryptography</code>).</li>
+<li><strong>Using Base64 or URL Encoding to &quot;Hide&quot; Secrets:</strong> Base64 takes 1 second to decode. Never treat encoded config values, JWT payloads, or API tokens as secret.</li>
+<li><strong>Reusing Nonces/IVs with AES-GCM:</strong> Reusing the same nonce with the same key in <code>AES-GCM</code> completely destroys confidentiality and integrity.</li>
+<li><strong>Ignoring Certificate Warnings in Production:</strong> Clicking <em>&quot;Accept Risk and Continue&quot;</em> teaches users bad habits and blinds them to real Man-in-the-Middle attacks. Fix the certificate chain properly.</li>
+<li><strong>Storing Passwords with Fast Hashes or No Salt:</strong> Using <code>MD5(password)</code> or <code>SHA256(password)</code> lets attackers crack millions of leaked passwords in minutes using GPU wordlists.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Category</th>
+<th align="left">Tools &amp; References</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Crypto Toolkits &amp; CLI</strong></td>
+<td align="left"><a href="https://www.openssl.org/" target="_blank" rel="noopener noreferrer">OpenSSL</a>, <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a>, <a href="https://www.wolfssl.com/" target="_blank" rel="noopener noreferrer">wolfSSL</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Disk Encryption</strong></td>
+<td align="left"><a href="https://www.veracrypt.fr/" target="_blank" rel="noopener noreferrer">VeraCrypt</a>, <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/" target="_blank" rel="noopener noreferrer">BitLocker</a>, FileVault</td>
+</tr>
+<tr>
+<td align="left"><strong>Certificate Authorities</strong></td>
+<td align="left"><a href="https://letsencrypt.org/" target="_blank" rel="noopener noreferrer">Let&#39;s Encrypt (ACME)</a>, <a href="https://www.identrust.com/" target="_blank" rel="noopener noreferrer">IdenTrust</a>, <a href="https://www.comodoca.com/" target="_blank" rel="noopener noreferrer">Comodo</a>, internal AD CS</td>
+</tr>
+<tr>
+<td align="left"><strong>Email &amp; File Encryption</strong></td>
+<td align="left">GPG/PGP (<a href="https://gnupg.org/" target="_blank" rel="noopener noreferrer">gnupg.org</a>), <a href="https://www.virtru.com/" target="_blank" rel="noopener noreferrer">Virtru</a>, <a href="https://www.proofpoint.com/" target="_blank" rel="noopener noreferrer">Proofpoint</a>, <a href="https://www.axcrypt.net/" target="_blank" rel="noopener noreferrer">AxCrypt</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Password Auditing</strong></td>
+<td align="left"><code>hashcat</code>, <code>john</code> (for auditing weak password policies in authorized labs)</td>
+</tr>
+<tr>
+<td align="left"><strong>Free Course</strong></td>
+<td align="left">Stanford Cryptography I (Dan Boneh) on Coursera (audit free)</td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Next in Foundations:</strong> Pull everything together into your career and portfolio strategy in <a href="certifications-portfolio-and-job-hunt.html">Certifications, Portfolio &amp; Job Hunt</a>.</li>
+<li><strong>Defensive Path:</strong> Apply TLS, JWT, and password-hashing controls in <a href="appsec-and-devsecops.html">AppSec &amp; DevSecOps</a> and inspect encrypted traffic metadata in <a href="network-defense-and-pcap-analysis.html">Network Defense &amp; PCAP Analysis</a>.</li>
+<li><strong>Offensive Path:</strong> Test authentication, JWTs, and weak TLS/AD CS in <a href="web-application-security.html">Web Application Security</a> and <a href="active-directory-and-windows-attacks.html">Active Directory &amp; Windows Attacks</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

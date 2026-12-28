@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Application Security | Cyber Mind Space</title>
+<meta name="description" content="End-to-end web vulnerability discovery and exploitation covering HTTP anatomy, Burp Suite workflows, OWASP Top 10, authentication and session flaws,...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/web-application-security.html">
+<meta property="og:title" content="Web Application Security">
+<meta property="og:description" content="End-to-end web vulnerability discovery and exploitation covering HTTP anatomy, Burp Suite workflows, OWASP Top 10, authentication and session flaws,...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Web Application Security</h1>
+<p><a href="../../index.html#/web-application-security">Open this lesson with task ticks and the star map</a></p>
+<p>End-to-end web vulnerability discovery and exploitation covering HTTP anatomy, Burp Suite workflows, OWASP Top 10, authentication and session flaws, injection classes, client-side attacks, and server-side exploitation.</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Every modern website is a conversation between your browser (the client) and someone else&#39;s computer (the server). Your browser sends an HTTP request—like &quot;show me invoice #104&quot;—and the server sends back an HTTP response with data, cookies, or an error.</p>
+<p>Web security testing means sitting in the middle of that conversation with an intercepting proxy (like Burp Suite), reading what the application actually trusts, and asking smart &quot;what if?&quot; questions:</p>
+<ul>
+<li>What if I change <code>invoice=104</code> to <code>invoice=105</code>? (<strong>Broken Access Control / IDOR</strong>)</li>
+<li>What if I put database commands or HTML <code>&lt;script&gt;</code> tags inside a search box? (<strong>SQLi / XSS</strong>)</li>
+<li>What if I ask the server to fetch a URL pointing to its own internal network? (<strong>SSRF</strong>)</li>
+<li>What if I tamper with my session token or race two coupon requests at the exact same millisecond? (<strong>JWT / Race Conditions</strong>)</li>
+</ul>
+<p>You do not need to memorize thousands of payloads. You need to understand how the app processes your input, read every response carefully, and test one hypothesis at a time.</p>
+<p><span class="figure diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" aria-label="SQL injection. A normal name stays inside its quotes. An attacker types a quote, which closes the text early, so the rest runs as SQL."><text class="h" x="16" y="28">Normal sign-in</text><text class="s" x="16" y="54">The visitor types</text><text class="km" x="140" y="54">maya</text><rect class="b" x="16" y="70" width="448" height="46" rx="6"/><text class="m" xml:space="preserve" x="30" y="98" textLength="169.1">WHERE name = '<tspan class="km">maya</tspan>'</text><text class="s" x="16" y="142">The database looks for one name.</text><path class="d" d="M16 172L464 172"/><text class="h" x="16" y="206">Attack</text><text class="s" x="16" y="232">The visitor types</text><text class="km" x="140" y="232">&#x27; OR 1=1 --</text><rect class="kb" x="16" y="248" width="448" height="46" rx="6"/><text class="m" xml:space="preserve" x="30" y="276" textLength="231.4">WHERE name = '<tspan class="km">' OR 1=1 --</tspan>'</text><path class="k" d="M159 326L159 284"/><path class="ka" d="M159.0 284.0L154.7 293.0L163.3 293.0Z"/><text class="kt" x="16" y="346">The typed quote closes the text early.</text><text class="t" x="16" y="370">“1=1” is always true, so every user matches.</text><text class="t" x="16" y="390"></text><text class="s" x="16" y="392">The “--” hides whatever comes after it.</text></svg></span></p>
+<h3 id="see-it-happen">See it happen</h3>
+<p>We built a small, unsafe login page on our own computer. We typed <code>&#39; OR 1=1 --</code> as the user name and a wrong password.</p>
+<p><span class="figure"><img src="../images/sql-injection-login.webp" alt="Practice login page with a quote and OR 1=1 typed as the user name" width="1200" height="645" loading="lazy"></span></p>
+<p>The app signed us in as <code>admin</code>. The box shows the exact query that the database ran.</p>
+<p><span class="figure"><img src="../images/sql-injection-result.webp" alt="The app answers Signed in as admin and shows the changed SQL query" width="1200" height="435" loading="lazy"></span></p>
+<p>The fix is to use <strong>prepared statements</strong>. They keep typed text separate from the SQL command. Only try this on apps you own or are allowed to test.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Web hacking makes far more sense once HTTP, basic scripting, and encoding are second nature:</p>
+<ul>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — HTTP/1.1 vs. HTTP/2, status codes, headers, cookies, TLS, and DNS</li>
+<li><a href="programming-and-scripting.html">Programming &amp; Scripting</a> — Reading JavaScript/HTML/PHP and writing small Python request scripts</li>
+<li><a href="cryptography-and-pki.html">Cryptography &amp; PKI</a> — Base64 vs. hashing vs. HMAC/RSA signatures (essential for JWTs and session tokens)</li>
+<li><a href="reconnaissance-and-footprinting.html">Reconnaissance and Footprinting</a> — Discovering subdomains, virtual hosts, and hidden directories before testing</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-http-anatomy-proxy-mastery-and-owasp-top-10">Phase 1: HTTP Anatomy, Proxy Mastery, and OWASP Top 10</h3>
+<p>In Phase 1, you learn how to read raw HTTP traffic, route your browser through an intercepting proxy, and spot the most common access control and exposure bugs.</p>
+<ul>
+<li class="task">Read and modify raw HTTP requests manually: methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), headers (<code>Host</code>, <code>Origin</code>, <code>Referer</code>, <code>Cookie</code>, <code>Authorization</code>), URL encoding, and body formats (<code>form-urlencoded</code>, <code>multipart</code>, <code>JSON</code>, <code>XML</code>)</li>
+<li class="task">Set up <a href="https://portswigger.net/burp" target="_blank" rel="noopener noreferrer">Burp Suite</a> (or OWASP ZAP) with your browser proxy (<code>127.0.0.1:8080</code>) and install its CA certificate so HTTPS traffic is readable</li>
+<li class="task">Master Burp&#39;s core loop: <strong>Proxy</strong> (HTTP History + Intercept), <strong>Repeater</strong> (tweaking and resending one request), <strong>Decoder</strong> (URL/Base64/Hex), and <strong>Intruder</strong> (targeted fuzzing)</li>
+<li class="task">Hunt for <strong>Broken Access Control (IDOR / Forced Browsing)</strong>: swap user IDs, object IDs, or HTTP verbs, and test whether low-privilege accounts can call admin endpoints</li>
+<li class="task">Find <strong>Information Disclosure &amp; Misconfigurations</strong>: exposed <code>.git/</code>, <code>.env</code>, <code>.bak</code> files, verbose stack traces, default credentials, and hidden parameters</li>
+</ul>
+<p><strong>Done When:</strong> You can walk through an entire lab app like OWASP Juice Shop or DVWA with Burp Suite logging every page, replay requests in Repeater to confirm an IDOR and an exposed sensitive file, and explain why each bug happened in plain English.</p>
+<h3 id="phase-2-injection-authsession-and-client-side-attacks">Phase 2: Injection, Auth/Session, and Client-Side Attacks</h3>
+<p>In Phase 2, you move from simple parameter tampering into database injection, browser-side script execution, and breaking authentication/session logic.</p>
+<ul>
+<li class="task">Understand and exploit <strong>SQL Injection (SQLi)</strong>: in-band (<code>UNION</code>, error-based), Blind Boolean, Time-based, second-order SQLi, and <strong>NoSQL injection</strong> (<code>$ne</code>, <code>$regex</code>) manually before ever touching <code>sqlmap</code></li>
+<li class="task">Exploit <strong>Cross-Site Scripting (XSS)</strong>: Reflected, Stored, and DOM-based XSS across HTML bodies, attributes, and JavaScript strings, plus bypassing basic filters/CSPs to prove impact</li>
+<li class="task">Audit <strong>Authentication, Sessions &amp; JWTs</strong>: rate-limit bypasses, password reset poisoning, MFA logic flaws, session fixation, and JWT attacks (<code>alg: none</code>, RS256-to-HS256 key confusion, weak HMAC secrets, <code>kid</code>/<code>jku</code> header injection)</li>
+<li class="task">Test <strong>CSRF &amp; CORS Misconfigurations</strong>: missing anti-CSRF tokens, <code>SameSite</code> cookie gaps, reflected <code>Access-Control-Allow-Origin</code> with <code>Access-Control-Allow-Credentials: true</code>, and <code>null</code> origin trust</li>
+<li class="task">Exploit <strong>Local File Inclusion (LFI) &amp; Command Injection</strong>: <code>../</code> traversal, PHP wrappers (<code>php://filter</code>, <code>php://input</code>, <code>data://</code>), log poisoning, and OS command separators (<code>;</code>, <code>|</code>, <code>$()</code>)</li>
+</ul>
+<p><strong>Done When:</strong> You can manually extract database tables via <code>UNION</code> or Blind Boolean SQLi in Burp Repeater, trigger a confirmed XSS PoC in a browser, and crack or forge a misconfigured JWT without relying on automated scanners.</p>
+<h3 id="phase-3-server-side-exploitation-deserialization-and-apis">Phase 3: Server-Side Exploitation, Deserialization, and APIs</h3>
+<p>In Phase 3, you target the complex backend architecture behind modern web apps: internal proxies, XML/template parsers, object serialization, and HTTP protocol quirks.</p>
+<ul>
+<li class="task">Exploit <strong>Server-Side Request Forgery (SSRF)</strong>: reach internal loopback/RFC1918 services or cloud metadata endpoints (<code>169.254.169.254</code>) using IP encoding (<code>127.1</code>, hex/octal), <code>@</code> URL confusion, or open redirects</li>
+<li class="task">Exploit <strong>XML External Entity (XXE) Injection</strong>: read local files (<code>file:///etc/passwd</code>), trigger blind OOB DNS/HTTP exfiltration via external DTDs, and test SVG/DOCX/SOAP upload parsers</li>
+<li class="task">Bypass <strong>File Upload Restrictions</strong>: double extensions, <code>.phtml</code>/<code>.phar</code>/<code>.htaccess</code>/<code>web.config</code> uploads, magic-byte/MIME spoofing, SVG XSS, and filename path traversal</li>
+<li class="task">Detect and escalate <strong>Server-Side Template Injection (SSTI)</strong>: fingerprint engines (Jinja2, Twig, Freemarker, ERB, Velocity) with polyglots (<code>${{&lt;%[%&#39;&quot;}}%\</code>) and chain objects to RCE</li>
+<li class="task">Understand <strong>Insecure Deserialization</strong>: PHP magic methods (<code>__wakeup</code>, <code>__destruct</code>, <code>phar://</code>), Java gadget chains (<code>ysoserial</code>), Python <code>pickle</code>, and .NET <code>ViewState</code></li>
+<li class="task">Test <strong>HTTP Request Smuggling &amp; Race Conditions</strong>: <code>CL.TE</code>/<code>TE.CL</code>/H2 downgrade smuggling, web cache poisoning, and single-packet race conditions in Burp Repeater</li>
+<li class="task">Audit <strong>REST &amp; GraphQL APIs</strong>: BOLA/IDOR, mass assignment, GraphQL introspection abuse, and alias/batching bypasses (see <a href="api-and-graphql-hacking.html">API and GraphQL Hacking</a> for the deep dive)</li>
+</ul>
+<p><strong>Done When:</strong> You can complete Practitioner/Expert multi-stage chains (e.g., SSRF -&gt; internal admin panel, or SSTI -&gt; RCE) in PortSwigger Web Security Academy and explain how to fix each flaw at the code level.</p>
+<h3 id="phase-4-full-scope-assessments-of-modern-apps">Phase 4: Full-Scope Assessments of Modern Apps</h3>
+<p>Senior testers cover a complex app fully, explain root causes, and help the team fix whole groups of bugs.</p>
+<ul>
+<li class="task">Plan coverage with the <strong>OWASP WSTG and ASVS</strong>, and record what you tested, not only what you found</li>
+<li class="task">Test <strong>modern stacks</strong>: OAuth and passkey flows, WebSockets, server-side rendering, edge functions, and AI features</li>
+<li class="task">Follow each bug to its <strong>root cause</strong>, and recommend a framework-level fix that removes every similar bug</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Run a full assessment of an open-source web app in Docker. Publish the threat model, coverage checklist, report, and a patch for at least one real or planted issue.</p>
+<p><strong>Done When:</strong> Your report shows clear coverage, each finding can be repeated from your steps, and your patch passes the app&#39;s own tests.</p>
+<h2 id="practice">Practice</h2>
+<p>A reliable manual testing workflow beats throwing noisy scanners at a wall:</p>
+<ol>
+<li><strong>Map the whole app first (&quot;Walking the App&quot;):</strong> Click every button, register two test accounts (low-priv user A and user B, plus admin if available in your lab), and browse normally with Burp Proxy recording everything.</li>
+<li><strong>Test Authorization on every endpoint:</strong> Replay User A&#39;s requests using User B&#39;s cookie/JWT (or no cookie at all). Check every <code>id</code>, <code>uuid</code>, <code>account</code>, and <code>role</code> parameter.</li>
+<li><strong>Probe inputs with precision in Repeater:</strong> Send single test characters (<code>&#39;</code>, <code>&quot;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>{{7*7}}</code>, <code>../</code>, <code>;</code>) and <strong>read the exact response</strong> (status code, length, error message, reflection context) before escalating payloads.</li>
+<li><strong>Use CLI fuzzers and <code>sqlmap</code> only after confirming a signal:</strong> Save the exact raw Burp request to <code>request.txt</code> and target a single parameter.</li>
+</ol>
+<h3 id="practical-command-playbook">Practical Command Playbook</h3>
+<div class="code"><pre tabindex="0"><code># 1. Targeted directory and API endpoint fuzzing (filter noise with -mc / -fs)
+ffuf -u https://target.lab/api/FUZZ -w /usr/share/seclists/Discovery/Web-Content/api/objects.txt -mc 200,201,301,302,401,403
+gobuster dir -u https://target.lab -w /usr/share/seclists/Discovery/Web-Content/common.txt -x php,txt,bak,zip
+
+# 2. Baseline web server checks (for lab enumeration)
+nikto -h https://target.lab
+nuclei -u https://target.lab -severity low,medium,high,critical
+
+# 3. Targeted SQLMap from a saved Burp request (use -p to pin the vulnerable parameter)
+sqlmap -r request.txt -p id --batch --dbs --level=3 --risk=2
+sqlmap -r request.txt -p id -D appdb --tables --dump
+
+# 4. Crack a weak HS256 JWT secret captured in Burp
+hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt</code></pre></div>
+<h3 id="mapped-tryhackme--portswigger-labs">Mapped TryHackMe &amp; PortSwigger Labs</h3>
+<h4 id="tryhackme-core-web-rooms">TryHackMe Core Web Rooms</h4>
+<ul>
+<li><a href="https://tryhackme.com/room/webfundamentals" target="_blank" rel="noopener noreferrer">Web Fundamentals</a></li>
+<li><a href="https://tryhackme.com/room/webappsec101" target="_blank" rel="noopener noreferrer">WebAppSec 101</a></li>
+<li><a href="https://tryhackme.com/room/walkinganapplication" target="_blank" rel="noopener noreferrer">Walking an Application</a></li>
+<li><a href="https://tryhackme.com/room/vulnerabilities101" target="_blank" rel="noopener noreferrer">Vulnerabilities 101</a></li>
+<li><a href="https://tryhackme.com/room/owasptop10" target="_blank" rel="noopener noreferrer">OWASP Top 10</a></li>
+<li><a href="https://tryhackme.com/room/owaspjuiceshop" target="_blank" rel="noopener noreferrer">OWASP Juice Shop</a></li>
+<li><a href="https://tryhackme.com/room/dvwa" target="_blank" rel="noopener noreferrer">DVWA</a></li>
+<li><a href="https://tryhackme.com/room/owaspmutillidae" target="_blank" rel="noopener noreferrer">OWASP Mutillidae II</a></li>
+<li><a href="https://tryhackme.com/room/webgoat" target="_blank" rel="noopener noreferrer">WebGoat</a></li>
+<li><a href="https://tryhackme.com/room/rpwebscanning" target="_blank" rel="noopener noreferrer">RP: Web Scanning</a></li>
+</ul>
+<h4 id="tryhackme-tooling--specific-vulnerability-rooms">TryHackMe Tooling &amp; Specific Vulnerability Rooms</h4>
+<ul>
+<li><a href="https://tryhackme.com/room/burpsuitebasics" target="_blank" rel="noopener noreferrer">Burp Suite Basics</a> &amp; <a href="https://tryhackme.com/room/burpsuiterepeater" target="_blank" rel="noopener noreferrer">Burp Suite Repeater</a></li>
+<li><a href="https://tryhackme.com/room/learnowaspzap" target="_blank" rel="noopener noreferrer">Learn OWASP ZAP</a></li>
+<li><a href="https://tryhackme.com/room/injection" target="_blank" rel="noopener noreferrer">Command Injection / Injection</a></li>
+<li><a href="https://tryhackme.com/room/lfibasics" target="_blank" rel="noopener noreferrer">LFI Basics</a> &amp; <a href="https://tryhackme.com/room/inclusion" target="_blank" rel="noopener noreferrer">Inclusion</a></li>
+<li><a href="https://tryhackme.com/room/sqlilab" target="_blank" rel="noopener noreferrer">SQLi Lab</a> &amp; <a href="https://tryhackme.com/room/sqlinjectionlm" target="_blank" rel="noopener noreferrer">SQL Injection</a> &amp; <a href="https://tryhackme.com/room/sqhell" target="_blank" rel="noopener noreferrer">SQHell</a></li>
+<li><a href="https://tryhackme.com/room/learnssti" target="_blank" rel="noopener noreferrer">Learn SSTI</a></li>
+<li><a href="https://tryhackme.com/room/vulnversity" target="_blank" rel="noopener noreferrer">Vulnversity</a>, <a href="https://tryhackme.com/room/juicydetails" target="_blank" rel="noopener noreferrer">Juicy Details</a>, <a href="https://tryhackme.com/room/vulnnet1" target="_blank" rel="noopener noreferrer">VulnNet1</a></li>
+<li><a href="https://tryhackme.com/room/nahamstore" target="_blank" rel="noopener noreferrer">NahamStore</a>, <a href="https://tryhackme.com/room/bypassdisablefunctions" target="_blank" rel="noopener noreferrer">Bypass Disable Functions</a>, <a href="https://tryhackme.com/room/wordpresscve202129447" target="_blank" rel="noopener noreferrer">WordPress CVE-2021-29447</a></li>
+</ul>
+<h4 id="dedicated-portswigger-track">Dedicated PortSwigger Track</h4>
+<ul>
+<li>Continue straight into the <a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a> for Apprentice -&gt; Practitioner -&gt; Expert mastery and BSCP prep.</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Only test apps you own or have explicit written scope for:</strong> Testing live websites—even &quot;just trying <code>&#39; OR 1=1--</code> in a login box&quot;—without authorization or outside an active bug bounty scope is illegal. Always practice on local Docker apps (Juice Shop, DVWA), TryHackMe, HackTheBox, or PortSwigger Academy.</li>
+<li><strong>Don&#39;t run <code>sqlmap</code> or <code>nuclei</code> blindly before reading one HTTP response:</strong> Automated scanners miss business logic flaws, IDORs, and multi-step auth bugs—and they get your IP blocked fast on real targets. If you don&#39;t understand why a parameter might be vulnerable manually, don&#39;t point <code>sqlmap</code> at it.</li>
+<li><strong>Don&#39;t copy-paste XSS/SQLi payloads without checking where your input lands:</strong> A payload built for an HTML body (<code>&lt;script&gt;alert(1)&lt;/script&gt;</code>) won&#39;t fire inside a quoted JavaScript string or HTML attribute. View the raw response source in Burp first.</li>
+<li><strong>Don&#39;t run destructive payloads in shared or real authorized targets:</strong> Avoid <code>DROP TABLE</code>, deleting other users&#39; records, or spraying thousands of password-reset emails during tests. Prove impact cleanly with benign PoCs (<code>SELECT @@version</code>, <code>alert(document.domain)</code>, <code>whoami</code>).</li>
+<li><strong>Don&#39;t ignore HTTP history and JavaScript files:</strong> Hidden API routes, client-side role checks, and hardcoded tokens often sit right inside <code>.js</code> bundles you already loaded in Burp.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<ul>
+<li><strong>Intercepting Proxies:</strong> <a href="https://portswigger.net/burp" target="_blank" rel="noopener noreferrer">PortSwigger Burp Suite Community</a>, <a href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer">OWASP ZAP</a></li>
+<li><strong>Scanners &amp; Fuzzers:</strong> <a href="https://cirt.net/Nikto2" target="_blank" rel="noopener noreferrer">Nikto</a>, <a href="https://github.com/projectdiscovery/nuclei" target="_blank" rel="noopener noreferrer">Nuclei</a>, <a href="https://github.com/urbanadventurer/WhatWeb" target="_blank" rel="noopener noreferrer">WhatWeb</a>, <a href="https://github.com/xmendez/wfuzz" target="_blank" rel="noopener noreferrer">Wfuzz</a>, <a href="https://github.com/ffuf/ffuf" target="_blank" rel="noopener noreferrer">ffuf</a></li>
+<li><strong>Injection &amp; Auth Tools:</strong> <a href="https://sqlmap.org/" target="_blank" rel="noopener noreferrer">sqlmap</a>, <a href="https://github.com/codingo/NoSQLMap" target="_blank" rel="noopener noreferrer">NoSQLMap</a>, <a href="https://github.com/vanhauser-thc/thc-hydra" target="_blank" rel="noopener noreferrer">THC-Hydra</a>, <a href="https://beefproject.com/" target="_blank" rel="noopener noreferrer">BeEF</a>, <a href="https://github.com/CookieCadger/CookieCadger" target="_blank" rel="noopener noreferrer">Cookie Cadger</a></li>
+<li><strong>API &amp; Web Service Tools:</strong> <a href="https://github.com/flipkart-incubator/Astra" target="_blank" rel="noopener noreferrer">Astra</a>, <a href="https://github.com/Fuzzapi/fuzzapi" target="_blank" rel="noopener noreferrer">Fuzzapi</a>, <a href="https://github.com/RUB-NDS/WS-Attacker" target="_blank" rel="noopener noreferrer">WS-Attacker</a>, <a href="https://github.com/epinna/weevely3" target="_blank" rel="noopener noreferrer">Weevely3</a></li>
+<li><strong>Interactive Practice:</strong> <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a>, <a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP Cheat Sheet Series</a></li>
+</ul>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Master Interactive Web Labs:</strong> Follow the <a href="portswigger-labs-roadmap.html">PortSwigger Labs Roadmap</a> from Apprentice through Expert.</li>
+<li><strong>Specialize in Modern APIs &amp; Bounties:</strong> Read <a href="api-and-graphql-hacking.html">API and GraphQL Hacking</a>, <a href="bug-bounty-methodology.html">Bug Bounty Methodology</a>, and <a href="source-code-review-for-pentesters.html">Source Code Review for Pentesters</a>.</li>
+<li><strong>Turn Web Shells into Root:</strong> Continue into <a href="privilege-escalation.html">Privilege Escalation</a> after landing code execution on a web server.</li>
+<li><strong>Cross-Links:</strong> <a href="offensive-security.html">Offensive Security Index</a> · <a href="android-hacking.html">Android Hacking Guide</a> · <a href="osint-roadmap.html">OSINT Roadmap</a> · <a href="tryhackme-roadmap.html">TryHackMe Rooms Roadmap</a></li>
+</ul>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux &amp; Windows Internals | Cyber Mind Space</title>
+<meta name="description" content="Every cyberattack and every security alert happens inside an operating system. When an attacker runs a script, steals credentials, or hides a backdoor—and...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/linux-and-windows-internals.html">
+<meta property="og:title" content="Linux &amp; Windows Internals">
+<meta property="og:description" content="Every cyberattack and every security alert happens inside an operating system. When an attacker runs a script, steals credentials, or hides a backdoor—and...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Linux &amp; Windows Internals</h1>
+<p><a href="../../index.html#/linux-and-windows-internals">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Every cyberattack and every security alert happens inside an operating system. When an attacker runs a script, steals credentials, or hides a backdoor—and when a defender checks logs or kills a rogue process—they are interacting with Linux or Windows internals.</p>
+<p>Think of an operating system like a busy airport. The <strong>kernel</strong> is air traffic control (it manages hardware, memory, and who gets to run). <strong>Processes</strong> are planes in the air, <strong>permissions and access tokens</strong> are security badges deciding who can enter the cockpit, the <strong>filesystem and Windows Registry</strong> are the airport&#39;s filing cabinets and rulebooks, and <strong>logs</strong> are the security camera footage.</p>
+<p>This roadmap teaches you how to navigate both Linux and Windows from the command line, understand what runs under the hood, and spot when something looks out of place.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Prior Roadmaps:</strong> <a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> and <a href="networking-and-protocols.html">Networking &amp; Protocols</a>.</li>
+<li><strong>Tools Needed:</strong> A Linux terminal (Ubuntu, Kali, or WSL2), a Windows PC or VM with PowerShell, and free <a href="https://learn.microsoft.com/en-us/sysinternals/" target="_blank" rel="noopener noreferrer">Sysinternals Suite</a> utilities.</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-linux-command-line-filesystem--permissions">Phase 1: Linux Command Line, Filesystem &amp; Permissions</h3>
+<ul>
+<li class="task"><strong>Navigate the Linux Filesystem (FHS)</strong> — Know what lives in <code>/bin</code> &amp; <code>/sbin</code> (binaries), <code>/etc</code> (configs), <code>/var/log</code> (logs), <code>/tmp</code> &amp; <code>/dev/shm</code> (temporary/shared memory often abused by attackers), <code>/proc</code> (live kernel/process info), <code>/home</code>, and <code>/root</code>.</li>
+<li class="task"><strong>Manage Users, Groups &amp; Permissions</strong> — Read <code>/etc/passwd</code>, <code>/etc/shadow</code>, and <code>/etc/group</code>. Understand <code>rwx</code> octal modes (<code>755</code>, <code>644</code>, <code>600</code>), ownership (<code>chown</code>/<code>chgrp</code>), and special bits: <strong>SUID</strong> (<code>4xxx</code>), <strong>SGID</strong> (<code>2xxx</code>), and <strong>Sticky Bit</strong> (<code>1xxx</code>).</li>
+<li class="task"><strong>Check Linux Capabilities &amp; ACLs</strong> — Inspect fine-grained privileges using <code>getcap</code> (so a binary does not need full <code>root</code>) and extended permissions with <code>getfacl</code>.</li>
+<li class="task"><strong>Master Streams, Pipes &amp; Text Filters</strong> — Combine <code>stdin</code>, <code>stdout</code>, <code>stderr</code> (<code>2&gt;/dev/null</code>) with <code>grep</code>, <code>awk</code>, <code>sed</code>, <code>cut</code>, <code>sort</code>, <code>uniq</code>, <code>jq</code>, <code>find</code>, and <code>xargs</code> to slice huge logs quickly.</li>
+<li class="task"><strong>Handle Packages &amp; File Transfers</strong> — Install tools cleanly with <code>apt</code> or <code>dnf</code>, and move files securely over the network using <code>ssh</code>, <code>scp</code>, <code>rsync</code>, and <code>curl</code>.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can locate any file modified in the last 24 hours, explain why <code>chmod 777</code> is dangerous, and extract unique IP addresses from a text log in one piped command.</p>
+<h3 id="phase-2-linux-processes-systemd--kernel-visibility">Phase 2: Linux Processes, Systemd &amp; Kernel Visibility</h3>
+<ul>
+<li class="task"><strong>Inspect Live Processes via <code>/proc</code></strong> — Understand <code>PID</code> (Process ID), <code>PPID</code> (Parent PID), <code>fork()</code>/<code>execve()</code>, signals (<code>SIGTERM</code> vs <code>SIGKILL</code>), and how <code>/proc/&lt;pid&gt;/cmdline</code>, <code>/proc/&lt;pid&gt;/exe</code>, and <code>/proc/&lt;pid&gt;/fd</code> expose what a program is really doing.</li>
+<li class="task"><strong>Manage Services with <code>systemd</code> &amp; <code>cron</code></strong> — Read unit files in <code>/etc/systemd/system/</code>, control services with <code>systemctl</code>, and inspect scheduled tasks (<code>crontab -l</code>, <code>/etc/cron*</code>, systemd timers).</li>
+<li class="task"><strong>Read Linux Authentication &amp; Audit Logs</strong> — Understand PAM (<code>/etc/pam.d/</code>), <code>sudo -l</code> / <code>/etc/sudoers</code>, <code>/var/log/auth.log</code> (or <code>/var/log/secure</code>), <code>journalctl</code>, and <code>auditd</code> (<code>ausearch</code>, <code>aureport</code>).</li>
+<li class="task"><strong>Grasp Containers &amp; Kernel Isolation Basics</strong> — Know at a high level how Linux <strong>namespaces</strong> (<code>pid</code>, <code>net</code>, <code>mnt</code>), <strong>cgroups</strong>, kernel modules (<code>lsmod</code>), and <strong>AppArmor / SELinux</strong> isolate applications.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can check what process owns an open listening port, read its service unit file, and inspect recent SSH login attempts in <code>journalctl</code> or <code>/var/log/auth.log</code>.</p>
+<h3 id="phase-3-windows-architecture-registry-services--ad-basics">Phase 3: Windows Architecture, Registry, Services &amp; AD Basics</h3>
+<ul>
+<li class="task"><strong>Understand Kernel vs User Mode &amp; Core Processes</strong> — Know what <code>ntoskrnl.exe</code> does and recognize normal Windows system processes (<code>smss.exe</code>, <code>csrss.exe</code>, <code>wininit.exe</code>, <code>services.exe</code>, <code>lsass.exe</code>, <code>svchost.exe</code>)—including their normal parent processes and paths (<code>C:\Windows\System32\</code>).</li>
+<li class="task"><strong>Learn Tokens, Privileges &amp; Integrity Levels</strong> — Understand SIDs, UAC Integrity Levels (Untrusted -&gt; Low -&gt; Medium -&gt; High -&gt; System), and high-impact privileges like <code>SeDebugPrivilege</code>.</li>
+<li class="task"><strong>Navigate the Windows Registry</strong> — Understand the main hives (<code>HKLM</code>, <code>HKCU</code>, <code>HKCR</code>, <code>HKU</code>, <code>HKCC</code>), backing files (<code>SAM</code>, <code>SECURITY</code>, <code>SOFTWARE</code>, <code>SYSTEM</code>, <code>NTUSER.DAT</code>), and common autostart locations (<code>Run</code>/<code>RunOnce</code>, Services, Winlogon).</li>
+<li class="task"><strong>Audit Services, Scheduled Tasks &amp; WMI</strong> — Inspect background services (<code>sc.exe</code>, <code>Get-Service</code>), scheduled tasks (<code>schtasks</code>), and WMI subscriptions.</li>
+<li class="task"><strong>Use PowerShell Object Pipelines</strong> — Query live state with <code>Get-Process</code>, <code>Get-Service</code>, <code>Get-CimInstance</code>, <code>Get-NetTCPConnection</code>, and <code>Get-WinEvent</code> instead of clicking through ten GUI windows.</li>
+<li class="task"><strong>Learn Active Directory (AD) Basics</strong> — Understand what a Domain Controller, Domain, Forest, Organizational Unit (OU), Group Policy Object (GPO), <code>SYSVOL</code>, and <code>NTDS.dit</code> are, and how domain accounts differ from local SAM accounts.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can use PowerShell to list running processes with their parent PID and command line, query Security Event IDs <code>4624</code>/<code>4625</code> (logons), and explain what <code>lsass.exe</code> and the Registry <code>Run</code> key do.</p>
+<h3 id="phase-4-hardening-and-troubleshooting-under-pressure">Phase 4: Hardening and Troubleshooting Under Pressure</h3>
+<p>Senior people understand why a system behaves as it does, even when no guide exists.</p>
+<ul>
+<li class="task">Trace a problem to its cause with <strong><code>strace</code>, <code>perf</code>, eBPF tools, Process Monitor, and WinDbg</strong></li>
+<li class="task">Study the <strong>security boundary</strong> features: namespaces, seccomp, SELinux or AppArmor, Windows integrity levels, and virtualization-based security</li>
+<li class="task">Apply a <strong>CIS Benchmark with automation</strong>, and document each setting you skip and the reason</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Write an Ansible or PowerShell DSC baseline for one Linux and one Windows system. Publish the before and after scan results and a list of approved exceptions.</p>
+<p><strong>You are ready to move on when...</strong> your baseline runs twice without unexpected changes, the score improves, and you can explain any five settings without notes.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="safe-linux-investigation-commands">Safe Linux Investigation Commands</h3>
+<div class="code"><pre tabindex="0"><code># Find files modified in /var/log in the last 24 hours
+find /var/log -type f -mtime -1 2&gt;/dev/null
+
+# Find SUID binaries and files with Linux capabilities (audit permissions)
+find / -perm -4000 -type f 2&gt;/dev/null
+getcap -r / 2&gt;/dev/null
+
+# View process tree, open network sockets by process, and recent SSH service logs
+ps auxf
+lsof -i -P -n
+journalctl -u ssh --since &quot;2 hours ago&quot; 2&gt;/dev/null || tail -n 30 /var/log/auth.log</code></pre></div>
+<h3 id="safe-windows-investigation-commands-powershell">Safe Windows Investigation Commands (PowerShell)</h3>
+<div class="code"><pre tabindex="0"><code># List running processes with Process ID, Parent Process ID, and exact command line
+Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, Name, CommandLine
+
+# View established TCP connections and map them to owning process IDs
+Get-NetTCPConnection -State Established | Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, OwningProcess
+
+# View the 15 most recent successful (4624) and failed (4625) Windows logon events (requires Admin)
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625} -MaxEvents 15</code></pre></div>
+<h3 id="mini-project-compare-normal-vs-weird-on-your-own-machine">Mini-Project: Compare &quot;Normal&quot; vs &quot;Weird&quot; on Your Own Machine</h3>
+<ol>
+<li>On <strong>Windows</strong>, download <strong>Sysinternals Process Explorer</strong> and <strong>Autoruns</strong>, run them as a standard user (read-only inspection), and notice which processes run under <code>services.exe</code> vs <code>explorer.exe</code>.</li>
+<li>On <strong>Linux</strong>, create a scratch test file in <code>/tmp/labtest.txt</code>, inspect its default permissions (<code>ls -l</code>), change them to <code>600</code>, and verify another user cannot read it.</li>
+</ol>
+<h3 id="tryhackme-hands-on-rooms">TryHackMe Hands-On Rooms</h3>
+<ol>
+<li><strong>Linux Foundations &amp; CLI</strong><ul>
+<li><a href="https://tryhackme.com/room/linuxfundamentalspart1" target="_blank" rel="noopener noreferrer">Linux Fundamentals Part 1</a></li>
+<li><a href="https://tryhackme.com/room/linuxfundamentalspart2" target="_blank" rel="noopener noreferrer">Linux Fundamentals Part 2</a></li>
+<li><a href="https://tryhackme.com/room/linuxfundamentalspart3" target="_blank" rel="noopener noreferrer">Linux Fundamentals Part 3</a></li>
+<li><a href="https://tryhackme.com/room/linuxmodules" target="_blank" rel="noopener noreferrer">Linux Modules</a> · <a href="https://tryhackme.com/room/linux2" target="_blank" rel="noopener noreferrer">Learn Linux (linux2)</a></li>
+<li><a href="https://tryhackme.com/room/linuxstrengthtraining" target="_blank" rel="noopener noreferrer">Linux Strength Training</a> · <a href="https://tryhackme.com/room/thefindcommand" target="_blank" rel="noopener noreferrer">The find command</a></li>
+<li><a href="https://tryhackme.com/room/rptmux" target="_blank" rel="noopener noreferrer">tmux</a> · <a href="https://tryhackme.com/room/tmuxremux" target="_blank" rel="noopener noreferrer">tmux remux</a> · <a href="https://tryhackme.com/room/toolboxvim" target="_blank" rel="noopener noreferrer">Toolbox: Vim</a></li>
+</ul>
+</li>
+<li><strong>Windows Fundamentals &amp; Host Investigation</strong><ul>
+<li><a href="https://tryhackme.com/room/windowsfundamentals1xbx" target="_blank" rel="noopener noreferrer">Windows Fundamentals 1</a> — Desktop, NTFS, UAC, Control Panel</li>
+<li><a href="https://tryhackme.com/room/windowsfundamentals2x0x" target="_blank" rel="noopener noreferrer">Windows Fundamentals 2</a> — System Configuration, Event Viewer, Task Manager, Registry</li>
+<li><a href="https://tryhackme.com/room/windowsfundamentals3xzx" target="_blank" rel="noopener noreferrer">Windows Fundamentals 3</a> — Windows Update, Defender, Firewall, BitLocker</li>
+<li><a href="https://tryhackme.com/room/investigatingwindows" target="_blank" rel="noopener noreferrer">Investigating Windows</a> · <a href="https://tryhackme.com/room/investigatingwindows2" target="_blank" rel="noopener noreferrer">Investigating Windows 2.0</a> · <a href="https://tryhackme.com/room/investigatingwindows3" target="_blank" rel="noopener noreferrer">Investigating Windows 3.x</a></li>
+<li><a href="https://tryhackme.com/room/openvpn" target="_blank" rel="noopener noreferrer">OpenVPN</a> — Connecting local Linux VMs to lab networks</li>
+</ul>
+</li>
+</ol>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Running Everything as <code>root</code> or Administrator:</strong> Using <code>sudo su</code> or an Admin shell for daily tasks hides permission errors and lets accidental <code>rm -rf</code> or typos wreck your system.</li>
+<li><strong>Fixing Permission Errors with <code>chmod 777</code>:</strong> Making files world-writable is a classic beginner shortcut that turns simple configs into instant security vulnerabilities.</li>
+<li><strong>Editing the Windows Registry Blindly:</strong> Deleting or modifying keys under <code>HKLM\SYSTEM</code> without backing up or snapshotting a VM first can leave Windows unable to boot.</li>
+<li><strong>Ignoring Windows Internals Because &quot;Security Uses Linux&quot;:</strong> Most corporate companies run Windows workstations and Active Directory. Knowing Linux alone cuts you off from half of real-world SOC, DFIR, and Red Team jobs.</li>
+<li><strong>Forgetting to Learn Normal Baselines:</strong> You cannot spot a fake <code>svchost.exe</code> running from <code>C:\Users\Public\</code> if you have never looked at where the real <code>svchost.exe</code> lives and what its normal parent (<code>services.exe</code>) is.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Platform</th>
+<th align="left">Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>tmux / vim</strong></td>
+<td align="left">Linux</td>
+<td align="left">Terminal multiplexing and fast headless file editing</td>
+</tr>
+<tr>
+<td align="left"><strong>Sysinternals Suite</strong></td>
+<td align="left">Windows</td>
+<td align="left"><code>Process Explorer</code>, <code>Procmon</code>, <code>Autoruns</code>, <code>TCPView</code>, <code>Strings</code> (<a href="https://learn.microsoft.com/en-us/sysinternals/" target="_blank" rel="noopener noreferrer">learn.microsoft.com/sysinternals</a>)</td>
+</tr>
+<tr>
+<td align="left"><strong>PowerShell 7 / Windows Terminal</strong></td>
+<td align="left">Windows</td>
+<td align="left">Scripting, WMI/CIM queries, Event Log parsing</td>
+</tr>
+<tr>
+<td align="left"><strong>auditd / journalctl</strong></td>
+<td align="left">Linux</td>
+<td align="left">System-call auditing and service log forensics</td>
+</tr>
+<tr>
+<td align="left"><strong>OverTheWire: Bandit</strong></td>
+<td align="left">Linux</td>
+<td align="left">Free SSH wargame that builds real CLI muscle memory (<a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer">overthewire.org</a>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Next in Foundations:</strong> Build your own isolated playground in <a href="home-lab-and-virtualization.html">Home Lab &amp; Virtualization</a>.</li>
+<li><strong>Defensive Path:</strong> Apply host investigation skills in <a href="incident-response-and-dfir.html">Incident Response &amp; DFIR</a> or <a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a>.</li>
+<li><strong>Offensive Path:</strong> Connect OS permissions directly to <a href="privilege-escalation.html">Privilege Escalation</a> and <a href="active-directory-and-windows-attacks.html">Active Directory &amp; Windows Attacks</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

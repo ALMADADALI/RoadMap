@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certifications, Portfolio &amp; Job Hunt | Cyber Mind Space</title>
+<meta name="description" content="Knowing technical skills is only half of getting hired—the other half is proving you have those skills clearly and efficiently without burning $5,000 on...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/certifications-portfolio-and-job-hunt.html">
+<meta property="og:title" content="Certifications, Portfolio &amp; Job Hunt">
+<meta property="og:description" content="Knowing technical skills is only half of getting hired—the other half is proving you have those skills clearly and efficiently without burning $5,000 on...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Certifications, Portfolio &amp; Job Hunt</h1>
+<p><a href="../../index.html#/certifications-portfolio-and-job-hunt">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Knowing technical skills is only half of getting hired—the other half is <strong>proving</strong> you have those skills clearly and efficiently without burning $5,000 on random certifications or sending 300 generic resumes into a black hole.</p>
+<p>Think of getting your first cybersecurity job like selling a house. Technical skills are the foundation and plumbing, <strong>projects and writeups</strong> are the photos showing the house actually looks great, <strong>certifications</strong> are the inspection stamp that gets HR/recruiters past keyword filters, and <strong>networking/targeted applications</strong> are how buyers actually find the listing.</p>
+<p>This roadmap gives you an honest, beginner-to-job playbook: which certs actually matter for which role, how to build a standout GitHub portfolio, and how to avoid the expensive cert-collecting trap.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Prior Roadmaps:</strong> <a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> plus at least one core technical pillar (<a href="networking-and-protocols.html">Networking &amp; Protocols</a> and <a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a>).</li>
+<li><strong>Tools Needed:</strong> A free <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a> account, a LinkedIn profile, and a clean resume document (Markdown, Word, or LaTeX).</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-choosing-the-right-certification-tier-without-overpaying">Phase 1: Choosing the Right Certification Tier (Without Overpaying)</h3>
+<p>Match your certification to the <strong>exact job tier</strong> you want—never buy certs out of panic:</p>
+<ul>
+<li class="task"><strong>Entry / IT &amp; Security Baseline (Getting Past HR Filters):</strong><ul>
+<li><strong>CompTIA Network+ / Security+</strong>: Widely recognized by HR and government/enterprise employers as proof you speak core networking and security vocabulary. (You do not need <em>both</em> if budget is tight—study Network+ material, then pay for <strong>Security+</strong> if your budget allows one.)</li>
+<li><strong>ISC2 Certified in Cybersecurity (CC)</strong>: Often offers free/low-cost entry exam promos for absolute beginners.</li>
+</ul>
+</li>
+<li class="task"><strong>Blue Team / SOC / DFIR Practical Certs (Hands-On Proof):</strong><ul>
+<li><strong>BTL1 (Security Blue Team Level 1)</strong>: 24-hour hands-on incident response/SIEM/phishing/forensics exam—respected by hiring managers for junior SOC roles.</li>
+<li><strong>HTB CDSA (Certified Defensive Security Analyst)</strong>: Deep, practical SOC/SIEM/DFIR exam from Hack The Box Academy; tough and well-regarded technically.</li>
+<li><strong>CCD (Certified CyberDefender)</strong>: Strong practical Blue Team exam covering DFIR, threat hunting, and perimeter defense.</li>
+</ul>
+</li>
+<li class="task"><strong>Offensive / Pentesting Practical Certs (Hands-On Proof):</strong><ul>
+<li><strong>eJPT (INE Junior Penetration Tester)</strong>: Accessible entry-level hands-on pentest cert for beginners validating basic enumeration and exploitation.</li>
+<li><strong>PNPT (TCM Security Practical Network Penetration Tester)</strong>: Realistic 5-day network + Active Directory pentest + professional report + live debrief.</li>
+<li><strong>HTB CPTS (Certified Penetration Testing Specialist)</strong>: Rigorous, deep 10-day pentesting &amp; reporting exam (high technical respect, lower HR keyword volume than OSCP).</li>
+<li><strong>OSCP (OffSec Certified Professional)</strong>: Still the #1 HR keyword filter for commercial penetration testing jobs—best tackled <em>after</em> building solid foundations (or after eJPT/PNPT/CPTS).</li>
+</ul>
+</li>
+<li class="task"><strong>Pick ONE Next Target Only</strong> — Write down <strong>one</strong> cert aligned with your target role and budget. Ignore the other ten until you pass or decide against it.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you have chosen one target role (e.g., Junior SOC Analyst, Junior Cloud Security, or Junior Pentester), checked 10 real job listings in your region, and selected at most <strong>one</strong> certification that actually appears in those listings.</p>
+<h3 id="phase-2-building-a-high-signal-github-portfolio--writeups">Phase 2: Building a High-Signal GitHub Portfolio &amp; Writeups</h3>
+<p>Hiring managers love candidates who <strong>show their work</strong> cleanly:</p>
+<ul>
+<li class="task"><strong>Publish 3–5 Clean Lab / CTF Writeups</strong> — Write clear, structured walkthroughs of retired TryHackMe/HackTheBox machines or Blue Team Sherlock/DFIR investigations. Explain <em>why</em> each step worked, not just screenshots of flags. <em>(Rule: NEVER publish spoilers for active/live exam or ongoing challenge machines!)</em></li>
+<li class="task"><strong>Build 2–3 Practical Mini-Projects on GitHub</strong> — Include clean <code>README.md</code> files with screenshots, setup steps, and usage examples:<ul>
+<li><em>For Blue Team:</em> A home-lab SIEM/Sysmon detection repo with 5 custom Sigma rules + documentation of the simulated attack logs that triggered them, OR a Python IOC enrichment CLI.</li>
+<li><em>For Red Team / AppSec:</em> A clean Python recon/header-auditor script, or a custom PortSwigger/web vulnerability notes repo with remediation advice.</li>
+<li><em>For Cloud / DevSecOps:</em> A Terraform + Docker Compose lab repo showing hardened configs, Trivy scanning in GitHub Actions, and least-privilege IAM policies.</li>
+</ul>
+</li>
+<li class="task"><strong>Write Like a Consultant, Not a Script Kiddie</strong> — Practice writing a 1-page sample <strong>Executive Summary + Technical Finding</strong> (Impact, Reproduction Steps, Remediation) so employers see you can communicate with engineers and managers.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> your GitHub profile has a clean pinned overview, 2–3 original scripts or detection/hardening repos with solid <code>README.md</code> docs, and at least 3 well-written retired lab walkthroughs.</p>
+<h3 id="phase-3-resume-applications--technical-interviews">Phase 3: Resume, Applications &amp; Technical Interviews</h3>
+<ul>
+<li class="task"><strong>Tailor a Clean 1-Page Resume</strong> — Put <strong>Hands-On Projects &amp; Home Lab</strong> near the top if you lack prior security job titles. Use action + result bullets (<em>&quot;Built isolated 3-VM Windows AD + Wazuh lab to detect Kerberoasting and brute-force logons&quot;</em> instead of <em>&quot;Familiar with Wazuh&quot;</em>).</li>
+<li class="task"><strong>Bridge Into Security via Adjacent Roles When Needed</strong> — Remember that <strong>IT Support / Sysadmin / Network Admin / Junior Developer / QA</strong> roles are legitimate stepping stones into security if junior security openings are scarce in your city.</li>
+<li class="task"><strong>Practice Explaining Concepts Out Loud</strong> — Rehearse answering classic interview questions in 60 seconds without jargon: <em>&quot;Walk me through what happens when you type a URL in a browser,&quot;</em> <em>&quot;How do you investigate a suspicious phishing email?&quot;</em> or <em>&quot;Explain SQL Injection and how to fix it.&quot;</em></li>
+<li class="task"><strong>Leverage Community &amp; Warm Referrals</strong> — Share what you are building politely on LinkedIn, attend local BSides / OWASP / DEF CON chapter meetups, and ask thoughtful questions instead of cold-spamming <em>&quot;pls give job.&quot;</em></li>
+</ul>
+<p><strong>You are ready to move on when...</strong> your 1-page resume links directly to your working GitHub portfolio, you can walk an interviewer through two projects you built yourself, and you are applying consistently with tailored resumes.</p>
+<h3 id="phase-4-career-growth-after-the-first-job">Phase 4: Career Growth After the First Job</h3>
+<p>The second and third jobs depend on proof of impact. Choose advanced certifications for a role, not for a collection.</p>
+<ul>
+<li class="task">Choose <strong>one advanced certification</strong> that matches your work, and check the provider&#39;s page before you pay, because exams change and retire (Microsoft retired AZ-500 in August 2026):<ul>
+<li><strong>Offensive:</strong> <a href="https://www.offsec.com/courses/pen-300/" target="_blank" rel="noopener noreferrer">OSEP</a> for evasion and mature networks, HTB CWEE for advanced web, CRTO for red team operations</li>
+<li><strong>Defensive:</strong> <a href="https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/" target="_blank" rel="noopener noreferrer">SC-200</a> for Microsoft SOC work, GCIA for network analysis, GCFA for forensics, <a href="https://www.giac.org/certifications/reverse-engineering-malware-grem/" target="_blank" rel="noopener noreferrer">GREM</a> for malware</li>
+<li><strong>Cloud:</strong> <a href="https://cloudsecurityalliance.org/education/ccsk" target="_blank" rel="noopener noreferrer">CCSK</a> for vendor-neutral knowledge, <a href="https://aws.amazon.com/certification/certified-security-specialty/" target="_blank" rel="noopener noreferrer">AWS Certified Security – Specialty</a> for AWS work</li>
+<li><strong>AI:</strong> <a href="https://www.hackthebox.com/blog/htb-coae-announcement" target="_blank" rel="noopener noreferrer">HTB COAE</a> for offensive AI testing. This field is new, so projects still say more than certificates</li>
+<li><strong>Leadership and audit:</strong> <a href="https://www.isc2.org/certifications/cissp" target="_blank" rel="noopener noreferrer">CISSP</a> and <a href="https://www.isaca.org/credentialing/cisa" target="_blank" rel="noopener noreferrer">CISA</a>. Both expect about five years of related work, so they are not beginner exams</li>
+</ul>
+</li>
+<li class="task">Keep a <strong>results log</strong> every month: the problem, what you did, and a number that changed (time saved, alerts removed, risks closed)</li>
+<li class="task">Practice <strong>senior interviews</strong>: a system design question, a past incident, a disagreement with a team, and a decision you would change</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Write three one-page case studies from your labs or work (with private details removed): situation, options, decision, result, and lesson.</p>
+<p><strong>You are ready to move on when...</strong> you can answer any senior interview question with a real case study, and explain what you would do differently today. See <a href="career-paths-by-role.html">Career Paths by Role</a> for a full plan for each job.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="safe-portfolio-repo-starter-structure">Safe Portfolio Repo Starter Structure</h3>
+<p>Create a clean portfolio repository locally and push it to GitHub:</p>
+<div class="code"><pre tabindex="0"><code># Initialize a clean, well-organized security portfolio repository
+mkdir cyber-portfolio &amp;&amp; cd cyber-portfolio
+git init
+mkdir -p writeups/retired-labs projects/ioc-checker detections/sigma-rules home-lab
+cat &lt;&lt;'EOF' &gt; README.md
+# Cybersecurity Portfolio
+
+Hands-on labs, detection rules, security automation scripts, and home-lab documentation.
+
+## Highlighted Projects
+- **Home Lab Architecture (`home-lab/`)** — Isolated VirtualBox network with Kali, Ubuntu, Windows AD, and log forwarding.
+- **Python IOC Enrichment CLI (`projects/ioc-checker/`)** — Queries public threat feeds and formats JSON/CSV triage reports.
+- **Detection Rules (`detections/sigma-rules/`)** — Custom Sigma/YARA rules validated against simulated attack telemetry.
+EOF
+git add README.md &amp;&amp; git commit -m &quot;Initialize portfolio structure&quot;</code></pre></div>
+<h3 id="mini-project-the-10-job-postings-reality-check">Mini-Project: The &quot;10 Job Postings&quot; Reality Check</h3>
+<ol>
+<li>Open LinkedIn, Indeed, or local job boards and collect <strong>10 entry-level security postings</strong> (e.g., Junior SOC Analyst, Security Operations Intern, Junior Pentester).</li>
+<li>Tally the top 5 tools, protocols, and certifications that appear most often.</li>
+<li>Compare that tally against your <a href="foundations.html">Foundations Roadmap</a> progress and adjust your next 30 days of study to close the biggest real-world gap first.</li>
+</ol>
+<h3 id="tryhackme-hands-on-rooms">TryHackMe Hands-On Rooms</h3>
+<ul>
+<li><a href="https://tryhackme.com/room/startingoutincybersec" target="_blank" rel="noopener noreferrer">Starting Out In Cyber Sec</a> — Realistic breakdown of offensive vs defensive job roles</li>
+<li><a href="https://tryhackme.com/room/introtoresearch" target="_blank" rel="noopener noreferrer">Introductory Researching</a> — Research skills used daily on the job</li>
+<li><a href="https://tryhackme.com/room/beginnerpathintro" target="_blank" rel="noopener noreferrer">Beginner Path Intro</a> — Structured skill-building mindset</li>
+<li><a href="https://tryhackme.com/room/learncyberin25days" target="_blank" rel="noopener noreferrer">Learn Cyber in 25 Days</a> · <a href="https://tryhackme.com/room/adventofcyber2" target="_blank" rel="noopener noreferrer">Advent of Cyber 2</a> · <a href="https://tryhackme.com/room/adventofcyber3" target="_blank" rel="noopener noreferrer">Advent of Cyber 3</a> — Broad multi-domain challenge rooms great for practicing clean writeups</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>The Cert-Collecting Trap:</strong> Stacking 6 beginner certificates while unable to explain TCP handshakes, write a basic script, or read a Windows Event Log will fail every technical interview. Skills first; <strong>1–2 strategic certs</strong> second.</li>
+<li><strong>Expecting &quot;Entry-Level&quot; Security Without IT/OS/Network Basics:</strong> Cybersecurity secures IT systems. If you skip networking, Linux, and Windows, &quot;entry-level&quot; roles feel impossible. Finish the Foundations track properly.</li>
+<li><strong>Publishing Spoilers for Live Challenges or Exams:</strong> Posting writeups for active HackTheBox machines, active labs, or certification exams violates platform rules and can get certifications revoked.</li>
+<li><strong>Copy-Pasting AI or Someone Else&#39;s GitHub Repo as Your Own:</strong> Interviewers will ask you <em>how line 24 of your own script works</em>. Only put work on your resume that you built, modified, and can explain line-by-line.</li>
+<li><strong>Burning Out With 12-Hour Study Binges:</strong> 1–2 focused hours a day for 6 months beats 14 hours on a weekend followed by quitting for three weeks.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Paul Jerimy Security Cert Roadmap</strong></td>
+<td align="left">Visual map comparing certs across domains &amp; difficulty</td>
+<td align="left"><a href="https://pauljerimy.com/security-certification-roadmap/" target="_blank" rel="noopener noreferrer">pauljerimy.com/security-certification-roadmap</a></td>
+</tr>
+<tr>
+<td align="left"><strong>TryHackMe / HackTheBox / LetsDefend</strong></td>
+<td align="left">Hands-on blue and red lab platforms</td>
+<td align="left"><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">tryhackme.com</a> · <a href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer">hackthebox.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>PortSwigger Web Security Academy</strong></td>
+<td align="left">100% free web security labs for AppSec &amp; Pentest portfolios</td>
+<td align="left"><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">portswigger.net/web-security</a></td>
+</tr>
+<tr>
+<td align="left"><strong>BSides &amp; Local OWASP Chapters</strong></td>
+<td align="left">Free/low-cost local conferences for real networking</td>
+<td align="left"><a href="https://bsides.org/" target="_blank" rel="noopener noreferrer">bsides.org</a> · <a href="https://owasp.org/" target="_blank" rel="noopener noreferrer">owasp.org</a></td>
+</tr>
+<tr>
+<td align="left"><strong>GitHub Pages / Markdown</strong></td>
+<td align="left">Free hosting for your technical blog and writeups</td>
+<td align="left"><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">pages.github.com</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Review Foundations:</strong> Double-check any gaps across the <a href="foundations.html">Foundations Roadmap</a>.</li>
+<li><strong>Specialize on Blue Team:</strong> Start with <a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a> or <a href="incident-response-and-dfir.html">Incident Response &amp; DFIR</a>.</li>
+<li><strong>Specialize on Red Team:</strong> Start with <a href="reconnaissance-and-footprinting.html">Reconnaissance &amp; Footprinting</a>, <a href="web-application-security.html">Web Application Security</a>, and <a href="hackthebox-roadmap.html">HackTheBox Roadmap</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

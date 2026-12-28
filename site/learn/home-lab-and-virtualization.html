@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Lab &amp; Virtualization | Cyber Mind Space</title>
+<meta name="description" content="You cannot learn cybersecurity by only reading—you need a safe sandbox where you can break things, inspect malware samples, misconfigure firewalls,...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/home-lab-and-virtualization.html">
+<meta property="og:title" content="Home Lab &amp; Virtualization">
+<meta property="og:description" content="You cannot learn cybersecurity by only reading—you need a safe sandbox where you can break things, inspect malware samples, misconfigure firewalls,...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Home Lab &amp; Virtualization</h1>
+<p><a href="../../index.html#/home-lab-and-virtualization">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>You cannot learn cybersecurity by only reading—you need a safe sandbox where you can break things, inspect malware samples, misconfigure firewalls, practice Windows Active Directory attacks, and watch real defensive logs roll in without risking your personal laptop or someone else&#39;s network.</p>
+<p>Think of virtualization like building a Hollywood movie set inside your computer. A <strong>hypervisor</strong> lets you run multiple separate virtual computers (<strong>VMs</strong>) on one physical PC or laptop. If a VM catches fire (you accidentally break Linux permissions, misconfigure a Windows Domain Controller, or detonate a lab test file), you click <strong>Restore Snapshot</strong> and everything returns to pristine condition in 5 seconds.</p>
+<p>This roadmap walks you through choosing a hypervisor, wiring safe isolated networks, and building a multi-VM offensive + defensive home lab.</p>
+<p><span class="figure diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" role="img" aria-label="A safe home lab. Three virtual machines share one isolated network inside your computer. They can reach each other but not your home network."><rect class="z" x="16" y="16" width="448" height="320" rx="6"/><text class="s" x="30" y="40">Your computer</text><rect class="kb" x="36" y="56" width="408" height="262" rx="6"/><text class="kt" x="52" y="82">Isolated lab network</text><rect class="b" x="60" y="100" width="170" height="82" rx="6"/><text class="h" x="145.0" y="136.5" text-anchor="middle">Attacker</text><text class="s" x="145.0" y="156.5" text-anchor="middle">Kali Linux</text><rect class="b" x="250" y="100" width="170" height="82" rx="6"/><text class="h" x="335.0" y="136.5" text-anchor="middle">Target</text><text class="s" x="335.0" y="156.5" text-anchor="middle">Ubuntu Server</text><rect class="b" x="155" y="218" width="170" height="82" rx="6"/><text class="h" x="240.0" y="254.5" text-anchor="middle">Windows lab</text><text class="s" x="240.0" y="274.5" text-anchor="middle">Domain + Sysmon</text><path class="l" d="M230 141L246 141"/><path class="a" d="M246.0 141.0L237.0 136.7L237.0 145.3Z"/><path class="l" d="M145 182L200 214"/><path class="a" d="M200.0 214.0L194.4 205.7L190.0 213.2Z"/><text class="s" x="338" y="250">Watch the</text><text class="s" x="338" y="270">logs here</text><path class="d" d="M240 318L240 362"/><path class="a" d="M240.0 362.0L244.3 353.0L235.7 353.0Z"/><path class="k" d="M232 344l16 16m0-16l-16 16"/><rect class="b" x="110" y="368" width="260" height="42" rx="6"/><text class="t" x="240.0" y="394.5" text-anchor="middle">Home network and internet</text><text class="kt" x="262" y="358">No way out</text></svg></span></p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Prior Roadmaps:</strong> <a href="networking-and-protocols.html">Networking &amp; Protocols</a> and <a href="linux-and-windows-internals.html">Linux &amp; Windows Internals</a>.</li>
+<li><strong>Hardware Needed:</strong> Ideally 16 GB+ RAM (8 GB works if you run one lightweight VM at a time), 100 GB+ free SSD space, and CPU virtualization (<code>VT-x</code> / <code>AMD-V</code>) enabled in your BIOS/UEFI.</li>
+<li><strong>Software:</strong> <a href="https://www.virtualbox.org/" target="_blank" rel="noopener noreferrer">VirtualBox</a> (free cross-platform), <a href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion" target="_blank" rel="noopener noreferrer">VMware Workstation Pro</a> (now free for personal use), or <a href="https://www.proxmox.com/" target="_blank" rel="noopener noreferrer">Proxmox VE</a> (for a dedicated spare PC/server).</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<h3 id="phase-1-hypervisors-hardware-sizing--snapshots">Phase 1: Hypervisors, Hardware Sizing &amp; Snapshots</h3>
+<ul>
+<li class="task"><strong>Understand Type 1 vs Type 2 Hypervisors</strong> — Know the difference between <strong>Type 2</strong> hypervisors that run as apps inside Windows/macOS/Linux (VirtualBox, VMware Workstation/Fusion, UTM on Apple Silicon) and <strong>Type 1</strong> bare-metal hypervisors installed directly on spare hardware (Proxmox VE, ESXi, Hyper-V).</li>
+<li class="task"><strong>Enable Hardware Virtualization</strong> — Verify <code>VT-x</code> (Intel) or <code>AMD-V</code> is enabled in BIOS/UEFI so 64-bit VMs run smoothly instead of crawling or failing to boot.</li>
+<li class="task"><strong>Budget RAM, CPU &amp; Disk Wisely</strong> — Never assign all your host RAM or CPU cores to one VM (leave at least 4–8 GB for your main OS). Use dynamically allocated virtual disks (<code>60–80 GB</code> max) so you only use the disk space you actually fill.</li>
+<li class="task"><strong>Master Snapshots &amp; Linked Clones</strong> — Take a clean <strong>&quot;Baseline&quot;</strong> snapshot immediately after installing a fresh VM and updating it—before installing risky tools or running any tests.</li>
+<li class="task"><strong>Learn Guest Additions / VMware Tools</strong> — Install guest drivers for proper screen scaling, shared folders (only when safe!), and clipboard integration.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you have installed a hypervisor, booted your first Ubuntu or Kali Linux VM, taken a clean baseline snapshot, deliberately changed a harmless setting, and rolled back to the snapshot cleanly.</p>
+<h3 id="phase-2-virtual-networking--lab-isolation">Phase 2: Virtual Networking &amp; Lab Isolation</h3>
+<ul>
+<li class="task"><strong>Understand Bridged Mode (and When NOT to Use It)</strong> — Bridged mode puts your VM directly onto your home Wi-Fi/router as if it were another laptop. <strong>Never</strong> run intentionally vulnerable VMs (like Metasploitable) in Bridged mode on a shared network.</li>
+<li class="task"><strong>Use NAT / NAT Network</strong> — Let VMs reach the internet safely to download updates while remaining hidden from incoming connections on your home LAN. Note that a <strong>NAT Network</strong> (not plain single-VM NAT) lets multiple VMs talk to each other.</li>
+<li class="task"><strong>Use Host-Only &amp; Internal Networks for Risky Labs</strong> — Put vulnerable targets, Active Directory practice labs, and malware-analysis VMs on an <strong>Internal</strong> or <strong>Host-Only</strong> virtual switch with zero internet access.</li>
+<li class="task"><strong>Separate Management from Attack/Malware Traffic</strong> — Disable shared folders and bidirectional drag-and-drop/clipboard whenever analyzing suspicious binaries so nothing jumps between the VM and your host OS.</li>
+<li class="task"><strong>Practice OpenVPN Connectivity</strong> — Connect a dedicated Linux attack VM cleanly to external cloud labs like TryHackMe or HackTheBox without putting your personal host OS directly on the lab VPN.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can draw your virtual lab&#39;s network diagram, explain the difference between Bridged, NAT Network, and Host-Only, and verify two VMs on the same Host-Only subnet can <code>ping</code> each other while having no internet access.</p>
+<h3 id="phase-3-building-the-3-machine-security-home-lab">Phase 3: Building the 3-Machine Security Home Lab</h3>
+<ul>
+<li class="task"><strong>VM 1 — Attack / Analysis Workstation</strong> — Deploy <strong>Kali Linux</strong> (or Ubuntu Desktop with security tools) with <code>2 vCPU</code>, <code>4 GB RAM</code>. Use it for scanning, scripting, Wireshark, and browser proxies.</li>
+<li class="task"><strong>VM 2 — Target &amp; Defender Server (Ubuntu Server)</strong> — Deploy <strong>Ubuntu Server</strong> (<code>2 vCPU</code>, <code>2–4 GB RAM</code>) running Docker/test web apps (like OWASP Juice Shop) or a free SIEM/EDR collector (Wazuh or Splunk Free).</li>
+<li class="task"><strong>VM 3 — Windows / Active Directory Mini-Lab</strong> — Deploy a <strong>Windows Server Evaluation</strong> ISO (Domain Controller) + <strong>Windows 10/11 Enterprise Evaluation</strong> workstation (<code>2 vCPU</code>, <code>4 GB RAM</code> each if RAM allows; or spin them up one at a time) with <strong>Sysmon</strong> installed to generate real Windows security events.</li>
+<li class="task"><strong>Optional Router VM (pfSense / OPNsense)</strong> — Route traffic between your Attack subnet and Victim subnet through a virtual firewall VM to see real firewall blocks and NAT logs in action.</li>
+<li class="task"><strong>Maintain Lab Hygiene</strong> — Keep evaluation ISO timers/snapshots organized, remove unused old VMs to save SSD space, and keep a <code>lab-inventory.md</code> note listing each VM&#39;s IP, username, and snapshot state.</li>
+</ul>
+<p><strong>You are ready to move on when...</strong> you can boot your Kali/Ubuntu VM and your target Ubuntu/Windows VM on an isolated internal network, run a safe test scan or curl request from VM 1 to VM 2, and see the connection appear in VM 2&#39;s logs.</p>
+<h3 id="phase-4-a-lab-you-can-rebuild-from-code">Phase 4: A Lab You Can Rebuild From Code</h3>
+<p>A professional lab is documented, repeatable, and safe to destroy.</p>
+<ul>
+<li class="task">Build machines with <strong>code</strong> (Vagrant, Packer, Ansible, or Terraform) instead of clicking through installers</li>
+<li class="task">Separate networks with <strong>VLANs and a firewall</strong> such as OPNsense, and prove that the attack network cannot reach your home devices</li>
+<li class="task">Add <strong>central logging and monitoring</strong>, so every attack you run is also a detection exercise</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Publish a lab-as-code repo that builds one attacker, one Windows, one Linux, and one log server. Include a network diagram, an isolation test, and hardware needs.</p>
+<p><strong>You are ready to move on when...</strong> you delete the whole lab and rebuild it from the repo, and the isolation test passes without manual changes.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="safe-lab-setup--verification-commands">Safe Lab Setup &amp; Verification Commands</h3>
+<p>Run these inside your <strong>Ubuntu/Kali VM</strong> to verify isolation and connectivity before running any lab exercises:</p>
+<div class="code"><pre tabindex="0"><code># 1. Check your VM's assigned IP and confirm which interface connects to your Host-Only / Internal lab network
+ip -br addr show
+
+# 2. Confirm internet is unreachable if you intentionally put the VM on an isolated Internal network
+ping -c 2 1.1.1.1
+
+# 3. Verify your Attack VM can reach your Target VM on the isolated lab subnet (replace with your target VM IP)
+ping -c 3 192.168.56.101
+
+# 4. Run a lightweight local vulnerable web app inside your Ubuntu Target VM using Docker (isolated lab only!)
+docker run -d --name juice-shop -p 3000:3000 bkimminich/juice-shop</code></pre></div>
+<h3 id="mini-project-create-a-safe-attack---log-loop">Mini-Project: Create a Safe &quot;Attack -&gt; Log&quot; Loop</h3>
+<ol>
+<li>Put an <strong>Ubuntu VM</strong> and a <strong>Kali VM</strong> on the same VirtualBox <strong>Host-Only</strong> or <strong>NAT Network</strong>.</li>
+<li>Take clean snapshots of both VMs.</li>
+<li>On the Ubuntu VM, start a simple Python HTTP test server (<code>python3 -m http.server 8080</code>) and watch its terminal output.</li>
+<li>From the Kali VM, send requests (<code>curl http://&lt;UBUNTU-IP&gt;:8080/</code>) and capture the traffic with <code>tcpdump</code> or Wireshark on the Ubuntu VM so you witness both sides of a connection firsthand.</li>
+</ol>
+<h3 id="tryhackme--guided-lab-resources">TryHackMe &amp; Guided Lab Resources</h3>
+<p>Use these rooms to practice connecting VMs and exploring Windows/Linux lab environments:</p>
+<ul>
+<li><a href="https://tryhackme.com/room/openvpn" target="_blank" rel="noopener noreferrer">OpenVPN</a> — Connect your own Kali/Ubuntu VM safely to remote lab networks</li>
+<li><a href="https://tryhackme.com/room/linuxfundamentalspart1" target="_blank" rel="noopener noreferrer">Linux Fundamentals Part 1</a> — Practice core commands if you are setting up your first Linux VM</li>
+<li><a href="https://tryhackme.com/room/windowsfundamentals1xbx" target="_blank" rel="noopener noreferrer">Windows Fundamentals 1</a> — Understand Windows settings before building a Windows lab VM</li>
+<li><a href="https://tryhackme.com/room/attacktivedirectory" target="_blank" rel="noopener noreferrer">Attacktive Directory</a> — See how a Windows Active Directory lab behaves before building your own locally</li>
+<li><a href="https://tryhackme.com/room/openvas" target="_blank" rel="noopener noreferrer">OpenVAS</a> — Practice running vulnerability scans safely inside a controlled lab</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Putting Intentionally Vulnerable VMs in Bridged Mode:</strong> Exposing DVWA, Metasploitable, or unpatched Windows evaluation VMs directly to your home or campus Wi-Fi invites trouble and can leak lab traffic onto shared networks.</li>
+<li><strong>Never Taking Snapshots:</strong> Spending 3 hours configuring Active Directory or Wazuh, breaking one config file, and having to reinstall Windows from scratch is completely avoidable with one baseline snapshot.</li>
+<li><strong>Over-Allocating RAM:</strong> Giving a VM 12 GB on a 16 GB laptop freezes your host OS and causes constant disk swapping. Keep VMs lean (<code>2–4 GB</code> RAM for Linux, <code>4 GB</code> for Windows).</li>
+<li><strong>Testing Real Malware on a VM With Shared Folders &amp; Internet:</strong> If you ever graduate to malware triage, <strong>disconnect the virtual NIC</strong>, disable shared folders/clipboard, and follow <a href="malware-analysis-and-reverse-engineering.html">Malware Analysis &amp; Reverse Engineering</a> safety rules.</li>
+<li><strong>Building a 10-VM Monster Before Learning Basics:</strong> You do not need a $1,000 Proxmox server on day one. Two lightweight VMs—or even TryHackMe + one local Ubuntu VM—are plenty to master Foundations.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>VirtualBox</strong></td>
+<td align="left">Free, open-source cross-platform Type 2 hypervisor</td>
+<td align="left"><a href="https://www.virtualbox.org/" target="_blank" rel="noopener noreferrer">virtualbox.org</a></td>
+</tr>
+<tr>
+<td align="left"><strong>VMware Workstation Pro / Fusion</strong></td>
+<td align="left">Fast desktop hypervisor (free for personal use)</td>
+<td align="left"><a href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion" target="_blank" rel="noopener noreferrer">vmware.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Proxmox VE</strong></td>
+<td align="left">Open-source Type 1 bare-metal hypervisor for spare PCs</td>
+<td align="left"><a href="https://www.proxmox.com/" target="_blank" rel="noopener noreferrer">proxmox.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Kali Linux / Ubuntu Server</strong></td>
+<td align="left">Pre-built security VM images and clean Linux targets</td>
+<td align="left"><a href="https://www.kali.org/" target="_blank" rel="noopener noreferrer">kali.org</a> · <a href="https://ubuntu.com/" target="_blank" rel="noopener noreferrer">ubuntu.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Microsoft Evaluation Center</strong></td>
+<td align="left">Legal 180-day Windows Server &amp; Enterprise lab ISOs</td>
+<td align="left"><a href="https://www.microsoft.com/en-us/evalcenter" target="_blank" rel="noopener noreferrer">microsoft.com/evalcenter</a></td>
+</tr>
+<tr>
+<td align="left"><strong>DetectionLab / GOAD (Reference)</strong></td>
+<td align="left">Automated Windows AD lab blueprints once you are ready</td>
+<td align="left"><a href="https://github.com/clong/DetectionLab" target="_blank" rel="noopener noreferrer">github.com/clong/DetectionLab</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li><strong>Next in Foundations:</strong> Learn how to automate tasks inside your new lab in <a href="programming-and-scripting.html">Programming &amp; Scripting</a>, or containerize lab apps cleanly in <a href="git-docker-and-cloud-basics.html">Git, Docker &amp; Cloud Basics</a>.</li>
+<li><strong>Defensive Path:</strong> Turn your lab into a mini-SOC in <a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a>.</li>
+<li><strong>Offensive Path:</strong> Use your Attack VM to practice <a href="active-directory-and-windows-attacks.html">Active Directory &amp; Windows Attacks</a> and <a href="privilege-escalation.html">Privilege Escalation</a>.</li>
+</ul>
+
+</main>
+</body>
+</html>

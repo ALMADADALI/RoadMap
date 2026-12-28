@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Security &amp; Phishing Defense | Cyber Mind Space</title>
+<meta name="description" content="Email is still the #1 front door for ransomware, credential theft, and financial fraud. Why? Because even the strongest firewall happily delivers an email...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/email-security-and-phishing-defense.html">
+<meta property="og:title" content="Email Security &amp; Phishing Defense">
+<meta property="og:description" content="Email is still the #1 front door for ransomware, credential theft, and financial fraud. Why? Because even the strongest firewall happily delivers an email...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Email Security &amp; Phishing Defense</h1>
+<p><a href="../../index.html#/email-security-and-phishing-defense">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Email is still the <strong>#1 front door</strong> for ransomware, credential theft, and financial fraud. Why? Because even the strongest firewall happily delivers an email right into an employee&#39;s inbox—and all it takes is one convincing fake invoice or urgent &quot;CEO message&quot; to bypass technical perimeter walls.</p>
+<p>Think of email authentication (<strong>SPF</strong>, <strong>DKIM</strong>, and <strong>DMARC</strong>) like verifying a physical letter:</p>
+<ul>
+<li><strong>SPF</strong> checks the return address on the envelope against a list of post offices allowed to send mail for that company.</li>
+<li><strong>DKIM</strong> is a tamper-proof wax seal stamped onto the letter with cryptography so nobody can alter the text in transit.</li>
+<li><strong>DMARC</strong> is the receiver&#39;s rulebook: <em>&quot;If the envelope AND the wax seal don&#39;t match the name printed inside the letter, throw it in the trash and send me a report.&quot;</em></li>
+</ul>
+<p>This roadmap teaches you how to deploy email authentication without breaking legitimate mail, read raw email headers like a detective, isolate malicious links and attachments, triage Business Email Compromise (BEC), and build a user reporting workflow that turns employees into sensors rather than victims.</p>
+<p><span class="figure diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" role="img" aria-label="How a mail server checks an email. SPF checks the sending server, DKIM checks the signature, and DMARC asks if one of them matches the From address."><rect class="b" x="130" y="16" width="220" height="52" rx="6"/><text class="h" x="240.0" y="47.5" text-anchor="middle">An email arrives</text><path class="l" d="M190 68L120 100"/><path class="a" d="M120.0 100.0L130.0 100.2L126.4 92.3Z"/><path class="l" d="M290 68L360 100"/><path class="a" d="M360.0 100.0L353.6 92.3L350.0 100.2Z"/><rect class="b" x="16" y="104" width="212" height="82" rx="6"/><text class="h" x="122.0" y="140.5" text-anchor="middle">SPF</text><text class="s" x="122.0" y="160.5" text-anchor="middle">May this server send?</text><rect class="b" x="252" y="104" width="212" height="82" rx="6"/><text class="h" x="358.0" y="140.5" text-anchor="middle">DKIM</text><text class="s" x="358.0" y="160.5" text-anchor="middle">Is the seal unbroken?</text><path class="l" d="M120 186L190 220"/><path class="a" d="M190.0 220.0L183.8 212.2L180.0 220.0Z"/><path class="l" d="M360 186L290 220"/><path class="a" d="M290.0 220.0L300.0 220.0L296.2 212.2Z"/><rect class="kb" x="56" y="224" width="368" height="86" rx="6"/><text class="kt" x="240.0" y="262.5" text-anchor="middle">DMARC</text><text class="s" x="240.0" y="282.5" text-anchor="middle">Does one that passed match “From”?</text><path class="k" d="M140 310L120 350"/><path class="ka" d="M120.0 350.0L127.9 343.9L120.1 340.0Z"/><text class="kt" x="98" y="338" text-anchor="middle">Yes</text><path class="l" d="M340 310L360 350"/><path class="a" d="M360.0 350.0L359.9 340.0L352.1 343.9Z"/><text class="t" x="384" y="338" text-anchor="middle">No</text><rect class="b" x="16" y="354" width="212" height="66" rx="6"/><text class="h" x="122.0" y="382.5" text-anchor="middle">Goes to more checks</text><text class="s" x="122.0" y="402.5" text-anchor="middle">then the inbox</text><rect class="b" x="252" y="354" width="212" height="66" rx="6"/><text class="h" x="358.0" y="382.5" text-anchor="middle">The domain’s rule</text><text class="s" x="358.0" y="402.5" text-anchor="middle">none, quarantine, reject</text></svg></span></p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Make sure you understand DNS records, basic HTTP/URL structures, and public-key cryptography:</p>
+<ul>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — How DNS (<code>MX</code>, <code>TXT</code>, <code>CNAME</code>), SMTP (<code>25</code>/<code>587</code>), and HTTP URLs work</li>
+<li><a href="cryptography-and-pki.html">Cryptography &amp; PKI</a> — Public/private key signing (used by DKIM) and hashing</li>
+<li><a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> — Phishing, social engineering basics, and defense-in-depth</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>Work through these phases steadily. Email changes affect live business communication, so always monitor before enforcing.</p>
+<h3 id="phase-1-email-authentication-spf-dkim-dmarc--bimi">Phase 1: Email Authentication (SPF, DKIM, DMARC &amp; BIMI)</h3>
+<p>Stop attackers from spoofing your company&#39;s exact domain name (<code>@yourcompany.com</code>) and gain visibility into everyone sending mail on your behalf.</p>
+<ul>
+<li class="task">Understand how SMTP separates the <strong>Envelope Sender (<code>MAIL FROM</code> / <code>Return-Path</code>)</strong> from the <strong>Display Header (<code>From:</code>)</strong>—and why attackers abuse that gap</li>
+<li class="task">Audit every legitimate sender using your domain (Microsoft 365/Google Workspace, marketing tools like Mailchimp/HubSpot, ticketing systems, HR/payroll)</li>
+<li class="task">Deploy <strong>SPF (<code>TXT</code> record)</strong>: list authorized sending IPs/includes, stay strictly under the <strong>10 DNS lookup limit</strong>, and avoid <code>+all</code> or <code>?all</code></li>
+<li class="task">Deploy <strong>DKIM (<code>TXT</code>/<code>CNAME</code> selector records)</strong>: sign outbound mail with <code>2048-bit</code> RSA keys where supported and rotate selectors periodically</li>
+<li class="task">Deploy <strong>DMARC (<code>_dmarc.yourdomain.com</code>)</strong> safely in three stages:<ol>
+<li><code>p=none</code> (monitor only — collect <code>rua=</code> aggregate XML reports to find missing legitimate senders)</li>
+<li><code>p=quarantine</code> (send unauthenticated mail to spam/junk, optionally ramping <code>pct=10</code> -&gt; <code>100</code>)</li>
+<li><code>p=reject</code> (block spoofed mail outright once 100% of legitimate mail passes aligned SPF or DKIM)</li>
+</ol>
+</li>
+<li class="task">Learn <strong>DMARC Alignment</strong> (why SPF or DKIM passing isn&#39;t enough unless the domain matches the visible <code>From:</code> header domain)</li>
+<li class="task">Explore <strong>BIMI</strong> (Brand Indicators for Message Identification) + VMC certificates once DMARC is at <code>p=quarantine</code> (<code>pct=100</code>) or <code>p=reject</code></li>
+</ul>
+<p><strong>Done When:</strong> You can inspect any domain&#39;s <code>TXT</code>, <code>_dmarc</code>, and <code>._domainkey</code> DNS records, spot an SPF 10-lookup violation, and explain why <code>p=none</code> gives zero spoofing protection by itself.</p>
+<h3 id="phase-2-email-header-forensics--payload-analysis">Phase 2: Email Header Forensics &amp; Payload Analysis</h3>
+<p>Learn to dissect suspicious <code>.eml</code> / <code>.msg</code> files safely without detonating malware on your own machine.</p>
+<ul>
+<li class="task">Read <strong>Email Headers from bottom to top</strong> (from earliest <code>Received:</code> hop to your mail server) to trace the true originating IP and spot forged headers</li>
+<li class="task">Inspect the <strong><code>Authentication-Results</code></strong> header (<code>spf=pass/fail</code>, <code>dkim=pass/fail</code>, <code>dmarc=pass/fail</code>, <code>compauth</code>)</li>
+<li class="task">Spot classic <strong>Display Name Spoofing</strong> (<code>&quot;CEO Name &lt;random@gmail.com&gt;&quot;</code>) and <strong>Lookalike / Homograph Domains</strong> (<code>rnicrosoft.com</code>, Punycode <code>xn--...</code>)</li>
+<li class="task">Defang URLs and IPs (<code>hxxps[:]//evil[.]example</code>) before documenting or sharing, and unwrap redirectors / URL-shorteners / QR-code (&quot;quishing&quot;) lures safely</li>
+<li class="task">Inspect suspicious attachments statically (<code>.html</code> smuggling pages, <code>.lnk</code>, <code>.iso</code>, <code>.one</code>, Office macros, <code>.zip</code> inside <code>.zip</code>) using isolated tools (<code>olevba</code>, <code>CyberChef</code>, sandbox detonation like <strong>Any.Run</strong> / <strong>VirusTotal</strong> / <strong>Hybrid Analysis</strong> — never upload confidential company emails to public sandboxes!)</li>
+</ul>
+<p><strong>Done When:</strong> Given a raw <code>.eml</code> file, you can trace the real sending IP, prove whether SPF/DKIM/DMARC passed and aligned, extract hidden redirect URLs safely, and classify it as spam, credential phishing, malware delivery, or BEC.</p>
+<h3 id="phase-3-bec-triage-sandboxing--user-reporting-workflows">Phase 3: BEC Triage, Sandboxing &amp; User Reporting Workflows</h3>
+<p>Handle the trickiest attacks—ones sent from <em>compromised legitimate accounts</em> where SPF/DKIM/DMARC all pass—and build an operational SOC phishing pipeline.</p>
+<ul>
+<li class="task">Understand <strong>Business Email Compromise (BEC)</strong> patterns: vendor bank-detail change requests, payroll redirect, gift-card/wire urgency, and AiTM (Adversary-in-the-Middle) credential theft capturing MFA session cookies</li>
+<li class="task">Investigate <strong>compromised internal or vendor mailboxes</strong>:<ul>
+<li>Check inbox rules (<code>New-InboxRule</code> / forwarding to external addresses, hiding replies in <code>RSS Feeds</code> or <code>Deleted Items</code>)</li>
+<li>Check Entra ID / Google Workspace sign-in logs for impossible travel, proxy/VPN ASNs, and rogue OAuth apps</li>
+<li>Purge malicious emails across all mailboxes (<code>Content Search</code> / <code>Search-Mailbox</code> / MDO Threat Explorer)</li>
+</ul>
+</li>
+<li class="task">Configure <strong>Secure Email Gateway (SEG)</strong> / cloud mail defenses: external sender banners, attachment sandboxing, time-of-click URL rewriting, and newly-registered-domain (NRD) blocks</li>
+<li class="task">Design a <strong>User Reporting Workflow</strong>: a one-click &quot;Report Phish&quot; button feeding into a dedicated triage queue (<code>phish@</code>) with automated enrichment, fast feedback loops (&quot;Thank you, this was a confirmed phish / safe email&quot;), and blameless awareness training</li>
+</ul>
+<p><strong>Done When:</strong> You have a complete step-by-step playbook for triaging a reported phish AND checking a potentially hijacked mailbox for hidden forwarding rules and rogue sessions.</p>
+<h3 id="phase-4-enterprise-email-defense-at-scale">Phase 4: Enterprise Email Defense at Scale</h3>
+<p>Large companies send mail from dozens of services. The hard part is closing the gaps without blocking real business mail.</p>
+<ul>
+<li class="task">Lead a <strong>DMARC rollout</strong> from <code>p=none</code> to <code>p=reject</code>: list every sender, fix alignment, and use aggregate reports to decide when each step is safe</li>
+<li class="task">Reduce <strong>adversary-in-the-middle</strong> risk with phishing-resistant sign-in (FIDO2 or passkeys), device-bound sessions, and fast token revocation</li>
+<li class="task">Agree on a <strong>payment-change process</strong> with finance that needs a call to a known number, because technical controls cannot stop every BEC message</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Use a domain you own to move from no records to enforced SPF, DKIM, and DMARC. Publish the records, sample reports (with private data removed), and the decision log.</p>
+<p><strong>Done When:</strong> Spoofed mail from your domain is rejected by two different mail providers, while every approved sender still passes DMARC.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="1-inspect-spf-dkim--dmarc-from-the-terminal">1. Inspect SPF, DKIM &amp; DMARC from the Terminal</h3>
+<p>Use <code>dig</code> (Linux/macOS) or <code>Resolve-DnsName</code> (PowerShell) to audit any domain&#39;s email posture in seconds:</p>
+<div class="code"><pre tabindex="0"><code># Check SPF record
+dig +short TXT example.com | grep -i &quot;v=spf1&quot;
+
+# Check DMARC policy
+dig +short TXT _dmarc.example.com
+
+# Check DKIM public key (selector varies: google, selector1, selector2, s1, etc.)
+dig +short TXT selector1._domainkey.example.com</code></pre></div>
+<div class="code"><pre tabindex="0"><code># PowerShell equivalent
+Resolve-DnsName -Name example.com -Type TXT | Select-Object -ExpandProperty Strings
+Resolve-DnsName -Name _dmarc.example.com -Type TXT | Select-Object -ExpandProperty Strings</code></pre></div>
+<h3 id="2-example-strong-spf--dmarc-records">2. Example Strong SPF + DMARC Records</h3>
+<div class="code"><pre tabindex="0"><code># SPF on root domain (strict -all once all senders are verified, stay &lt;= 10 DNS lookups)
+v=spf1 include:spf.protection.outlook.com include:_spf.google.com -all
+
+# DMARC phased rollout on _dmarc.yourdomain.com
+# Step 1 (Monitor):
+v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com; fo=1
+
+# Step 3 (Enforce):
+v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:dmarc-reports@yourdomain.com; pct=100</code></pre></div>
+<h3 id="3-safe-eml-header--url-triage-commands">3. Safe <code>.eml</code> Header &amp; URL Triage Commands</h3>
+<div class="code"><pre tabindex="0"><code># Extract Authentication-Results, From, Return-Path, Reply-To, and Received hops cleanly
+grep -iE &quot;^(From:|Reply-To:|Return-Path:|Subject:|Date:|Authentication-Results:|Received:)&quot; suspicious.eml
+
+# Extract URLs safely without clicking or resolving them (review output manually)
+grep -Eo &quot;https?://[a-zA-Z0-9./?=_%:-]+&quot; suspicious.eml | sort -u | sed 's/http/hxxp/g'</code></pre></div>
+<h3 id="4-hands-on-labs--simulators">4. Hands-On Labs &amp; Simulators</h3>
+<ul>
+<li><a href="https://tryhackme.com/room/ohsint" target="_blank" rel="noopener noreferrer">OSINT / OhSINT</a> — Practice pivoting from artifacts, domains, and metadata safely</li>
+<li><a href="https://tryhackme.com/room/dnsindetail" target="_blank" rel="noopener noreferrer">DNS in Detail</a> — Master the DNS record types (<code>TXT</code>, <code>MX</code>, <code>CNAME</code>) behind email authentication</li>
+<li><a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer">Phishing Analysis Fundamentals (LetsDefend / CyberDefenders / Blue Team Labs Online)</a> — Practice inspecting real sanitized <code>.eml</code> headers and BEC lures in a browser lab</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Setting <code>p=reject</code> on Day 1 without <code>p=none</code> monitoring</strong>: You will silently drop invoices, password resets, HR emails, and customer receipts from third-party SaaS tools you forgot existed. Always monitor <code>rua=</code> reports first.</li>
+<li><strong>Clicking suspicious links or opening attachments on your host OS</strong>: Even &quot;just checking what the page looks like&quot; tips off tracking pixels (confirming the email address is active) or triggers drive-by downloads. Use URL scanners, <code>curl -I</code> from an isolated disposable VM, or an isolated browser sandbox.</li>
+<li><strong>Uploading sensitive HR/finance <code>.eml</code> files to public VirusTotal/Any.Run</strong>: Public sandboxes make uploaded samples downloadable by researchers and competitors—stripping or never uploading confidential attachments prevents self-inflicted data leaks.</li>
+<li><strong>Relying solely on DMARC to stop BEC</strong>: Attackers compromise real vendor mailboxes or register lookalike domains (<code>cont0so.com</code>) where SPF, DKIM, and DMARC all say <code>PASS</code>. Content, domain age, reply-to mismatch, and MFA/out-of-band verification for payment changes are mandatory.</li>
+<li><strong>Punishing employees who click phishing tests</strong>: Shame cultures make users hide mistakes instead of reporting them early. Reward fast reporting—catching one patient-zero click in 5 minutes saves millions.</li>
+<li><strong>Forgetting to check Inbox Rules after resetting a phished user&#39;s password</strong>: Attackers routinely add hidden Exchange/Gmail forwarding or delete rules (<code>Move to RSS Subscriptions</code>) before getting kicked out. Always purge active sessions AND audit inbox rules.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>MXToolbox</strong></td>
+<td align="left">Inspect SPF, DKIM, DMARC, MX, and email headers</td>
+<td align="left"><a href="https://mxtoolbox.com/" target="_blank" rel="noopener noreferrer">mxtoolbox.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Google Admin Toolbox Messageheader</strong></td>
+<td align="left">Visual parser for raw email <code>Received:</code> hops and delays</td>
+<td align="left"><a href="https://toolbox.googleapps.com/apps/messageheader/" target="_blank" rel="noopener noreferrer">toolbox.googleapps.com/apps/messageheader</a></td>
+</tr>
+<tr>
+<td align="left"><strong>LearnDMARC</strong></td>
+<td align="left">Interactive visual simulator showing how SPF/DKIM/DMARC interact</td>
+<td align="left"><a href="https://www.learndmarc.com/" target="_blank" rel="noopener noreferrer">learndmarc.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>dmarcian SPF Surveyor</strong></td>
+<td align="left">Visualize SPF includes and count the 10-DNS-lookup budget</td>
+<td align="left"><a href="https://dmarcian.com/spf-survey/" target="_blank" rel="noopener noreferrer">dmarcian.com/spf-survey</a></td>
+</tr>
+<tr>
+<td align="left"><strong>PhishTool (Community)</strong></td>
+<td align="left">Dedicated <code>.eml</code> / <code>.msg</code> header, attachment, and IOC triage platform</td>
+<td align="left"><a href="https://www.phishtool.com/" target="_blank" rel="noopener noreferrer">phishtool.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>urlscan.io</strong></td>
+<td align="left">Inspect webpage DOM, screenshots, and redirects without visiting directly</td>
+<td align="left"><a href="https://urlscan.io/" target="_blank" rel="noopener noreferrer">urlscan.io</a></td>
+</tr>
+<tr>
+<td align="left"><strong>CyberChef</strong></td>
+<td align="left">Decode Base64, HTML entities, punycode, and obfuscated scripts locally in-browser</td>
+<td align="left"><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">gchq.github.io/CyberChef</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li>Connect email telemetry to endpoint and SIEM alerts in <a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a></li>
+<li>Investigate post-phish host execution (macros, <code>.lnk</code>, credential theft) in <a href="endpoint-security-edr-and-sysmon.html">Endpoint Security, EDR &amp; Sysmon</a> and <a href="digital-forensics-memory-and-disk.html">Digital Forensics: Memory &amp; Disk</a></li>
+<li>Strengthen account logins against stolen phished passwords with FIDO2 &amp; Conditional Access in <a href="identity-and-access-management-defense.html">Identity &amp; Access Management Defense</a></li>
+</ul>
+
+</main>
+</body>
+</html>

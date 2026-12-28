@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRC, Risk &amp; Compliance | Cyber Mind Space</title>
+<meta name="description" content="Governance, Risk, and Compliance (GRC) connects technical security work to business survival, customer trust, and legal requirements. Done poorly, GRC is...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/grc-risk-and-compliance.html">
+<meta property="og:title" content="GRC, Risk &amp; Compliance">
+<meta property="og:description" content="Governance, Risk, and Compliance (GRC) connects technical security work to business survival, customer trust, and legal requirements. Done poorly, GRC is...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>GRC, Risk &amp; Compliance</h1>
+<p><a href="../../index.html#/grc-risk-and-compliance">Open this lesson with task ticks and the star map</a></p>
+<p>Governance, Risk, and Compliance (GRC) connects technical security work to business survival, customer trust, and legal requirements. Done poorly, GRC is annoying spreadsheet theater. Done right, it stops wasted effort by setting clear baselines, tracking real risks honestly, automating audit evidence, and testing disaster recovery before a crisis hits.</p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Imagine an engineering team building a house with zero blueprints, no smoke detectors, and no insurance—every team picks different locks, nobody checks if backups actually restore, and when a major customer asks <em>&quot;Prove your customer data is safe&quot;</em>, everyone panics for three weeks.</p>
+<p><strong>GRC</strong> is the operating system that keeps security organized across the whole company:</p>
+<ul>
+<li><strong>Governance</strong>: Who makes the rules, what standards teams must follow, and who signs off on exceptions.</li>
+<li><strong>Risk Management</strong>: Measuring what can actually hurt the business most—so you fix the biggest leaks first instead of chasing low-risk paperwork.</li>
+<li><strong>Compliance</strong>: Proving with real evidence (not promises) that you meet laws and industry promises like <strong>SOC 2</strong>, <strong>ISO 27001</strong>, <strong>GDPR</strong>, <strong>HIPAA</strong>, or <strong>PCI-DSS</strong>.</li>
+</ul>
+<h2 id="before-you-start">Before you start</h2>
+<p>Build a basic understanding of core security concepts and technical environments first:</p>
+<ul>
+<li><a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> — Understand the CIA triad, AuthN/AuthZ, threat modeling, and risk equations.</li>
+<li><a href="cloud-and-infrastructure-hardening.html">Cloud &amp; Infrastructure Hardening</a> — Know how technical controls (MFA, encryption, IAM, vulnerability scanning) satisfy policy mandates.</li>
+<li><a href="appsec-and-devsecops.html">AppSec &amp; DevSecOps</a> — Understand how SDLC gates, code reviews, and change management map directly to compliance audits.</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>Move from understanding security policies and frameworks, to measuring and treating risk across vendors and regulations, to automating audit evidence and testing business continuity.</p>
+<h3 id="phase-1-governance-foundations--core-frameworks">Phase 1: Governance Foundations &amp; Core Frameworks</h3>
+<p>In plain English, every framework sounds intimidating until you realize they all ask versions of the same core questions: <em>Do you know what assets you have? Who has access? Are they patched? Are logs kept? Do backups work?</em> Phase 1 gives you the vocabulary and mental map.</p>
+<h4 id="policies-standards-procedures--baselines-know-the-difference">Policies, Standards, Procedures &amp; Baselines (Know the Difference)</h4>
+<ul>
+<li><strong>Policy</strong>: Short, high-level management rule (<em>&quot;All sensitive customer data must be protected in transit and at rest&quot;</em>). Reviewed yearly; rarely mentions specific tool names.</li>
+<li><strong>Standard</strong>: Mandatory technical requirement (<em>&quot;AES-256 at rest, TLS 1.2+ in transit, phishing-resistant MFA on all admin accounts&quot;</em>).</li>
+<li><strong>Procedure / Runbook</strong>: Exact step-by-step recipe (<em>&quot;How to rotate AWS KMS keys and verify services&quot;</em>).</li>
+<li><strong>Baseline / Guideline</strong>: Recommended starter config (e.g., CIS Level 1 server image).</li>
+</ul>
+<h4 id="major-security-frameworks">Major Security Frameworks</h4>
+<ul>
+<li><strong>NIST Cybersecurity Framework (CSF 2.0)</strong>: Six plain-English pillars—<strong>Govern, Identify, Protect, Detect, Respond, Recover</strong>—with maturity Tiers 1–4. The best bridge for talking to executives and boards.</li>
+<li><strong>ISO/IEC 27001 &amp; 27002</strong>: The gold-standard international cert for running an <strong>ISMS</strong> (Information Security Management System) using Plan-Do-Check-Act (PDCA), a <strong>Statement of Applicability (SoA)</strong>, and Annex A controls.</li>
+<li><strong>NIST SP 800-53</strong>: Massive, detailed control catalog used by governments and large enterprises (<code>AC</code> Access Control, <code>AU</code> Audit, <code>CM</code> Configuration Management, <code>IR</code> Incident Response, <code>RA</code> Risk Assessment, <code>SC</code> System &amp; Communications Protection).</li>
+<li><strong>CIS Critical Security Controls (v8)</strong>: 18 prioritized, no-nonsense technical safeguards ordered by impact (Asset Inventory -&gt; Data Protection -&gt; Access -&gt; Continuous Vuln Mgmt -&gt; Audit Logs -&gt; Email/Browser -&gt; IR).</li>
+</ul>
+<h4 id="phase-1-checklist">Phase 1 Checklist</h4>
+<ul>
+<li class="task">Explain the difference between a Policy, a Standard, a Procedure, and a Guideline using one concrete example (like passwords or encryption).</li>
+<li class="task">Map 5 technical security tools (SIEM, EDR, MFA, Trivy, Backups) onto the 6 functions of <strong>NIST CSF 2.0</strong>.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/iso27001" target="_blank" rel="noopener noreferrer">ISO 27001</a> and <a href="https://tryhackme.com/room/principlesofsecurity" target="_blank" rel="noopener noreferrer">Principles of Security</a>.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/physicalsecurityintro" target="_blank" rel="noopener noreferrer">Physical Security Intro</a> to connect facility controls to compliance baselines.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can explain what ISO 27001, NIST CSF 2.0, NIST 800-53, and CIS Controls v8 are used for, and write a clean 1-page Security Standard without mixing up policy rules and step-by-step procedures.</p>
+</blockquote>
+<h3 id="phase-2-risk-assessment-compliance-regimes--vendor-risk">Phase 2: Risk Assessment, Compliance Regimes &amp; Vendor Risk</h3>
+<p>In plain English, you cannot eliminate every risk—nor should you spend $100,000 protecting a $500 asset. Phase 2 teaches you how to score risks honestly, handle third-party vendors, and navigate major regulations.</p>
+<h4 id="practical-risk-management-lifecycle">Practical Risk Management Lifecycle</h4>
+<ol>
+<li><strong>Asset &amp; Data Classification</strong>: Tag data clearly—<em>Public</em>, <em>Internal</em>, <em>Confidential</em>, <em>Restricted/Regulated</em> (PII, PHI, PCI cardholder data, production secrets).</li>
+<li><strong>Threat &amp; Vulnerability Identification</strong>: Pull real inputs from vulnerability scans, CISA KEV, pentest reports, and threat models.</li>
+<li><strong>Risk Analysis</strong>:<ul>
+<li><em>Qualitative</em>:Likelihood × Impact (High/Medium/Low matrix)—fast and intuitive.</li>
+<li><em>Quantitative (<strong>FAIR</strong>)</em>: Expresses risk in dollars (<strong>ALE = SLE × ARO</strong>, Annualized Loss Expectancy = Single Loss Expectancy × Annualized Rate of Occurrence) so CFOs understand why a control pays for itself.</li>
+</ul>
+</li>
+<li><strong>Four Risk Treatment Decisions</strong>:<ul>
+<li><strong>Mitigate</strong>: Deploy a technical or process control to shrink likelihood/impact.</li>
+<li><strong>Transfer</strong>: Buy cyber insurance or shift financial liability via contract (note: you can transfer <em>cost</em>, never <em>reputation or legal accountability</em>).</li>
+<li><strong>Avoid</strong>: Stop collecting risky data you don&#39;t need, or retire the legacy service.</li>
+<li><strong>Accept</strong>: Formal executive sign-off recorded in the <strong>Risk Register</strong> with an explicit <strong>expiration/review date</strong>—never indefinite!</li>
+</ul>
+</li>
+</ol>
+<h4 id="major-compliance--assurance-standards">Major Compliance &amp; Assurance Standards</h4>
+<ul>
+<li><strong>SOC 2 (Type I vs. Type II)</strong>: Built around Trust Services Criteria (Security, Availability, Processing Integrity, Confidentiality, Privacy). <strong>Type I</strong> proves controls are designed properly on one day; <strong>Type II</strong> proves you actually operated them consistently over 3–12 months.</li>
+<li><strong>GDPR</strong>: Lawful basis, data minimization, <strong>72-hour</strong> breach notification to regulators, DPIAs, and user access/deletion rights.</li>
+<li><strong>HIPAA / HITECH</strong>: Safeguards for electronic Protected Health Information (ePHI) + Business Associate Agreements (BAAs).</li>
+<li><strong>PCI-DSS (v4.0)</strong>: Strict security for payment cards—and why <strong>network segmentation</strong> shrinks the Cardholder Data Environment (CDE) audit scope dramatically.</li>
+<li><strong>Third-Party / Vendor Risk Management (TPRM)</strong>: Screen SaaS/cloud vendors before onboarding using <strong>SIG / CAIQ</strong> questionnaires, read their SOC 2 Type II report (especially the <strong>exceptions/carve-outs</strong> and bridge letter!), require DPAs, and monitor them for breaches.</li>
+</ul>
+<h4 id="phase-2-checklist">Phase 2 Checklist</h4>
+<ul>
+<li class="task">Classify 5 sample company datasets (marketing blog, employee SSNs, source code, customer credit cards, internal wiki) and pick protections for each.</li>
+<li class="task">Write 3 realistic entries in a sample Risk Register using Mitigate, Avoid, and Time-Bound Accept.</li>
+<li class="task">Explain the difference between <strong>SOC 2 Type I</strong> and <strong>SOC 2 Type II</strong> in plain English.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/passwordsecurity" target="_blank" rel="noopener noreferrer">Password Security</a> and <a href="https://tryhackme.com/room/startingoutincybersec" target="_blank" rel="noopener noreferrer">Starting Out In Cyber Sec</a>.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> Given a new SaaS vendor request or an overdue security finding, you can review a vendor&#39;s risk profile, recommend one of the four risk treatments, and document a clean exception with compensating controls and an expiration date.</p>
+</blockquote>
+<h3 id="phase-3-audit-readiness-evidence-automation--bcpdr">Phase 3: Audit Readiness, Evidence Automation &amp; BCP/DR</h3>
+<p>In plain English, audits hurt only when teams scramble once a year taking manual screenshots. Phase 3 turns evidence into automated pipelines and tests whether your company can survive a real ransomware outage.</p>
+<h4 id="continuous-audit-readiness-evidence-as-code">Continuous Audit Readiness (&quot;Evidence-as-Code&quot;)</h4>
+<ul>
+<li>Stop taking 400 manual screenshots in December. Automate weekly exports via APIs:<ul>
+<li>List of all employees + MFA enforcement status</li>
+<li>GitHub branch protection &amp; peer-review settings across production repos</li>
+<li>Vulnerability SLA compliance metrics &amp; closed tickets</li>
+<li>Backup completion &amp; verified restore logs</li>
+</ul>
+</li>
+<li>Track every policy exception with a Jira ticket link, compensating control, approver name, and hard expiry date.</li>
+<li><strong>Metrics Executives &amp; Auditors Actually Trust</strong>: <code>% critical assets with healthy EDR</code>, <code>% laptops with full-disk encryption</code>, <code>Mean Time to Patch CISA KEVs</code>, <code>% staff completing phishing training</code>, <code>Count of expired risk exceptions</code>.</li>
+</ul>
+<h4 id="business-continuity--disaster-recovery-bcp--dr">Business Continuity &amp; Disaster Recovery (BCP / DR)</h4>
+<ul>
+<li><strong>BIA (Business Impact Analysis)</strong>: Define two critical numbers for every core business workflow:<ul>
+<li><strong>RTO (Recovery Time Objective)</strong>: How long can the system be down before serious business harm? (e.g., 4 hours).</li>
+<li><strong>RPO (Recovery Point Objective)</strong>: How much recent data can we afford to lose? (e.g., 15 minutes).</li>
+</ul>
+</li>
+<li><strong>3-2-1-1-0 Backup Rule</strong>: <strong>3</strong> copies of data, on <strong>2</strong> different media types, <strong>1</strong> copy offsite, <strong>1</strong> copy <strong>immutable / air-gapped</strong> (ransomware cannot delete or encrypt it), and <strong>0</strong> errors verified by test restores.</li>
+<li><strong>Tabletop &amp; Failover Drills</strong>: Rehearse ransomware attacks, cloud region outages, and locked-out admin accounts with Engineering, Legal, PR, and Execs—<strong>an untested backup is just wishful thinking</strong>.</li>
+</ul>
+<h4 id="phase-3-checklist">Phase 3 Checklist</h4>
+<ul>
+<li class="task">Define <strong>RTO</strong> and <strong>RPO</strong> for an e-commerce checkout service vs. an internal HR portal.</li>
+<li class="task">Explain every digit of the <strong>3-2-1-1-0</strong> backup rule and why the immutable copy defeats modern ransomware.</li>
+<li class="task">Complete <a href="https://tryhackme.com/room/openvas" target="_blank" rel="noopener noreferrer">OpenVAS</a> to see how vulnerability scan reports serve as audit evidence.</li>
+<li class="task">Draft a 1-page tabletop exercise scenario (e.g., primary cloud region outage or SaaS vendor breach) with 5 inject questions for Engineering, Legal, and Leadership.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can design an automated evidence collection checklist for SOC 2/ISO 27001, define RTO/RPO targets with a 3-2-1-1-0 backup architecture, and run a realistic tabletop exercise.</p>
+</blockquote>
+<h3 id="phase-4-risk-in-money-terms-and-ai-governance">Phase 4: Risk in Money Terms and AI Governance</h3>
+<p>Leaders fund what they understand. This phase turns risk into money and covers the newest governance area: AI.</p>
+<ul>
+<li class="task">Estimate risk as a <strong>range of yearly loss</strong> (how often it happens × how much it costs) using the FAIR approach, and state your assumptions</li>
+<li class="task">Map one control to <strong>many frameworks</strong> (ISO 27001, SOC 2, PCI DSS, NIST CSF 2.0) so teams collect evidence once</li>
+<li class="task">Learn <strong>AI governance</strong>: the <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework</a>, ISO/IEC 42001, and the EU AI Act. A 2026 amendment moved its main high-risk rules to 2 December 2027, so always check the current legal text before you give dates to a client</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Create a GRC pack for a fictional 200-person company: risk register with money ranges, AI use policy, AI system inventory, vendor review, and a one-page board summary.</p>
+<blockquote>
+<p><strong>Done When:</strong> You can defend one risk estimate in front of a peer who plays the CFO, including your data source, your range, and what would change your mind.</p>
+</blockquote>
+<h2 id="practice">Practice</h2>
+<h3 id="1-control-to-evidence-mapping-table-soc-2--iso-27001-cheat-sheet">1. Control-to-Evidence Mapping Table (SOC 2 / ISO 27001 Cheat Sheet)</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Control Area</th>
+<th align="left">What Policy Requires</th>
+<th align="left">Automated Evidence You Collect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Access Control</strong></td>
+<td align="left">MFA on all prod/SSO accounts</td>
+<td align="left">Weekly IdP API export showing <code>mfa_enabled = true</code> for 100% active users</td>
+</tr>
+<tr>
+<td align="left"><strong>Change Management</strong></td>
+<td align="left">All prod code peer-reviewed</td>
+<td align="left">GitHub/GitLab branch protection JSON + merged PR sample list with approver != author</td>
+</tr>
+<tr>
+<td align="left"><strong>Vulnerability Mgmt</strong></td>
+<td align="left">Criticals patched within SLA</td>
+<td align="left">Vulnerability scanner export + Jira ticket timestamps proving <code>resolved_at - found_at &lt;= SLA</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Endpoint Security</strong></td>
+<td align="left">Disk encryption + EDR active</td>
+<td align="left">MDM (Intune/Jamf) + EDR fleet compliance CSV (<code>encrypted = true</code>, <code>last_seen &lt; 7d</code>)</td>
+</tr>
+<tr>
+<td align="left"><strong>Resilience (BCP/DR)</strong></td>
+<td align="left">Verified recoverable backups</td>
+<td align="left">Quarterly automated restore test log + screenshot/hash check of restored DB</td>
+</tr>
+</tbody></table></div>
+<h3 id="2-clean-risk-exception-template-copy-paste">2. Clean Risk Exception Template (Copy-Paste)</h3>
+<div class="code"><pre tabindex="0"><code>- **Exception ID**: RISK-2026-014
+- **System / Owner**: Legacy Billing API (`team-payments`)
+- **Gap**: Cannot disable TLS 1.1 before Q3 partner migration (violates Encryption Standard §3.2)
+- **Risk Rating**: Medium (Compensated)
+- **Compensating Controls**: Restricted to partner static IP allowlist + WAF virtual patch + daily alert on TLS &lt; 1.2
+- **Approved By**: VP Engineering + CISO
+- **Expiration Date**: 2026-06-30 (Auto-reopens ticket 14 days prior)</code></pre></div>
+<h3 id="3-safe-practical-exercise-home--study-drill">3. Safe Practical Exercise (Home / Study Drill)</h3>
+<ol>
+<li>Pick a familiar app (a personal homelab or an open-source project).</li>
+<li>Download the <strong>CIS Controls v8</strong> Implementation Group 1 (IG1) spreadsheet or <strong>NIST CSF 2.0</strong> profile.</li>
+<li>Score each safeguard (<code>Not Implemented</code> / <code>Partial</code> / <code>Implemented</code>), write down <em>what technical artifact proves it</em>, and build a 90-day remediation roadmap ordered by Risk Impact.</li>
+</ol>
+<h3 id="tryhackme-hands-on-practice">TryHackMe Hands-On Practice</h3>
+<ol>
+<li><strong>Governance, Standards &amp; Security Principles</strong><ul>
+<li><a href="https://tryhackme.com/room/iso27001" target="_blank" rel="noopener noreferrer">ISO 27001</a> — ISMS structure, Annex A controls, risk treatment, and auditing</li>
+<li><a href="https://tryhackme.com/room/principlesofsecurity" target="_blank" rel="noopener noreferrer">Principles of Security</a> — CIA triad, security models, and access principles</li>
+<li><a href="https://tryhackme.com/room/physicalsecurityintro" target="_blank" rel="noopener noreferrer">Physical Security Intro</a> — Facility access controls and physical compliance safeguards</li>
+</ul>
+</li>
+<li><strong>Operational &amp; Career Context</strong><ul>
+<li><a href="https://tryhackme.com/room/startingoutincybersec" target="_blank" rel="noopener noreferrer">Starting Out In Cyber Sec</a> — Security governance and blue/red career alignment</li>
+<li><a href="https://tryhackme.com/room/passwordsecurity" target="_blank" rel="noopener noreferrer">Password Security</a> — Translating policy standards into technical credential controls</li>
+<li><a href="https://tryhackme.com/room/openvas" target="_blank" rel="noopener noreferrer">OpenVAS</a> — Generating compliance-ready vulnerability scan evidence</li>
+</ul>
+</li>
+</ol>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ol>
+<li><strong>Treating compliance as &quot;checkbox theater&quot; (passing the audit while staying insecure)</strong>:<ul>
+<li><em>Why it fails</em>: Having a pretty SOC 2 badge while storing backups on the same AD-joined NAS or skipping MFA on legacy VPNs still ends in ransomware.</li>
+<li><em>Do this instead</em>: Anchor every control in real risk reduction—make sure what satisfies the auditor actually blocks real attacker paths.</li>
+</ul>
+</li>
+<li><strong>Copying giant 80-page policy templates that nobody reads or follows</strong>:<ul>
+<li><em>Why it fails</em>: If your written policy says <em>&quot;all passwords rotate every 30 days and every laptop runs three agents&quot;</em> when nobody actually does it, auditors fail you for violating your <em>own</em> policy!</li>
+<li><em>Do this instead</em>: Write short, clear policies that reflect reality (or fix reality before signing the policy).</li>
+</ul>
+</li>
+<li><strong>Granting permanent &quot;Risk Acceptances&quot; with no expiration date</strong>:<ul>
+<li><em>Why it fails</em>: Temporary workarounds become permanent technical debt that gets forgotten until a breach.</li>
+<li><em>Do this instead</em>: Every accepted risk MUST have an owner, compensating controls, and a hard 30/90/180-day expiration date.</li>
+</ul>
+</li>
+<li><strong>Assuming backups work without ever running a restore test</strong>:<ul>
+<li><em>Why it fails</em>: Teams discover during ransomware that backups were corrupted, missing a key database, or encrypted alongside production.</li>
+<li><em>Do this instead</em>: Enforce <strong>3-2-1-1-0</strong> immutable backups and test full restores on a strict schedule.</li>
+</ul>
+</li>
+<li><strong>Skimming a vendor&#39;s SOC 2 report just to check it exists</strong>:<ul>
+<li><em>Why it fails</em>: The cover letter looks fine even when Section 3 lists major audit exceptions or excludes the exact subservice hosting your data.</li>
+<li><em>Do this instead</em>: Always read the auditor opinion, scope/carve-outs, user entity controls (CUECs—things <em>you</em> must configure!), and any noted exceptions.</li>
+</ul>
+</li>
+</ol>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Domain</th>
+<th align="left">Tools &amp; Standards</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>GRC &amp; Risk Platforms</strong></td>
+<td align="left">Vanta, Drata, Eramba (open-source GRC), ServiceNow GRC, OneTrust</td>
+</tr>
+<tr>
+<td align="left"><strong>Security Reporting &amp; Tracking</strong></td>
+<td align="left"><a href="https://dradisframework.com/ce/" target="_blank" rel="noopener noreferrer">Dradis</a>, <a href="https://github.com/infobyte/faraday" target="_blank" rel="noopener noreferrer">Faraday</a>, <a href="https://www.gremwell.com/what_is_magictree" target="_blank" rel="noopener noreferrer">MagicTree</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Vulnerability Scoring</strong></td>
+<td align="left">CVSS, CVE / NVD, CISA KEV, EPSS</td>
+</tr>
+<tr>
+<td align="left"><strong>Device &amp; Encryption Compliance</strong></td>
+<td align="left"><a href="https://docs.microsoft.com/en-us/windows-hardware/manufacture/desktop/bitlocker-drive-encryption?view=windows-11" target="_blank" rel="noopener noreferrer">BitLocker</a>, <a href="https://support.apple.com" target="_blank" rel="noopener noreferrer">FileVault</a>, <a href="https://www.veracrypt.fr" target="_blank" rel="noopener noreferrer">VeraCrypt</a>, <a href="https://www.ibm.com" target="_blank" rel="noopener noreferrer">IBM MaaS360</a>, <a href="https://www.air-watch.com" target="_blank" rel="noopener noreferrer">VMware AirWatch</a>, <a href="https://www.manageengine.com" target="_blank" rel="noopener noreferrer">ManageEngine MDM</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Authoritative Standards</strong></td>
+<td align="left">ISO/IEC 27001:2022, NIST CSF 2.0, NIST SP 800-53 Rev. 5, CIS Controls v8, AICPA SOC 2</td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li>Connect policy and compliance mandates directly to technical enforcement in <a href="cloud-and-infrastructure-hardening.html">Cloud &amp; Infrastructure Hardening</a>, <a href="vulnerability-management-and-patching.html">Vulnerability Management &amp; Patching</a>, and <a href="appsec-and-devsecops.html">AppSec &amp; DevSecOps</a>.</li>
+<li>Review <a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> for GRC career tracks and certifications (ISO 27001 Lead Implementer/Auditor, CISM, CRISC, CISSP).</li>
+</ul>
+
+</main>
+</body>
+</html>

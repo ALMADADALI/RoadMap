@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Engineering &amp; Phishing Simulation | Cyber Mind Space</title>
+<meta name="description" content="A disciplined, ethics-first roadmap for running authorized security awareness phishing simulations—covering OSINT-backed pretexts, email authentication...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/social-engineering-and-phishing-simulation.html">
+<meta property="og:title" content="Social Engineering &amp; Phishing Simulation">
+<meta property="og:description" content="A disciplined, ethics-first roadmap for running authorized security awareness phishing simulations—covering OSINT-backed pretexts, email authentication...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Social Engineering &amp; Phishing Simulation</h1>
+<p><a href="../../index.html#/social-engineering-and-phishing-simulation">Open this lesson with task ticks and the star map</a></p>
+<p>A disciplined, ethics-first roadmap for running <strong>authorized</strong> security awareness phishing simulations—covering OSINT-backed pretexts, email authentication checks (SPF, DKIM, DMARC), safe Gophish lab workflows, metric tracking, employee training follow-ups, and strict legal boundaries.</p>
+<blockquote>
+<p><strong>Legal &amp; Authorization Red Line:</strong> Social engineering and phishing simulations are <strong>strictly illegal</strong> without formal, signed authorization (Rules of Engagement / Statement of Work) from the target organization. Never spoof a company domain, register lookalike domains, harvest real employee passwords, or pretext individuals on your own. Everything in this guide applies strictly to isolated labs and contracted awareness engagements.</p>
+</blockquote>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Even the best firewall cannot stop someone from handing over their own password if an email looks urgent, familiar, and believable. That is why organizations run <strong>controlled phishing simulations</strong>: safe, fake phishing exercises designed to measure how well employees spot lures, how fast the SOC sees suspicious emails, and whether email security controls catch spoofed senders.</p>
+<p>Good simulation work is not about humiliating employees or collecting real passwords. It is about testing technical email defenses (<strong>SPF</strong>, <strong>DKIM</strong>, <strong>DMARC</strong>), designing realistic but safe training pretexts, measuring click/report rates over time, and turning every exercise into constructive education.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Understand how email travels and how public information leaks before designing any authorized simulation:</p>
+<ul>
+<li><a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> — Human-factor risk, CIA triad, and engagement ethics</li>
+<li><a href="networking-and-protocols.html">Networking &amp; Protocols</a> — DNS (<code>MX</code>, <code>TXT</code>, <code>CNAME</code>), SMTP (<code>25/587</code>), HTTP/TLS, and domain registration basics</li>
+<li><a href="osint-roadmap.html">OSINT Roadmap</a> — Responsible passive information gathering from public sources</li>
+<li><a href="email-security-and-phishing-defense.html">Email Security and Phishing Defense</a> — How defenders configure SPF/DKIM/DMARC, inspect headers, and triage phishing</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>Learn the defensive email mechanics first, practice inside a local Docker/VM lab, and master governance and safety guardrails before ever touching a live client engagement.</p>
+<h3 id="phase-1-email-anatomy-spfdkimdmarc-and-authorization-rules">Phase 1: Email Anatomy, SPF/DKIM/DMARC, and Authorization Rules</h3>
+<ul>
+<li class="task">Understand how SMTP works and why the <code>From:</code> header is trivially spoofable without authentication controls.</li>
+<li class="task">Learn how <strong>SPF</strong> (authorized sending IPs), <strong>DKIM</strong> (cryptographic message signature), and <strong>DMARC</strong> (alignment + <code>none</code> / <code>quarantine</code> / <code>reject</code> policy) work together.</li>
+<li class="task">Practice reading raw email headers (<code>Received</code>, <code>Authentication-Results</code>, <code>Return-Path</code>, <code>Reply-To</code>, <code>X-Originating-IP</code>) in a local lab.</li>
+<li class="task">Study <strong>engagement governance</strong>: written authorization, approved target lists, explicit forbidden pretexts (never use fake medical emergencies, layoffs, bereavement, or real third-party brand impersonation without legal sign-off), and emergency kill-switch contacts.</li>
+<li class="task">Understand why <strong>real credential capture must be disabled or avoided</strong> in awareness tests—track form submission events without storing plaintext passwords.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can audit any domain&#39;s DNS for SPF, DKIM, and DMARC records, explain why <code>p=none</code> or <code>+all</code> leaves a domain exposed, and write a clear pre-engagement safety checklist.</p>
+</blockquote>
+<h3 id="phase-2-osint-pretexts-gophish-lab-setup-and-safe-lures">Phase 2: OSINT Pretexts, Gophish Lab Setup, and Safe Lures</h3>
+<ul>
+<li class="task">Practice <strong>passive organizational OSINT</strong> (public job postings, naming conventions like <code>first.last@company.com</code>, public tech stack clues, seasonal business cycles) to understand how real attackers craft believable pretexts.</li>
+<li class="task">Deploy <strong>Gophish</strong> inside an isolated local lab (<code>localhost</code> or private VM subnet with MailHog/Postfix) to learn sending profiles, email templates, landing pages, user groups, and tracking pixels.</li>
+<li class="task">Configure tracking safely: learn how open tracking (1x1 image beacons, often blocked or pre-fetched by scanners) differs from link clicks and credential-page submits.</li>
+<li class="task">Design <strong>tiered pretext difficulty</strong> for awareness campaigns:<ul>
+<li>Level 1 (Easy): Obvious mismatched sender domain, generic greeting, urgent tone</li>
+<li>Level 2 (Medium): Internal-looking IT/HR workflow update using plausible formatting</li>
+<li>Level 3 (Advanced): Context-aware vendor or collaboration lure aligned with public workflows</li>
+</ul>
+</li>
+<li class="task">Test your lab templates against a local mail sink first to inspect rendering, broken links, and header alignment before sending.</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You have a working local Gophish + local SMTP test lab where you can run a mock campaign against test inboxes, log opens/clicks without storing passwords, and export clean CSV metrics.</p>
+</blockquote>
+<h3 id="phase-3-metrics-soc-coordination-and-defensive-improvement">Phase 3: Metrics, SOC Coordination, and Defensive Improvement</h3>
+<ul>
+<li class="task">Distinguish <strong>vanity metrics</strong> (&quot;click rate&quot;) from <strong>meaningful resilience metrics</strong>:<ul>
+<li>Click rate vs. Submit rate</li>
+<li><strong>Report rate</strong> (how many users used the &quot;Report Phish&quot; button!)</li>
+<li><strong>Mean Time to Report (MTTR)</strong> and whether the SOC actually saw and blocked the campaign</li>
+</ul>
+</li>
+<li class="task">Coordinate <strong>allowlisting vs. realistic testing</strong>: understand when a company tests <em>user awareness</em> (temporarily allowlisted) vs. <em>technical email gateway + SOC response</em> (un-allowlisted, realistic delivery test).</li>
+<li class="task">Build constructive <strong>just-in-time teachable moments</strong>—landing pages that gently explain the 3 red flags the user missed without shaming them.</li>
+<li class="task">Present executive and technical takeaways clearly: link simulation results directly to concrete fixes (enforcing DMARC <code>p=reject</code>, deploying FIDO2/hardware keys to make stolen passwords useless, and tuning external-email banners).</li>
+</ul>
+<blockquote>
+<p><strong>Done When:</strong> You can run a full end-to-end lab simulation, analyze click vs. report rates, identify email authentication gaps, and produce a non-punitive remediation summary.</p>
+</blockquote>
+<h3 id="phase-4-human-risk-programs-and-deepfake-defense">Phase 4: Human Risk Programs and Deepfake Defense</h3>
+<p>AI makes fake voices and perfect writing cheap. Strong processes matter more than spotting spelling mistakes.</p>
+<ul>
+<li class="task">Design a <strong>yearly human-risk program</strong> by role: finance, help desk, executives, and developers face different attacks</li>
+<li class="task">Test <strong>identity checks at the help desk</strong> with written approval, because password-reset calls are a common way in</li>
+<li class="task">Prepare for <strong>voice and video impersonation</strong> with callback rules and shared verification steps that do not depend on recognizing a voice</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Create a program pack for a fictional company: approval form, three role-based scenarios, privacy rules, teaching pages, metrics, and a help desk verification process.</p>
+<blockquote>
+<p><strong>Done When:</strong> A legal or HR reader would approve your pack, and your metrics reward reporting instead of punishing people who clicked.</p>
+</blockquote>
+<h2 id="practice">Practice</h2>
+<h3 id="1-auditing-email-authentication-records-passive-dns-checks">1. Auditing Email Authentication Records (Passive DNS Checks)</h3>
+<div class="code"><pre tabindex="0"><code># Check MX records (who handles incoming mail for the domain)
+dig +short MX example.com
+
+# Check SPF record (look for risky '~all', '?all', or '+all' vs strict '-all')
+dig +short TXT example.com | grep -i &quot;v=spf1&quot;
+
+# Check DMARC policy (look for p=none vs p=quarantine or p=reject)
+dig +short TXT _dmarc.example.com
+
+# Check common DKIM selectors (selector names vary by provider: google, selector1, s1, default)
+dig +short TXT google._domainkey.example.com
+dig +short TXT selector1._domainkey.example.com</code></pre></div>
+<h3 id="2-safe-local-gophish--mailhog-lab-docker--zero-external-emails-sent">2. Safe Local Gophish + MailHog Lab (Docker — Zero External Emails Sent)</h3>
+<div class="code"><pre tabindex="0"><code># Create an isolated Docker network so nothing leaves your machine
+docker network create phish-lab
+
+# Start MailHog (captures all test emails locally with a web UI at http://127.0.0.1:8025)
+docker run -d --name mailhog --network phish-lab \
+  -p 127.0.0.1:8025:8025 -p 127.0.0.1:1025:1025 mailhog/mailhog
+
+# Start Gophish (admin UI at https://127.0.0.1:3333, phishing listener on 127.0.0.1:8080)
+docker run -d --name gophish --network phish-lab \
+  -p 127.0.0.1:3333:3333 -p 127.0.0.1:8080:80 gophish/gophish
+
+# View Gophish initial admin password from container logs
+docker logs gophish 2&gt;&amp;1 | grep -i &quot;Please login with&quot;</code></pre></div>
+<p>Inside Gophish (<code>https://127.0.0.1:3333</code>):</p>
+<ul>
+<li>Set <strong>Sending Profile</strong> SMTP Host to <code>mailhog:1025</code> (no external mail ever sent).</li>
+<li>Under <strong>Landing Pages</strong>, <strong>UNCHECK</strong> <em>&quot;Capture Passwords&quot;</em> so only the submit event is recorded, never actual secrets.</li>
+<li>Send test campaigns to <code>testuser@lab.local</code> and view the delivered lures in MailHog (<code>http://127.0.0.1:8025</code>).</li>
+</ul>
+<h3 id="3-safe-practice-rooms">3. Safe Practice Rooms</h3>
+<ul>
+<li><strong>TryHackMe:</strong> <a href="https://tryhackme.com/room/phishingemails1tryoe" target="_blank" rel="noopener noreferrer">Phishing Analysis Fundamentals</a>, <a href="https://tryhackme.com/room/phishingemails2ryt" target="_blank" rel="noopener noreferrer">Phishing Analysis Tools</a>, <a href="https://tryhackme.com/room/phishingemails3tkgi" target="_blank" rel="noopener noreferrer">Phishing Prevention</a>, <a href="https://tryhackme.com/room/phishingemails4gkxh" target="_blank" rel="noopener noreferrer">Phishing Hidden Risks</a></li>
+<li><strong>Google Jigsaw Phishing Quiz:</strong> <a href="https://phishingquiz.withgoogle.com/" target="_blank" rel="noopener noreferrer">phishingquiz.withgoogle.com</a> (great interactive benchmark for spotting red flags)</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Running simulations without written authorization:</strong> Even &quot;testing your own employer&#39;s coworkers as a prank&quot; without signed executive approval can get you fired or prosecuted.</li>
+<li><strong>Saving plaintext employee passwords during a simulation:</strong> Storing real corporate passwords in a Gophish database creates a massive liability if that server is compromised. Always disable password capture or use synthetic dummy accounts.</li>
+<li><strong>Using cruel, traumatic, or illegal pretexts:</strong> Fake HR terminations, medical diagnoses, family emergencies, or impersonating government/law-enforcement agencies destroy employee trust and cross ethical/legal lines.</li>
+<li><strong>Sending simulations without notifying the client&#39;s SOC / Incident Response contact:</strong> If you don&#39;t coordinate an emergency contact (&quot;white card&quot; / deconfliction channel), the blue team may burn hours treating your test as a real breach—or miss a real attacker hiding behind your test window.</li>
+<li><strong>Punishing employees instead of fixing root causes:</strong> If 30% of staff fell for a fake login page, the primary fix is phishing-resistant MFA (FIDO2/WebAuthn) and stronger DMARC/filtering, not public shaming.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Gophish</strong></td>
+<td align="left">Open-source phishing awareness simulation framework (lab &amp; authorized tests)</td>
+<td align="left"><a href="https://getgophish.com/" target="_blank" rel="noopener noreferrer">getgophish.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>MailHog</strong></td>
+<td align="left">Local SMTP catch-all server for safe offline email testing</td>
+<td align="left"><a href="https://github.com/mailhog/MailHog" target="_blank" rel="noopener noreferrer">github.com/mailhog/MailHog</a></td>
+</tr>
+<tr>
+<td align="left"><strong>MXToolbox / dmarcian</strong></td>
+<td align="left">Inspecting public SPF, DKIM, and DMARC health</td>
+<td align="left"><a href="https://mxtoolbox.com/" target="_blank" rel="noopener noreferrer">mxtoolbox.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>NIST Phish Scale</strong></td>
+<td align="left">Framework for rating how hard a phishing lure is to spot</td>
+<td align="left"><a href="https://www.nist.gov/" target="_blank" rel="noopener noreferrer">nist.gov</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Social-Engineer Framework</strong></td>
+<td align="left">Educational taxonomy of ethical pretexting and communication cues</td>
+<td align="left"><a href="https://www.social-engineer.org/" target="_blank" rel="noopener noreferrer">social-engineer.org</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ol>
+<li>Pair your offensive simulation skills with defender workflows in <a href="email-security-and-phishing-defense.html">Email Security and Phishing Defense</a>.</li>
+<li>Learn how authorized red teams handle initial access, communication, and deconfliction in <a href="red-teaming-and-evasion.html">Red Teaming and Evasion</a>.</li>
+<li>Practice clear, non-blaming client communication in <a href="pentest-reporting-and-client-communication.html">Pentest Reporting and Client Communication</a>.</li>
+</ol>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat Intelligence &amp; MITRE ATT&amp;CK | Cyber Mind Space</title>
+<meta name="description" content="Without Cyber Threat Intelligence (CTI), security teams play blind whack-a-mole—chasing every noisy alert equally while missing the specific attackers who...">
+<link rel="canonical" href="https://almadadali.github.io/RoadMap/site/learn/threat-intelligence-and-mitre-attack.html">
+<meta property="og:title" content="Threat Intelligence &amp; MITRE ATT&amp;CK">
+<meta property="og:description" content="Without Cyber Threat Intelligence (CTI), security teams play blind whack-a-mole—chasing every noisy alert equally while missing the specific attackers who...">
+<meta property="og:image" content="https://almadadali.github.io/RoadMap/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { if (localStorage.getItem("cms_theme") === "light") document.documentElement.dataset.theme = "light"; } catch { /* storage is blocked */ }</script>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body class="learn">
+<p class="learn-top"><a href="../../index.html">Cyber Mind Space</a><a href="index.html">All lessons</a></p>
+<main class="prose">
+<h1>Threat Intelligence &amp; MITRE ATT&amp;CK</h1>
+<p><a href="../../index.html#/threat-intelligence-and-mitre-attack">Open this lesson with task ticks and the star map</a></p>
+<h2 id="the-big-picture">The big picture</h2>
+<p>Without <strong>Cyber Threat Intelligence (CTI)</strong>, security teams play blind whack-a-mole—chasing every noisy alert equally while missing the specific attackers who actually target their industry. CTI turns scattered clues (malicious domains, attacker playbooks, phishing lures, malware behaviors) into <strong>decisions</strong>: <em>what to block today, what to hunt this week, and where to invest next quarter.</em></p>
+<p>Think of <strong>MITRE ATT&amp;CK</strong> as a universal <strong>periodic table of attacker behavior</strong>. Instead of arguing over different vendor names for the same attack, every defender can point to <code>T1003.001</code> (OS Credential Dumping: LSASS Memory) or <code>T1566.001</code> (Phishing: Spearphishing Attachment) and immediately know how it works, which logs catch it, and how to test defenses against it. This roadmap teaches you the three levels of CTI, the Cyber Kill Chain &amp; Diamond Model, how to map coverage in ATT&amp;CK Navigator, how to manage feeds in <strong>MISP</strong> and <strong>OpenCTI</strong>, and how to convert raw threat intel into lasting <strong>Sigma</strong> and <strong>YARA</strong> detections.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Build familiarity with core attack concepts, SIEM logs, and basic YAML/JSON formats first:</p>
+<ul>
+<li><a href="security-fundamentals-and-career.html">Security Fundamentals &amp; Career</a> — Threats vs. vulnerabilities vs. risk, and the CIA triad</li>
+<li><a href="soc-operations-and-siem.html">SOC Operations &amp; SIEM</a> — How alerts, log sources, and IOC lookups work inside a SIEM</li>
+<li><a href="threat-hunting-and-detection-engineering.html">Threat Hunting &amp; Detection Engineering</a> — Basics of Sigma, YARA, and writing behavioral rules</li>
+<li><a href="osint-roadmap.html">OSINT Roadmap</a> — Open-source intelligence gathering on domains, IPs, and infrastructure</li>
+</ul>
+<h2 id="the-learning-path">The learning path</h2>
+<p>Great CTI teams focus far more on <strong>how attackers behave</strong> than on ephemeral IP addresses that expire in 24 hours.</p>
+<h3 id="phase-1-cti-fundamentals-frameworks--the-pyramid-of-pain">Phase 1: CTI Fundamentals, Frameworks &amp; the Pyramid of Pain</h3>
+<p>Learn to separate high-value behavioral intelligence from noisy, short-lived indicators.</p>
+<ul>
+<li class="task">Master the <strong>Three Levels of Threat Intelligence</strong>:<ul>
+<li><strong>Strategic</strong> (for executives/board): <em>&quot;Which threat actors target healthcare, and what is our biggest business risk?&quot;</em></li>
+<li><strong>Operational</strong> (for IR/hunting leads): <em>&quot;What campaign, infrastructure, and initial access vector is this ransomware group using right now?&quot;</em></li>
+<li><strong>Tactical</strong> (for SOC/detections): <em>&quot;What specific hashes, C2 domains, Sigma behaviors, and YARA patterns should we alert on?&quot;</em></li>
+</ul>
+</li>
+<li class="task">Learn the <strong>Intelligence Lifecycle</strong>: Direction (Requirements) -&gt; Collection -&gt; Processing -&gt; Analysis -&gt; Dissemination -&gt; Feedback</li>
+<li class="task">Memorize <strong>David Bianco&#39;s Pyramid of Pain</strong> (from easiest for attackers to change -&gt; hardest):<ol>
+<li>Hash Values (trivial — 1 byte change breaks it)</li>
+<li>IP Addresses (easy)</li>
+<li>Domain Names (simple)</li>
+<li>Network / Host Artifacts (annoying)</li>
+<li>Tools (challenging)</li>
+<li><strong>TTPs — Tactics, Techniques &amp; Procedures</strong> (<strong>Tough!</strong> — forces attackers to rewrite their entire playbook)</li>
+</ol>
+</li>
+<li class="task">Apply <strong>The Cyber Kill Chain</strong> (Recon -&gt; Weaponization -&gt; Delivery -&gt; Exploitation -&gt; Installation -&gt; C2 -&gt; Actions on Objectives) AND <strong>The Diamond Model</strong> (Adversary, Infrastructure, Capability, Victim) to break down real breach reports</li>
+</ul>
+<p><strong>Done When:</strong> Given a public threat report (e.g., DFIR Report or CISA Advisory), you can extract a full Diamond Model summary and separate low-value hashes/IPs from durable TTPs.</p>
+<h3 id="phase-2-mastering-mitre-attck--attck-navigator">Phase 2: Mastering MITRE ATT&amp;CK &amp; ATT&amp;CK Navigator</h3>
+<p>Use ATT&amp;CK as a practical gap-analysis map rather than just a buzzword wall poster.</p>
+<ul>
+<li class="task">Understand ATT&amp;CK structure: <strong>Tactics</strong> (the <em>why</em>, e.g., Persistence, Credential Access) -&gt; <strong>Techniques</strong> (<code>T1053</code>) -&gt; <strong>Sub-Techniques</strong> (<code>T1053.005</code> Scheduled Task) -&gt; <strong>Procedures</strong> (exact commands a specific group used)</li>
+<li class="task">Map <strong>Data Sources &amp; Data Components</strong> (e.g., to detect <code>T1053.005</code>, you need <code>Process Creation</code> + <code>Scheduled Job Creation</code> / Event ID <code>4698</code> / Sysmon <code>1</code>)</li>
+<li class="task">Use <strong>MITRE ATT&amp;CK Navigator</strong> to build layered heatmaps:<ul>
+<li>Layer 1: Threat groups targeting your sector (e.g., FIN7, Scattered Spider, APT29)</li>
+<li>Layer 2: Your organization&#39;s current SIEM/EDR detection coverage (Green = tested alert, Yellow = logged only, Red = blind spot)</li>
+<li>Merge layers to pinpoint your <strong>top high-risk blind spots</strong></li>
+</ul>
+</li>
+<li class="task">Learn <strong>STIX 2.1 / TAXII 2.1</strong> basics — the standard JSON/API format tools use to exchange structured threat objects (<code>Indicator</code>, <code>Threat-Actor</code>, <code>Malware</code>, <code>Attack-Pattern</code>, <code>Relationship</code>)</li>
+</ul>
+<p><strong>Done When:</strong> You have built an ATT&amp;CK Navigator JSON layer comparing a chosen threat group&#39;s techniques against your lab logging coverage and identified 3 concrete visibility gaps.</p>
+<h3 id="phase-3-threat-intel-platforms-misp--opencti--intel-to-detection">Phase 3: Threat Intel Platforms (MISP / OpenCTI) &amp; Intel-to-Detection</h3>
+<p>Turn threat reports into working detections and test them cleanly.</p>
+<ul>
+<li class="task">Explore <strong>MISP</strong> (Malware Information Sharing Platform) and <strong>OpenCTI</strong>:<ul>
+<li>Ingest community feeds (abuse.ch ThreatFox / URLhaus / MalwareBazaar, AlienVault OTX, CISA advisories)</li>
+<li>Tag indicators using <strong>TLP (Traffic Light Protocol)</strong>: <code>TLP:CLEAR</code>, <code>TLP:GREEN</code>, <code>TLP:AMBER</code>, <code>TLP:RED</code> so sensitive intel is never leaked</li>
+<li>Enforce <strong>IOC Expiration / Decay</strong> (an IP from 18 months ago is probably a legitimate cloud tenant today!)</li>
+</ul>
+</li>
+<li class="task">Convert tactical TTPs from threat reports into <strong>Sigma rules</strong> (behavior-based log rules) and <strong>YARA rules</strong> (file/memory signatures)</li>
+<li class="task">Validate every new intel-driven rule with <strong>Atomic Red Team</strong> or safe lab simulation to confirm it actually fires on the expected telemetry and doesn&#39;t flood the SOC</li>
+</ul>
+<p><strong>Done When:</strong> You can take a real threat advisory, extract both a short-lived IOC list (with decay/TLP tags) and a durable <strong>Sigma rule</strong> targeting the underlying technique, and validate the Sigma rule syntax cleanly.</p>
+<h3 id="phase-4-analytic-tradecraft-and-stakeholder-intelligence">Phase 4: Analytic Tradecraft and Stakeholder Intelligence</h3>
+<p>Good intelligence changes a decision. Everything else is reading material.</p>
+<ul>
+<li class="task">Write <strong>priority intelligence requirements</strong> with real decision makers, and stop collecting data that answers none of them</li>
+<li class="task">Use <strong>structured analysis</strong>, such as Analysis of Competing Hypotheses, and clear confidence words (low, moderate, high)</li>
+<li class="task">Treat <strong>attribution</strong> carefully: separate infrastructure, tools, behavior, and motive, and consider false flags</li>
+</ul>
+<p><strong>Portfolio Project:</strong> Choose one sector and publish a threat profile: likely actors, top ten techniques, a coverage map, two tested detections, and a one-page brief for leaders.</p>
+<p><strong>Done When:</strong> Your one-page brief leads to a clear recommendation, and a reader can trace each claim to a source and a confidence level.</p>
+<h2 id="practice">Practice</h2>
+<h3 id="1-turning-a-threat-advisory-into-a-sigma-rule-top-of-the-pyramid">1. Turning a Threat Advisory into a Sigma Rule (Top of the Pyramid!)</h3>
+<p>Suppose a CTI report warns that a ransomware affiliate runs <code>vssadmin.exe delete shadows /all /quiet</code> or <code>wbadmin delete catalog</code> (<code>T1490</code> — Inhibit System Recovery). Don&#39;t just block one file hash—write a behavioral <strong>Sigma</strong> rule:</p>
+<div class="code"><pre tabindex="0"><code>title: Volume Shadow Copy Deletion via Vssadmin or Wmic
+id: 6c8b2c14-1d4b-4b88-9b70-example00001
+status: experimental
+description: Detects attempts to delete Volume Shadow Copies, a common precursor to ransomware encryption (MITRE T1490).
+references:
+  - https://attack.mitre.org/techniques/T1490/
+author: Defender Roadmap Lab
+date: 2026-01-15
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_vssadmin:
+    Image|endswith: '\vssadmin.exe'
+    CommandLine|contains|all:
+      - 'delete'
+      - 'shadows'
+  selection_wmic:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  condition: selection_vssadmin or selection_wmic
+falsepositives:
+  - Rare legitimate backup software maintenance scripts (filter by verified ParentImage/User)
+level: high</code></pre></div>
+<p>Convert Sigma directly to Splunk/Elastic/Sentinel queries with <code>sigma-cli</code>:</p>
+<div class="code"><pre tabindex="0"><code># Install sigma-cli and convert a rule to Splunk SPL or Elastic Lucene
+pip install sigma-cli
+sigma plugin install splunk
+sigma convert -t splunk -p sysmon rule_t1490.yml</code></pre></div>
+<h3 id="2-fetching-live-open-threat-feeds-safely-abusech-threatfox">2. Fetching Live Open Threat Feeds Safely (abuse.ch ThreatFox)</h3>
+<div class="code"><pre tabindex="0"><code># Query recent IOCs from ThreatFox API (free community feed, check docs for API key policy)
+curl -s -X POST https://threatfox-api.abuse.ch/api/v1/ -d '{ &quot;query&quot;: &quot;get_iocs&quot;, &quot;days&quot;: 1 }' | head -n 40</code></pre></div>
+<h3 id="3-hands-on-labs-tryhackme">3. Hands-On Labs (TryHackMe)</h3>
+<ul>
+<li><a href="https://tryhackme.com/room/mitre" target="_blank" rel="noopener noreferrer">MITRE</a> — Navigate ATT&amp;CK matrices, groups, software, and CAR/Shield mappings</li>
+<li><a href="https://tryhackme.com/room/btmisp" target="_blank" rel="noopener noreferrer">BT: MISP</a> — Hands-on MISP events, attributes, feeds, and IOC correlation</li>
+<li><a href="https://tryhackme.com/room/yara" target="_blank" rel="noopener noreferrer">YARA</a> — Write and test YARA rules against suspicious files</li>
+<li><a href="https://tryhackme.com/room/meltdownexplained" target="_blank" rel="noopener noreferrer">Meltdown Explained</a> — Connecting vulnerability/threat intelligence to real technical mechanics</li>
+</ul>
+<h2 id="mistakes-to-avoid">Mistakes to avoid</h2>
+<ul>
+<li><strong>Hoarding millions of stale IP/hash IOCs in your SIEM</strong>: Auto-blocking or alerting on every 2-year-old IP from free feeds floods analysts with false positives when cloud/CDN IPs get reassigned to legitimate businesses. Always apply <strong>TTL / confidence scoring</strong>.</li>
+<li><strong>Trying to achieve &quot;100% green&quot; across the entire MITRE ATT&amp;CK matrix</strong>: Nobody needs alerts for every macOS/ICS/mainframe technique if they run a standard Windows + AWS shop. Prioritize based on <strong>your actual tech stack and realistic threat actors</strong>.</li>
+<li><strong>Ignoring TLP (Traffic Light Protocol) sharing rules</strong>: Sharing a <code>TLP:AMBER</code> or <code>TLP:RED</code> partner incident indicator into a public sandbox or unvetted Slack channel burns trust and can violate legal agreements.</li>
+<li><strong>Stopping at &quot;the report gave us 12 hashes&quot;</strong>: By the time a blog post is published, attackers have already recompiled their binary with a brand-new hash. Always ask: <em>&quot;What behavior (<code>Txxxx</code>) did this malware perform that survives a recompile?&quot;</em></li>
+<li><strong>Creating detection rules without checking whether you even collect the log source</strong>: Mapping <code>T1003.001</code> looks great on paper, but it does zero good if Sysmon Event ID <code>10</code> or Credential Guard isn&#39;t deployed on endpoints.</li>
+</ul>
+<h2 id="free-tools">Free tools</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Tool / Resource</th>
+<th align="left">Purpose</th>
+<th align="left">Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>MITRE ATT&amp;CK &amp; Navigator</strong></td>
+<td align="left">Technique knowledge base &amp; interactive coverage heatmap tool</td>
+<td align="left"><a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">attack.mitre.org</a> · <a href="https://mitre-attack.github.io/attack-navigator/" target="_blank" rel="noopener noreferrer">mitre-attack.github.io/attack-navigator</a></td>
+</tr>
+<tr>
+<td align="left"><strong>MISP</strong></td>
+<td align="left">Open-source Threat Intelligence &amp; IOC sharing platform</td>
+<td align="left"><a href="https://www.misp-project.org/" target="_blank" rel="noopener noreferrer">misp-project.org</a></td>
+</tr>
+<tr>
+<td align="left"><strong>OpenCTI</strong></td>
+<td align="left">Modern STIX 2.1 knowledge-graph threat intelligence platform</td>
+<td align="left"><a href="https://www.opencti.io/" target="_blank" rel="noopener noreferrer">opencti.io</a></td>
+</tr>
+<tr>
+<td align="left"><strong>The DFIR Report</strong></td>
+<td align="left">Real-world intrusion case studies mapped to MITRE ATT&amp;CK &amp; Sigma</td>
+<td align="left"><a href="https://thedfirreport.com/" target="_blank" rel="noopener noreferrer">thedfirreport.com</a></td>
+</tr>
+<tr>
+<td align="left"><strong>abuse.ch (ThreatFox / MalwareBazaar / URLhaus)</strong></td>
+<td align="left">High-signal free community IOC &amp; malware sample feeds</td>
+<td align="left"><a href="https://abuse.ch/" target="_blank" rel="noopener noreferrer">abuse.ch</a></td>
+</tr>
+<tr>
+<td align="left"><strong>SigmaHQ</strong></td>
+<td align="left">Community repository of 3,000+ open-source Sigma detection rules</td>
+<td align="left"><a href="https://github.com/SigmaHQ/sigma" target="_blank" rel="noopener noreferrer">github.com/SigmaHQ/sigma</a></td>
+</tr>
+<tr>
+<td align="left"><strong>Atomic Red Team</strong></td>
+<td align="left">Small, scripted ATT&amp;CK tests to validate your detections</td>
+<td align="left"><a href="https://github.com/redcanaryco/atomic-red-team" target="_blank" rel="noopener noreferrer">github.com/redcanaryco/atomic-red-team</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="what-to-learn-next">What to learn next</h2>
+<ul>
+<li>Turn ATT&amp;CK hypotheses into production hunts and rules in <a href="threat-hunting-and-detection-engineering.html">Threat Hunting &amp; Detection Engineering</a></li>
+<li>Pair external threat attribution and infrastructure pivoting with <a href="osint-roadmap.html">OSINT Roadmap</a></li>
+<li>Analyze recovered malware samples behind CTI reports in <a href="malware-analysis-and-reverse-engineering.html">Malware Analysis &amp; Reverse Engineering</a></li>
+</ul>
+
+</main>
+</body>
+</html>
