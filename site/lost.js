@@ -1,6 +1,6 @@
 /* The film on the "page not found" page: something hits the astronaut's rock and throws it against the screen,
-   and in the end it flies up to the button that leads home. Every visit shows the next of nine mixes of three
-   disasters, three moods and three planets, with other words. One clock moves everything, so seek() can show any moment.
+   and in the end it flies up to the button that leads home. Every visit shows the next of forty mixes of eight
+   disasters and five moods, on three planets and with other words. One clock moves everything, so seek() can show any moment.
    Decoration only: the words and links of the page work without it. Copied to site/lost.js by the bundler. */
 window.lostScene = (() => {
   "use strict";
@@ -9,7 +9,7 @@ window.lostScene = (() => {
   const CUE = { meteor: 0.6, notice: 2.3, panic: 3.4, hit: 4.4, glass: 4.95, slide: 5.8, drop: 6.5, ground: 7.1, sit: 9, walk: 12.4, kneel: 14, stand: 16.8, fly: 18.6, home: 20.6 };
   // Tiles in keeper.webp (see js/keeper.js) and in lost.webp (see scripts/pixel/export.mjs).
   const KEEPER = { watch: 2, face: 7, cheer: 13, hang: 15, fly: 19, tube: 21, rock: 37, flame: 38 };
-  const LOST = { splat: 0, lie: 2, cry: 4, walk: 6, hold: 10, lift: 11, point: 12, notice: 14, shard: 15, tripod: 22, tubeFront: 23, tubeBack: 24, rage: 25, march: 27, kick: 29, hop: 30, peek: 31, saucer: 32, pilot: 34 };
+  const LOST = { splat: 0, lie: 2, cry: 4, walk: 6, hold: 10, lift: 11, point: 12, notice: 14, shard: 15, tripod: 22, tubeFront: 23, tubeBack: 24, rage: 25, march: 27, kick: 29, hop: 30, peek: 31, saucer: 32, pilot: 34, phone: 36, tea: 38, leg: 40, paw: 41, pointer: 42, bug: 43, duck: 45, cloud: 46 };
   const [WIDTH, HEIGHT, MIDDLE] = [64, 48, 30];
   const FIRE = ["#fff0c0", "#ffcb6b", "#ff8a70"];
   const SMOKE = ["#d9deee", "#aab4d6", "#7480ad"];
@@ -18,21 +18,39 @@ window.lostScene = (() => {
   const SHARDS = [[-21, 3, -27, -3], [-10, 6, -15, -4], [-2, 14, -5, -4], [3, 4, 5, -9], [13, 8, 14, -5], [22, 3, 26, -3], [9, 14, 1, -15]];
   // From dark to light: the moon, a red planet and an ice planet.
   const GROUNDS = [STONE, ["#3a1420", "#5c2430", "#8a3d3a", "#b5604a", "#d98a62"], ["#12304a", "#1f4f73", "#3a7fa6", "#6fb3cf", "#b5e0ee"]];
-  // What it says, and when. Every film picks one line from each list.
+  // What it says, and when. Every film picks one line from each list. The visitor says the lines that start with ">".
   const DISASTERS = {
     meteor: [[0.4, "Such a quiet night.", "One star, two stars, three stars.", "I love my job."], [CUE.notice, "Is that star getting bigger?", "Stars don't move. Do they?", "That one is new."], [CUE.panic, "Oh no. Oh no!", "Not my rock!", "Duck!"]],
     saucer: [[0.4, "Nobody ever visits me.", "It's a bit lonely up here."], [CUE.notice, "A visitor!", "Is that my pizza?", "Hello? Who is that?"], [CUE.panic, "Slow down. Slow down!", "Brakes! Use the brakes!"]],
     hole: [[0.4, "What a lovely dark sky.", "Time for a cup of tea."], [CUE.notice, "Who turned off that star?", "Why is it so dark there?"], [CUE.panic, "It's pulling me in!", "Hold on, telescope!"]],
+    bug: [[0.4, "No bugs tonight. Perfect.", "All systems are fine."], [CUE.notice, "What is buzzing?", "I think there is a bug."], [CUE.panic, "Stop eating my rock!", "Shoo! Shoo!", "That's my floor!"]],
+    pointer: [[0.4, "My rock. My safe little file.", "I should make a backup."], [CUE.notice, "Is that a mouse?", "Who is moving that arrow?"], [CUE.panic, "> Delete this rock?", "> Move to trash?"], [CUE.panic + 0.55, "No! Cancel!", "Don't click!"]],
+    cat: [[0.4, "It feels like someone is watching.", "Did something purr?"], [CUE.notice, "Why does the sky have eyes?", "Those stars just blinked."], [CUE.panic, "No. Bad cat. Bad cat!", "Don't push it. Don't!"]],
+    duck: [[0.4, "Bath time was nice.", "What a calm evening."], [CUE.notice, "What is that yellow star?", "Is the sun coming back?"], [CUE.panic, "Duck! A real duck!", "Duck!"]],
+    storm: [[0.4, "No rain in space. I love it.", "The weather is always good here."], [CUE.notice, "A cloud? In space?", "That isn't possible."], [CUE.panic, "My telescope is made of metal!", "Not the telescope!"]],
+  };
+  // What the visitor says after the crash.
+  const REPLIES = {
+    saucer: ["> Sorry! I'm still learning.", "> Oops. Wrong planet.", "> Where is the brake?"],
+    bug: ["> I'm not a bug. I'm a feature!", "> Burp. Tasty rock.", "> Works on my machine."],
+    pointer: ["> Oops. Wrong file.", "> Is there an undo button?", "> It isn't in the trash."],
+    cat: ["> Meow.", "> Purr. Again?", "> It was too close to the edge."],
+    duck: ["> Quack.", "> Squeak!", "> Did somebody call me?"],
+    storm: ["> Sorry. Bad mood today.", "> Boom. That was me.", "> Do you like rain?"],
   };
   const MOODS = {
     cry: [[CUE.sit, "My telescope!", "It was a birthday present!"], [CUE.sit + 1.8, "And my rock.", "I just cleaned that rock."], [CUE.walk, "Maybe I can fix it.", "Don't cry. Fix it."], [CUE.kneel, "This goes here.", "Easy. Like a puzzle."], [CUE.kneel + 1.9, "Or not.", "I need glue."]],
     angry: [[CUE.sit, "That's it. I'm angry!", "Who did this?!"], [CUE.sit + 1.8, "I will write a letter!", "Not on a Monday!"], [CUE.walk, "Out of my way.", "Silly rock."], [CUE.kneel, "Take that!"], [CUE.kneel + 0.9, "My foot! My foot!", "Bad idea. Bad idea!"]],
     search: [[CUE.sit, "Where is my telescope?", "Did you see my telescope?"], [CUE.sit + 1.8, "Not here.", "Not under me."], [CUE.walk, "There it is!", "Found it!"], [CUE.kneel + 0.4, "I can see...", "Let me look..."], [CUE.kneel + 1.6, "Nothing. It's broken.", "My own thumb."]],
+    phone: [[CUE.sit, "Hello? Is this support?", "Hi. I have a small problem."], [CUE.sit + 1.8, "My rock broke. Yes, all of it.", "Error 404. My house."], [CUE.walk, "Restart it? It's a rock!", "No, I can't turn it off and on."], [CUE.kneel, "Yes, I can hold.", "I am number 9,000 in the line?"], [CUE.kneel + 1, "La la la, la la...", "This music is terrible."], [CUE.kneel + 2, "They hung up!", "Hello? Hello?!"]],
+    fine: [[CUE.sit, "It's fine. Everything is fine.", "Good. Time for tea."], [CUE.sit + 1.8, "I like it better this way.", "Who needs a rock?"], [CUE.walk, "Let me sit over there.", "Look, a lovely ruin."], [CUE.kneel, "Ahh. So peaceful.", "Nothing can go wrong now."], [CUE.kneel + 1.4, "Okay. It's not fine.", "Of course."]],
   };
-  const ALWAYS = [[CUE.hit, ""], [CUE.ground + 0.3, "Ouch.", "Is your screen okay?", "I saw stars. Real ones."], [CUE.stand, "My tools are at home.", "I need my toolbox.", "New plan: go home."], [CUE.fly, ""]];
-  const PILOT = ["Sorry! I'm still learning.", "Oops. Wrong planet.", "Where is the brake?"];
-  const AT_HOME = ["Come on, let's go home!", "Press the button above me.", "I need my tools.", "Up here! This button!", "Home is one click away.", "My arm is getting tired.", "This page is gone. Your lessons are fine."];
-  const POKES = [[CUE.ground, "Ow! Don't poke me.", "Five more minutes."], [CUE.sit, "Hey!", "Not now, please."], [CUE.walk, "I'm busy.", "Do you have any glue?"], [CUE.home, "Wheee!", "Again! Again!", "That tickles!"]];
+  const ALWAYS = [[CUE.hit, ""], [CUE.ground + 0.3, "Ouch.", "Is your screen okay?", "I saw stars. Real ones.", "I liked that rock.", "Did you see that?!", "Who put a window there?"], [CUE.stand, "My tools are at home.", "I need my toolbox.", "New plan: go home.", "I need help. And snacks."], [CUE.fly, ""]];
+  const AT_HOME = ["Come on, let's go home!", "Press the button above me.", "I need my tools.", "Up here! This button!", "Home is one click away.", "My arm is getting tired.", "This page is gone. Your lessons are fine.", "I can wait. I have fuel for a week.", "My insurance won't believe this.", "Is this how you spell 404?", "Your next lesson misses you.", "Look, no hands!"];
+  const POKES = [[CUE.ground, "Ow! Don't poke me.", "Five more minutes.", "I'm resting."], [CUE.sit, "Hey!", "Not now, please.", "One moment!"], [CUE.walk, "I'm busy.", "Do you have any glue?", "Careful, sharp rocks."], [CUE.home, "Wheee!", "Again! Again!", "That tickles!", "Do a barrel roll!"]];
+
+  const FILMS = Object.keys(DISASTERS).length * Object.keys(MOODS).length;
+  const FIERY = ["meteor", "saucer", "hole", "pointer", "storm"]; // the others make dust instead of fire
 
   const clamp = (v, low = 0, high = 1) => Math.min(high, Math.max(low, v));
   const mix = (a, b, u) => a + (b - a) * u;
@@ -56,24 +74,26 @@ window.lostScene = (() => {
     const [keeper, lost] = ["keeper.webp", "lost.webp"].map((name) => Object.assign(new Image(), { src: FOLDER + name, onload: () => draw(0) }));
     let px = 3, W = 0, H = 0, view = 0, top = 0, floor = 0, rock, wreck, land, goal, big = 5;
     let time = 0, last = 0, bits = [], poked = -9, pokeWords = "", said = null, shakeX = 0, shakeY = 0;
-    let show = 0, disaster, mood, planet, lines, homeLines, centre;
+    let cloud = [0, 0];
+    let show = 0, disaster, mood, planet, lines, homeLines, centre, talker = [0, 0];
 
-    /** Chooses the film: number 0 to 8. */
+    /** Chooses the film by its number. Neighbours never share their disaster or their mood. */
     function choose(n) {
-      show = n % 9;
-      const round = Math.floor(show / 3);
-      disaster = Object.keys(DISASTERS)[show % 3];
-      mood = Object.keys(MOODS)[(show + round) % 3];
+      const [disasters, moods] = [Object.keys(DISASTERS), Object.keys(MOODS)];
+      show = n % FILMS;
+      const round = Math.floor(show / disasters.length);
+      disaster = disasters[show % disasters.length];
+      mood = moods[(show + round) % moods.length];
       planet = GROUNDS[(show * 2 + round) % 3];
       lines = [...DISASTERS[disaster], ...ALWAYS, ...MOODS[mood]].map(([at, ...words]) => [at, pick(words)]);
-      if (disaster === "saucer") Object.assign(lines.find(([at]) => at === CUE.sit + 1.8), { 1: pick(PILOT), 2: "pilot" });
+      if (REPLIES[disaster]) lines.find(([at]) => at === CUE.sit + 1.8)[1] = pick(REPLIES[disaster]);
       lines.sort((a, b) => a[0] - b[0]);
       homeLines = AT_HOME.slice(1).sort(() => Math.random() - 0.5);
       homeLines.unshift(AT_HOME[0]);
     }
     function next() {
       let n = 0;
-      try { n = Number(localStorage.getItem("cms_film")) || 0; localStorage.setItem("cms_film", (n + 1) % 9); } catch { n = Math.floor(Math.random() * 9); } // storage is blocked
+      try { n = Number(localStorage.getItem("cms_film")) || 0; localStorage.setItem("cms_film", (n + 1) % FILMS); } catch { n = Math.floor(Math.random() * FILMS); } // storage is blocked
       choose(n);
     }
     next();
@@ -118,6 +138,7 @@ window.lostScene = (() => {
     function danger(t) {
       const k = part(t, CUE.meteor, CUE.hit);
       if (disaster === "hole") return hole(t, k);
+      if (VISITORS[disaster]) return VISITORS[disaster](t);
       if (!k || t >= CUE.hit) return;
       if (disaster === "saucer") {
         const u = k ** 2.4, wild = part(t, CUE.panic, CUE.hit);
@@ -141,6 +162,80 @@ window.lostScene = (() => {
       disc(x + r * 0.12, y - r * 0.12, r * 0.84, STONE[2]);
       for (const [a, b, c] of [[-0.35, 0.1, 0.24], [0.3, 0.35, 0.17], [0.1, -0.45, 0.2]]) disc(x + a * r, y + b * r, r * c, STONE[1]);
     }
+
+    const swing = (t, speed, size) => (calm.matches ? 0 : Math.sin(t * speed) * size);
+    /** These stay after the crash. Each one draws itself, and sets where its words belong. */
+    const VISITORS = {
+      bug(t) {
+        const k = part(t, CUE.meteor, CUE.panic), u = k ** 1.8, eats = t > CUE.panic && t < CUE.hit;
+        const from = [W * 0.95, top * 0.8], bite = [rock[0] + 37, rock[1] - 6], rest = [Math.min(W - 24, wreck + 56), floor - 13];
+        let [x, y] = [mix(from[0], bite[0], u) + swing(t, 7, 9 * (1 - u)), mix(from[1], bite[1], u) + swing(t, 9, 7 * (1 - u))];
+        if (eats) x -= 9 * part(t, CUE.panic, CUE.hit) + swing(t, 26, 1.5);
+        if (t >= CUE.hit) { const v = part(t, CUE.hit, CUE.hit + 0.6); [x, y] = [mix(x, rest[0], v), mix(y, rest[1], v * v) - 60 * v * (1 - v)]; }
+        if (k) tile(lost, LOST.bug + Math.floor(t * (eats || k < 1 ? 14 : 2)) % 2, 24, x, y, { scale: 0.15 + 0.95 * u });
+        talker = [x - 14, y - 13];
+      },
+      pointer(t) {
+        const k = part(t, CUE.meteor, CUE.panic), u = smooth(k ** 1.6);
+        const click = t > CUE.hit - 0.14 && t < CUE.hit + 0.1 ? 0.8 : 1, gone = part(t, CUE.fly, CUE.home);
+        const v = smooth(part(t, CUE.hit + 0.3, CUE.sit));
+        let [x, y] = [mix(W * 0.9, rock[0] + 8, u) + swing(t, 3, 14 * (1 - u)), mix(H * 0.08, rock[1] - 4, u)];
+        [x, y] = [mix(x, wreck + 14, v) + swing(t, 1.7, 3 * v) + gone * W * 0.5, mix(y, floor - 48, v) + swing(t, 2.3, 2 * v) - gone * H];
+        if (t > CUE.panic + 0.1 && t < CUE.hit) { // the dotted frame around the rock
+          const [x0, y0, w, h] = [rock[0] - 34, rock[1] - 38, 70, 62], step = Math.floor(t * 14);
+          const frame = (i, a, b) => { if ((i + step) % 6 < 3) dot(a, b, 1, "#ffcb6b"); };
+          for (let i = 0; i <= w; i++) { frame(i, x0 + i, y0); frame(-i + 600, x0 + i, y0 + h); }
+          for (let i = 0; i <= h; i++) { frame(-i + 600, x0, y0 + i); frame(i, x0 + w, y0 + i); }
+        }
+        if (k) tile(lost, LOST.pointer, 2, x, y, { scale: (0.2 + 0.9 * u) * click });
+        talker = [x + 8, y - 5];
+      },
+      cat(t) {
+        // Its eyes open in the sky, and follow what happens.
+        const [ex, ey] = [W * (W > 300 ? 0.84 : 0.8), top + (W > 300 ? 16 : 22)], open = part(t, CUE.notice - 0.7, CUE.notice - 0.2) * (calm.matches || t % 3.3 > 0.15 ? 1 : 0.1);
+        const look = t < CUE.hit ? -2 : t < CUE.sit ? 0 : -1;
+        if (open) for (const s of [-1, 1]) {
+          ctx.fillStyle = "#ffcb6b";
+          for (let i = -7; i <= 7; i++) { const half = Math.round(Math.sqrt(1 - (i / 7.5) ** 2) * 6 * open); ctx.fillRect(Math.round(ex + s * 12 + i), Math.round(ey - half), 1, half * 2 + 1); }
+          ctx.fillStyle = "#141a3c";
+          const slit = Math.round(5 * open);
+          ctx.fillRect(Math.round(ex + s * 12 + look) - 1, Math.round(ey - slit), t > CUE.panic && t < CUE.sit ? 5 : 2, slit * 2 + 1);
+        }
+        talker = [ex, ey + 30]; // its words fit under the eyes
+        const down = smooth(part(t, CUE.panic, CUE.panic + 0.35)) * (1 - smooth(part(t, CUE.hit + 0.25, CUE.hit + 0.9)));
+        if (!down) return;
+        const pat = Math.sin(part(t, CUE.panic + 0.4, CUE.panic + 0.65) * Math.PI) * 12, swipe = part(t, CUE.hit - 0.12, CUE.hit + 0.15);
+        const [x, y] = [rock[0] - 50 + pat + 110 * smooth(swipe), mix(-30, rock[1] - 12, down)];
+        for (let up = y - 48; up > -48; up -= 48) tile(lost, LOST.leg, 24, x, up);
+        tile(lost, LOST.paw, 24, x, y);
+      },
+      duck(t) {
+        const k = part(t, CUE.meteor, CUE.hit), rest = Math.min(W - 26, wreck + 66);
+        if (!k) return;
+        if (t < CUE.hit) return tile(lost, LOST.duck, 24, mix(W * 0.7, rock[0] + 4, k ** 2), mix(-10, rock[1] - 22, k ** 2.4), { scale: 0.1 + 1.2 * k ** 2.2, turn: swing(t, 5, 0.25) });
+        const s = t - CUE.hit, jump = Math.abs(Math.cos(s * 4.2)) * 70 * Math.exp(-s * 1.1); // it jumps like a ball
+        const x = mix(rock[0], rest, part(s, 0, 1.6)), y = floor - 17 - (s < 4 ? jump : 0);
+        tile(lost, LOST.duck, 24, x, Math.min(y, floor - 17), { turn: s < 4 ? swing(t, 6, 0.3 * Math.exp(-s)) : 0, scale: 1 });
+        talker = [x + 6, floor - 38];
+      },
+      storm(t) {
+        const u = smooth(part(t, CUE.meteor, CUE.panic)), sky = Math.max(top + 12, rock[1] - 62), v = smooth(part(t, CUE.drop, CUE.sit + 0.3)), gone = part(t, CUE.stand, CUE.home);
+        const x = mix(mix(-40, rock[0] + 34, u), t < CUE.drop ? 0 : actor(Math.min(t, CUE.stand - 0.01)).x + 2, v) + gone ** 2 * W, y = mix(sky, floor - 76, v) + swing(t, 1.6, 2);
+        const bolt = (x2, y2, seed) => { // a zigzag
+          let [a, b] = [x, y + 9];
+          for (let i = 1; i <= 6; i++) {
+            const [c, d] = [mix(x, x2, i / 6) + (i < 6 ? (noise(seed + i) - 0.5) * 16 : 0), mix(y + 9, y2, i / 6)];
+            for (const w of [-1, 0, 1]) line(a + w, b, c + w, d, w ? "#ffcb6b" : "#fffdf6");
+            [a, b] = [c, d];
+          }
+        };
+        if (t > CUE.panic + 0.3 && t < CUE.panic + 0.42) bolt(x + 40, y + 46, 5); // a warning
+        if (t > CUE.hit - 0.1 && t < CUE.hit + 0.16) bolt(rock[0] + 28, rock[1] - 28, 9);
+        if (gone < 1) tile(lost, LOST.cloud, 24, x, y, { scale: 0.45 + 0.6 * u });
+        talker = [x, y - 14];
+        cloud = [x, y];
+      },
+    };
 
     /** The black hole eats the rock, chokes on it and spits everything out. */
     function hole(t, k) {
@@ -198,6 +293,7 @@ window.lostScene = (() => {
       } else if (disaster === "saucer") {
         const up = smooth(part(t, CUE.sit + 1.2, CUE.sit + 1.7)); // the pilot looks out
         if (up) tile(lost, LOST.pilot + (calm.matches ? 0 : Math.floor(t * 4) % 2), 24, wreck + 8, floor - 5 - 13 * up);
+        talker = [wreck + 8, floor - 34];
         tile(lost, LOST.saucer + (t > CUE.sit ? 1 : 0), 24, mx, my - 2, { turn: -0.28 * part(t, CUE.hit, CUE.hit + 0.5) });
       }
       const things = [
@@ -212,6 +308,11 @@ window.lostScene = (() => {
         if (i === 2 && mood === "search" && s > 0.35) { // it looks through the front of its telescope
           const off = part(s, 1.7, 2.1);
           [px1, py1, turn] = [mix(wreck - 40 + 15, wreck - 12, off), mix(floor - 19, floor - 3, off * off), off * 3.2];
+        }
+        if (i === 8 && mood === "fine") { // the last piece comes down late, on its head
+          if (s < 0.9) return;
+          const down = part(s, 0.9, 1.4), off = part(s, 1.4, 1.85);
+          [px1, py1, turn] = [wreck - 40 - 16 * off, mix(mix(-20, floor - 27, down ** 2), floor - 3, off * off) - 40 * off * (1 - off), down * 3 + off * 4];
         }
         if (i === 3 && mood === "angry" && s > 0.5) { // kicked away
           const u = part(s, 0.5, 1.3);
@@ -264,6 +365,15 @@ window.lostScene = (() => {
         if (s < 0.8) return { art: lost, index: s < 0.4 ? LOST.rage : LOST.kick, x: work + 12, y: floor };
         return { art: lost, index: LOST.hop, x: work + 12 - Math.sin(s * 3) * 6, y: floor - Math.abs(Math.sin(s * 9)) * 7 };
       }
+      if (mood === "phone" && t < CUE.stand) {
+        if (t < CUE.walk) return { art: lost, index: LOST.phone, x: land, y: floor };
+        if (s < 0) return { art: lost, index: LOST.phone + 1, x: mix(land, work, part(t, CUE.walk, CUE.kneel)), y: floor - Math.abs(Math.sin(t * 9)) * 2 };
+        return s < 2 ? { art: lost, index: LOST.phone + 1, x: work + Math.sin(s * 2.4) * 9, y: floor - Math.abs(Math.sin(s * 9)) * 2, side: Math.cos(s * 2.4) < 0 ? -1 : 1 } : { art: lost, index: LOST.rage + beat(2, 7), x: work, y: floor };
+      }
+      if (mood === "fine" && t < CUE.stand) {
+        if (t < CUE.walk) return { art: lost, index: LOST.tea + (t % 2 > 1.2), x: land, y: floor };
+        if (s >= 0) return { art: lost, index: s < 1.4 ? LOST.tea + (s > 0.6) : LOST.hop, x: work, y: floor + (s > 1.4 && s < 1.6 ? 2 : 0) };
+      }
       if (mood === "search" && t < CUE.stand) {
         if (t < CUE.walk) return { art: lost, index: LOST.walk + 1, x: land, y: floor, side: Math.floor((t - CUE.sit) * 1.6) % 2 ? 1 : -1 };
         if (s >= 0) return { art: lost, index: s < 0.35 ? LOST.hold : s < 1.7 ? LOST.peek : LOST.walk, x: work, y: floor };
@@ -306,13 +416,18 @@ window.lostScene = (() => {
     /** Sparks, smoke and tears that belong between two moments. */
     function effects(from, t, dt, a) {
       const passes = (cue) => from < cue && t >= cue;
-      if (passes(CUE.hit)) { spray(90, ...centre, FIRE, 150, 1.1, 20); spray(50, ...centre, SMOKE, 80, 1.8, 20); }
+      if (passes(CUE.hit)) { spray(90, ...centre, FIERY.includes(disaster) ? FIRE : planet.slice(2), 150, 1.1, 20); spray(50, ...centre, SMOKE, 80, 1.8, 20); }
       if (passes(CUE.glass)) spray(50, W / 2, view / 2, SMOKE, 190, 0.7);
       if (passes(CUE.ground)) spray(26, land, floor, SMOKE, 45, 0.8, 12);
       if (mood === "angry" && passes(CUE.kneel + 0.5)) spray(16, wreck - 8, floor - 6, SMOKE, 45, 0.6, 10);
       if (mood === "cry" && passes(CUE.kneel + 2.1)) spray(14, wreck - 27, floor, SMOKE, 30, 0.7, 10);
       const often = (rate) => Math.random() < rate * dt;
       if (t > CUE.hit && often(t < CUE.walk ? 14 : 5)) spray(1, wreck + 4 + (Math.random() - 0.5) * 16, floor - 12, SMOKE, 5, 2.4, 16);
+      const drop = (x, y, down) => bits.push({ x, y, vx: 0, vy: down, gravity: 130, age: 0, life: 1.4, colours: ["#a9d4ff", "#8dbbff"], size: 1 });
+      if (disaster === "storm" && t > CUE.notice && t < CUE.stand + 0.5 && often(t < CUE.hit ? 14 : 45)) drop(cloud[0] + (Math.random() - 0.5) * 38, cloud[1] + 11, 40);
+      if (disaster === "bug" && t > CUE.panic && t < CUE.hit && often(50)) spray(1, rock[0] + 20, rock[1] + 3, planet.slice(2), 45, 0.6, 10); // crumbs
+      if (mood === "fine" && passes(CUE.kneel + 1.4)) spray(12, a.x, a.y - 28, SMOKE, 45, 0.6, 10);
+      if (mood === "fine" && t >= CUE.sit && t < CUE.kneel + 1.4 && often(5)) spray(1, a.x + 10, a.y - 14, ["#d9deee"], 3, 1, 10); // hot tea
       if (mood === "angry" && t >= CUE.sit && t < CUE.walk && often(16)) spray(1, a.x + 3, a.y - 32, SMOKE, 8, 0.7, 26); // steam
       if (disaster === "hole" && t > CUE.notice && t < CUE.hit && often(30)) {
         const [x, y] = [rock[0] + (Math.random() - 0.5) * 60, rock[1] + Math.random() * 14];
@@ -350,7 +465,7 @@ window.lostScene = (() => {
       world(t);
       danger(t);
       const blast = part(t, CUE.hit, CUE.hit + 0.45);
-      if (blast > 0 && blast < 1) for (const [r, colour] of [[52, FIRE[2]], [40, FIRE[1]], [26, FIRE[0]]]) { ctx.globalAlpha = 1 - blast; disc(...centre, r * Math.sqrt(blast), colour); }
+      if (blast > 0 && blast < 1) for (const [r, colour] of [52, 40, 26].map((r, i) => [r, FIERY.includes(disaster) ? FIRE[2 - i] : SMOKE[2 - i]])) { ctx.globalAlpha = 1 - blast; disc(...centre, r * Math.sqrt(blast), colour); }
       ctx.globalAlpha = 1;
       const front = (a.scale ?? 1) > 1;
       if (front) cracks(t);
@@ -361,7 +476,8 @@ window.lostScene = (() => {
       for (const b of bits) dot(b.x, b.y, b.size, b.colours[Math.floor((b.age / b.life) * b.colours.length)]);
       if (t >= CUE.ground && t < CUE.sit) for (let i = 0; i < 3; i++) dot(land - 5 + Math.cos(t * 5 + i * 2.1) * 9, floor - 18 + Math.sin(t * 5 + i * 2.1) * 3, 2, FIRE[1]);
 
-      const [, words, who] = playing ? [0, pokeWords] : t < CUE.home ? latest(lines, t) : [0, homeLines[Math.floor(idle / 5) % homeLines.length]];
+      const [, spoken] = playing ? [0, pokeWords] : t < CUE.home ? latest(lines, t) : [0, homeLines[Math.floor(idle / 5) % homeLines.length]];
+      const who = spoken.startsWith("> "), words = who ? spoken.slice(2) : spoken;
       const lying = t >= CUE.ground && t < CUE.sit;
       if (words !== said) {
         said = words;
@@ -370,11 +486,12 @@ window.lostScene = (() => {
       }
       const under = t >= CUE.home; // near the button there is only room below it
       bubble.classList.toggle("under", under);
-      const x = lying ? land : a.x, mouth = who ? wreck + 8 : x, half = bubble.offsetWidth / 2 + 10, middle = mouth * px;
-      const left = clamp(middle, half, Math.max(half, root.clientWidth - half));
+      const x = lying ? land : a.x, mouth = who ? talker[0] : x, half = bubble.offsetWidth / 2 + 10, middle = mouth * px;
+      const aside = disaster === "storm" && t < CUE.hit ? half - 14 * px : 0; // the face of the cloud stays visible
+      const left = clamp(middle - aside, half, Math.max(half, root.clientWidth - half));
       bubble.style.left = `${left}px`;
       bubble.style.setProperty("--tail", `${middle - left}px`);
-      bubble.style.top = `${under ? (a.y + 12) * px : Math.max(top * px + 56, (a.y - (lying ? 18 : t < CUE.hit ? 38 : 34)) * px)}px`;
+      bubble.style.top = `${under ? (a.y + 12) * px : Math.max(top * px + 56, who ? talker[1] * px : (a.y - (lying ? 18 : t < CUE.hit ? 38 : 34)) * px)}px`;
       hand.hidden = t < CUE.ground || (t >= CUE.fly && t < CUE.home);
       hand.style.transform = `translate(${Math.round(x * px - hand.offsetWidth / 2)}px, ${Math.round((a.y - 34) * px)}px)`;
     }
@@ -420,6 +537,6 @@ window.lostScene = (() => {
     // On the start page js/keeper.js says thank you.
     root.addEventListener("click", (e) => { if (e.target.closest("a")?.href === home.href) try { sessionStorage.setItem("cms_rescued", "1"); } catch { /* storage is blocked */ } });
     requestAnimationFrame(tick);
-    return { CUE, seek, play: (n) => { choose(n); resize(); seek(0); }, get show() { return show; }, get time() { return time; } };
+    return { CUE, seek, play: (n) => { choose(n); resize(); seek(0); }, films: FILMS, get show() { return show; }, get name() { return `${disaster} ${mood}`; }, get time() { return time; } };
   };
 })();
