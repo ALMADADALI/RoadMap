@@ -29,11 +29,13 @@
   --foundations: #ffcb6b;
   --offensive: #ff8a70;
   --defensive: #8dbbff;
-  --fold-1: #5f86ff;
-  --fold-2: #3355f0;
-  --face-1: #e6eeff;
-  --face-2: #9dbbff;
-  --logo-star: #ffcb6b;
+  --fold-1: #7f9dff;
+  --fold-2: #3f63f2;
+  --fold-3: #2443cf;
+  --face-1: #fff0cc;
+  --face-2: #e8bd6c;
+  --face-3: #b98a3e;
+  --logo-star: #ffdf9e;
   --quick: 150ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -53,11 +55,13 @@
   --foundations: #805300;
   --offensive: #b0311a;
   --defensive: #1b56b8;
-  --fold-1: #2945c2;
-  --fold-2: #172880;
-  --face-1: #6a8cff;
-  --face-2: #3a5fe8;
-  --logo-star: #c77d00;
+  --fold-1: #2f4fd0;
+  --fold-2: #172b86;
+  --fold-3: #0d1a57;
+  --face-1: #d9a950;
+  --face-2: #a8782c;
+  --face-3: #7d5518;
+  --logo-star: #a8782c;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -105,8 +109,10 @@ main:focus, h1:focus { outline: none; }
 .logo-star { fill: var(--logo-star); }
 .fold-1 { stop-color: var(--fold-1); }
 .fold-2 { stop-color: var(--fold-2); }
+.fold-3 { stop-color: var(--fold-3); }
 .face-1 { stop-color: var(--face-1); }
 .face-2 { stop-color: var(--face-2); }
+.face-3 { stop-color: var(--face-3); }
 .top nav { display: flex; }
 .top nav a, .tool { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding-inline: 0.9rem; border-radius: 22px; color: var(--ink); text-decoration: none; transition: background-color var(--quick), transform var(--quick); }
 .top nav a:hover, .tool:hover { background: var(--raised); }
