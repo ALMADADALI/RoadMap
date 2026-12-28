@@ -1,5 +1,5 @@
 /* The film on the "page not found" page: something hits the astronaut's rock and throws it against the screen,
-   and in the end it flies up to the button that leads home. Every visit shows the next of forty mixes of eight
+   and in the end it flies up to the button that leads home. Every visit shows the next of seventy mixes of fourteen
    disasters and five moods, on three planets and with other words. One clock moves everything, so seek() can show any moment.
    Decoration only: the words and links of the page work without it. Copied to site/lost.js by the bundler. */
 window.lostScene = (() => {
@@ -9,7 +9,7 @@ window.lostScene = (() => {
   const CUE = { meteor: 0.6, notice: 2.3, panic: 3.4, hit: 4.4, glass: 4.95, slide: 5.8, drop: 6.5, ground: 7.1, sit: 9, walk: 12.4, kneel: 14, stand: 16.8, fly: 18.6, home: 20.6 };
   // Tiles in keeper.webp (see js/keeper.js) and in lost.webp (see scripts/pixel/export.mjs).
   const KEEPER = { watch: 2, face: 7, cheer: 13, hang: 15, fly: 19, tube: 21, rock: 37, flame: 38 };
-  const LOST = { splat: 0, lie: 2, cry: 4, walk: 6, hold: 10, lift: 11, point: 12, notice: 14, shard: 15, tripod: 22, tubeFront: 23, tubeBack: 24, rage: 25, march: 27, kick: 29, hop: 30, peek: 31, saucer: 32, pilot: 34, phone: 36, tea: 38, leg: 40, paw: 41, pointer: 42, bug: 43, duck: 45, cloud: 46 };
+  const LOST = { splat: 0, lie: 2, cry: 4, walk: 6, hold: 10, lift: 11, point: 12, notice: 14, shard: 15, tripod: 22, tubeFront: 23, tubeBack: 24, rage: 25, march: 27, kick: 29, hop: 30, peek: 31, saucer: 32, pilot: 34, phone: 36, tea: 38, leg: 40, paw: 41, pointer: 42, bug: 43, duck: 45, cloud: 46, whale: 47, scooter: 49, courier: 51, hacker: 52, lock: 53, bait: 54, horse: 55, bot: 56 };
   const [WIDTH, HEIGHT, MIDDLE] = [64, 48, 30];
   const FIRE = ["#fff0c0", "#ffcb6b", "#ff8a70"];
   const SMOKE = ["#d9deee", "#aab4d6", "#7480ad"];
@@ -28,6 +28,21 @@ window.lostScene = (() => {
     cat: [[0.4, "It feels like someone is watching.", "Did something purr?"], [CUE.notice, "Why does the sky have eyes?", "Those stars just blinked."], [CUE.panic, "No. Bad cat. Bad cat!", "Don't push it. Don't!"]],
     duck: [[0.4, "Bath time was nice.", "What a calm evening."], [CUE.notice, "What is that yellow star?", "Is the sun coming back?"], [CUE.panic, "Duck! A real duck!", "Duck!"]],
     storm: [[0.4, "No rain in space. I love it.", "The weather is always good here."], [CUE.notice, "A cloud? In space?", "That isn't possible."], [CUE.panic, "My telescope is made of metal!", "Not the telescope!"]],
+    ransom: [[0.4, "Who needs a lock out here?", "I will make a backup tomorrow."], [CUE.notice, "Who is that in the hood?", "Nice laptop. Wait, it flies?"], [CUE.panic, "> Pay me, or lose your rock!", "> Your rock is locked. Pay up!"], [CUE.panic + 0.6, "I only have cheese!", "Never!"]],
+    whale: [[0.4, "Just me and the stars.", "I hope nobody is hungry."], [CUE.notice, "Aww. A whale!", "Is that whale smiling at me?"], [CUE.panic, "I am not food!", "Close your mouth!"]],
+    phishing: [[0.4, "I never win anything.", "No mail today."], [CUE.notice, "A letter? For me?", "I won a new telescope?"], [CUE.panic, "> Click here! Quick! Quick!", "> Only two seconds left!"], [CUE.panic + 0.6, "This smells like fish.", "Hm. Who sent this?"]],
+    pizza: [[0.4, "I ordered a pizza an hour ago.", "I'm so hungry."], [CUE.notice, "My pizza is coming!", "Finally! Dinner!"], [CUE.panic, "Too fast. Too fast!", "Park it. Don't throw it!"]],
+    trojan: [[0.4, "Is it my birthday?", "I like presents."], [CUE.notice, "A wooden horse? How nice!", "A gift! Who sent it?"], [CUE.panic, "Why does it have red eyes?", "Something is moving in there!"]],
+    ddos: [[0.4, "I would love a visitor.", "So few visitors today."], [CUE.notice, "Oh, hello little robot!", "Two visitors! Three!"], [CUE.panic, "Too many! One at a time!", "The rock can't hold you all!"]],
+  };
+  // After a security story it says what to learn from it.
+  const TIPS = {
+    ransom: ["Keep a backup that is not connected. It beats ransomware.", "A tested backup is better than paying a ransom."],
+    phishing: ["Does a message rush you? Stop, and check who sent it.", "Don't use the link in a strange mail. Open the real site yourself."],
+    trojan: ["Only install programs from people you trust.", "A free gift can hide a Trojan. Check the source first."],
+    ddos: ["Too many requests can stop a website. That is a DDoS attack.", "In a DDoS attack, many machines ask at the same time."],
+    bug: ["Every program has bugs. Updates fix many of them.", "Some bugs open a door for attackers. Install your updates."],
+    pointer: ["Make backups. Everybody clicks the wrong thing one day."],
   };
   // What the visitor says after the crash.
   const REPLIES = {
@@ -37,6 +52,12 @@ window.lostScene = (() => {
     cat: ["> Meow.", "> Purr. Again?", "> It was too close to the edge."],
     duck: ["> Quack.", "> Squeak!", "> Did somebody call me?"],
     storm: ["> Sorry. Bad mood today.", "> Boom. That was me.", "> Do you like rain?"],
+    ransom: ["> You have a backup? Oh no.", "> Please pay. I have rent.", "> I forgot the key."],
+    whale: ["> Achoo! Sorry.", "> You taste like metal.", "> I'm allergic to rocks."],
+    phishing: ["> Too small. I'll throw it back.", "> No bite today.", "> You read the address? Unfair!"],
+    pizza: ["> That's twelve coins, please.", "> It's still warm!", "> Is this number 404?"],
+    trojan: ["> Thanks for letting us in!", "> Surprise!", "> Nobody checks the horse."],
+    ddos: ["> We only wanted to say hello.", "> Hello! Hello! Hello!", "> Is this the queue?"],
   };
   const MOODS = {
     cry: [[CUE.sit, "My telescope!", "It was a birthday present!"], [CUE.sit + 1.8, "And my rock.", "I just cleaned that rock."], [CUE.walk, "Maybe I can fix it.", "Don't cry. Fix it."], [CUE.kneel, "This goes here.", "Easy. Like a puzzle."], [CUE.kneel + 1.9, "Or not.", "I need glue."]],
@@ -50,7 +71,7 @@ window.lostScene = (() => {
   const POKES = [[CUE.ground, "Ow! Don't poke me.", "Five more minutes.", "I'm resting."], [CUE.sit, "Hey!", "Not now, please.", "One moment!"], [CUE.walk, "I'm busy.", "Do you have any glue?", "Careful, sharp rocks."], [CUE.home, "Wheee!", "Again! Again!", "That tickles!", "Do a barrel roll!"]];
 
   const FILMS = Object.keys(DISASTERS).length * Object.keys(MOODS).length;
-  const FIERY = ["meteor", "saucer", "hole", "pointer", "storm"]; // the others make dust instead of fire
+  const FIERY = ["meteor", "saucer", "hole", "pointer", "storm", "ransom", "pizza", "trojan"]; // the others make dust instead of fire
 
   const clamp = (v, low = 0, high = 1) => Math.min(high, Math.max(low, v));
   const mix = (a, b, u) => a + (b - a) * u;
@@ -83,13 +104,13 @@ window.lostScene = (() => {
       show = n % FILMS;
       const round = Math.floor(show / disasters.length);
       disaster = disasters[show % disasters.length];
-      mood = moods[(show + round) % moods.length];
+      mood = moods[((show % disasters.length) + round) % moods.length];
       planet = GROUNDS[(show * 2 + round) % 3];
       lines = [...DISASTERS[disaster], ...ALWAYS, ...MOODS[mood]].map(([at, ...words]) => [at, pick(words)]);
       if (REPLIES[disaster]) lines.find(([at]) => at === CUE.sit + 1.8)[1] = pick(REPLIES[disaster]);
       lines.sort((a, b) => a[0] - b[0]);
       homeLines = AT_HOME.slice(1).sort(() => Math.random() - 0.5);
-      homeLines.unshift(AT_HOME[0]);
+      homeLines.unshift(AT_HOME[0], ...(TIPS[disaster] ? [pick(TIPS[disaster])] : []));
     }
     function next() {
       let n = 0;
@@ -164,8 +185,18 @@ window.lostScene = (() => {
     }
 
     const swing = (t, speed, size) => (calm.matches ? 0 : Math.sin(t * speed) * size);
+    /** Little robots that run around on the ground after the crash. */
+    function bots(t, n) {
+      const spread = Math.min(W * 0.3, 90);
+      for (let i = 0; i < n; i++) {
+        const [x, y] = toss(t, rock, [wreck + 20 + (noise(i + 3) - 0.35) * spread, floor - 6], 0.6 + noise(i) * 0.5, 30 + noise(i + 9) * 50, 0);
+        const run = t > CUE.ground ? swing(t + i * 3, 0.9 + noise(i) * 0.8, 14) : 0;
+        tile(lost, LOST.bot + (calm.matches ? 0 : Math.floor(t * 9 + i) % 2), 24, clamp(x + run, 8, W - 8), y, { scale: 0.85 });
+        if (!i) talker = [clamp(x + run, 8, W - 8), floor - 20];
+      }
+    }
     /** These stay after the crash. Each one draws itself, and sets where its words belong. */
-    const VISITORS = {
+    const VISITORS = { // each one draws after the rock and before the astronaut
       bug(t) {
         const k = part(t, CUE.meteor, CUE.panic), u = k ** 1.8, eats = t > CUE.panic && t < CUE.hit;
         const from = [W * 0.95, top * 0.8], bite = [rock[0] + 37, rock[1] - 6], rest = [Math.min(W - 24, wreck + 56), floor - 13];
@@ -235,6 +266,60 @@ window.lostScene = (() => {
         talker = [x, y - 14];
         cloud = [x, y];
       },
+      whale(t) {
+        const u = smooth(part(t, CUE.meteor, CUE.panic) ** 1.5), v = smooth(part(t, CUE.hit + 0.3, CUE.sit)), gone = part(t, CUE.stand, CUE.home) ** 2;
+        const size = 0.25 + 1.35 * u - 0.5 * v, sneeze = t > CUE.hit ? 12 * Math.exp(-(t - CUE.hit) * 5) : 0;
+        const breath = t < CUE.hit ? 6 * part(t, CUE.hit - 0.25, CUE.hit) : 0; // ah... ah... achoo!
+        const x = mix(mix(W * 1.05, centre[0] + 34, u), Math.min(W - 34, W * 0.78), v) + sneeze + breath + gone * W * 0.5;
+        const y = mix(mix(top * 0.7, centre[1] - 4, u), top + 34, v) + swing(t, 1.8, 3);
+        tile(lost, LOST.whale + ((t > CUE.notice + 0.6 && t < CUE.hit + 0.5) ? 1 : 0), 24, x, y, { scale: size, turn: breath * 0.02 });
+        talker = [x - 14, y - 18];
+      },
+      pizza(t) {
+        const k = part(t, CUE.meteor, CUE.hit), u = k ** 2.2;
+        if (!k) return;
+        if (t < CUE.hit) return tile(lost, LOST.scooter, 24, mix(-20, rock[0] - 8, u) + swing(t, 4, 10 * (1 - u)), mix(top * 0.6, rock[1] - 12, u) + swing(t, 6, 8 * (1 - u)), { scale: 0.2 + 1.1 * k ** 2, turn: 0.15 + swing(t, 15, 0.2 * k) });
+        const v = part(t, CUE.hit, CUE.hit + 0.6), up = part(t, CUE.sit, CUE.sit + 0.5), x = Math.min(W - 16, wreck + 58);
+        tile(lost, LOST.scooter + (up ? 1 : 0), 24, mix(rock[0], wreck + 6, v), mix(rock[1], floor - 9, v * v), { turn: 3.5 * v });
+        if (up) tile(lost, LOST.courier, 40, x, floor - (calm.matches ? 0 : Math.abs(Math.sin(t * 6)) * 3 * (1 - part(t, CUE.sit + 3, CUE.sit + 4))) + 12 * (1 - up));
+        talker = [x, floor - 32];
+      },
+      ransom(t) {
+        const u = smooth(part(t, CUE.meteor, CUE.panic) ** 1.6), v = smooth(part(t, CUE.hit + 0.2, CUE.sit)), gone = part(t, CUE.fly, CUE.home) ** 2;
+        const x = mix(mix(W * 1.03, rock[0] + 62, u), Math.min(W - 22, wreck + 56), v) + gone * W * 0.6, y = mix(mix(top * 0.6, rock[1] - 14, u), floor - 34, v) + swing(t, 2.4, 3) - gone * H * 0.4;
+        tile(lost, LOST.hacker, 24, x, y, { scale: 0.2 + 0.9 * u });
+        const shut = part(t, CUE.panic, CUE.panic + 0.22);
+        if (shut && t < CUE.hit) { // chains and a lock around the rock
+          for (let i = -24; i <= 24; i++) if (Math.abs(i) < 24 * shut) for (const s of [-1, 1]) dot(rock[0] + i, rock[1] + 8 + s * i * 0.25, 1 + (i % 3 === 0), i % 3 ? "#aab4d6" : "#7480ad");
+          tile(lost, LOST.lock, 24, rock[0], rock[1] + 4, { scale: 0.8 + 2 * (1 - shut) });
+        }
+        if (t >= CUE.hit) { const [lx, ly, turn] = toss(t, rock, [wreck - 2, floor - 10], 0.7, 46, Math.PI * 2 + 0.3); tile(lost, LOST.lock, 24, lx, ly, { turn, scale: 0.8 }); }
+        talker = [x, y - 22];
+      },
+      phishing(t) {
+        const u = smooth(part(t, CUE.meteor, CUE.panic)), pull = part(t, CUE.hit - 0.12, CUE.hit + 0.4), v = smooth(part(t, CUE.drop, CUE.sit)), gone = part(t, CUE.fly, CUE.home) ** 2;
+        const x = mix(rock[0] + 44, Math.min(W - 24, wreck + 34), v) + swing(t, 1.8, 4), y = mix(mix(-30, rock[1] - 16, u) - pull * H * 0.8, floor - 62, v) - gone * H;
+        for (let i = -9; i < y - 14; i += 1) if (i % 2) dot(x + 4, i, 1, "#aab4d6");
+        tile(lost, LOST.bait, 24, x, y, { turn: swing(t, 2.2, 0.12) });
+        talker = [x, y - 16];
+      },
+      trojan(t) {
+        const u = smooth(part(t, CUE.meteor, CUE.panic) ** 1.3), shake = t > CUE.panic ? swing(t, 40, 1.5) : 0;
+        if (t < CUE.hit) return void tile(lost, LOST.horse, 24, mix(-20, rock[0] + 26, u) + shake, mix(top * 0.6, rock[1] - 19, u) + swing(t, 5, 4 * (1 - u)), { scale: 0.2 + 0.8 * u, turn: swing(t, 4, 0.15 * (1 - u)) });
+        const [x, y, turn] = toss(t, rock, [wreck + 6, floor - 12], 0.7, 40, Math.PI * 2 - 0.5);
+        tile(lost, LOST.horse, 24, x, y, { turn });
+        bots(t, 5);
+      },
+      ddos(t) {
+        const all = 34, come = part(t, CUE.meteor + 0.6, CUE.hit - 0.1);
+        if (t < CUE.hit) for (let i = 0; i < all; i++) {
+          const start = (i / all) ** 0.55, u = smooth(clamp((come - start * 0.8) / 0.2)); // first one, then all of them
+          if (!u) continue;
+          const row = Math.floor(i / 9), x = rock[0] - 30 + (i % 9) * 7.5 + (row % 2) * 3, y = rock[1] - 5 - row * 8;
+          tile(lost, LOST.bot + Math.floor(t * 8 + i) % 2, 24, mix(i % 2 ? -12 : W + 12, x, u), mix(noise(i) * H * 0.7, y, u) - Math.abs(swing(t + i, 9, 2)), { scale: 0.75 });
+        }
+        else bots(t, 11);
+      },
     };
 
     /** The black hole eats the rock, chokes on it and spits everything out. */
@@ -251,7 +336,7 @@ window.lostScene = (() => {
       disc(x, y, r, "#000000");
     }
     /** How far something is on its way into the black hole. */
-    const pulled = (t) => (disaster === "hole" ? part(t, CUE.panic + 0.35, CUE.hit) ** 3 : 0);
+    const pulled = (t) => (disaster === "hole" || disaster === "whale" ? part(t, CUE.panic + 0.35, CUE.hit) ** 3 : 0);
 
     function world(t) {
       const STONE = planet;
@@ -303,7 +388,7 @@ window.lostScene = (() => {
         ...SHARDS.map(([sx, sy, ex, ey], i) => [LOST.shard + i, [x + sx, y + sy], [wreck + ex, floor + ey], 0.75 + i * 0.07, 18 + i * 6, (i % 2 ? 1 : -1) * (Math.PI * 2 + 0.3 * i)]),
       ];
       things.forEach(([index, from, to, ...how], i) => {
-        let [px1, py1, turn] = toss(t, disaster === "hole" ? centre : from, to, ...how);
+        let [px1, py1, turn] = toss(t, disaster === "hole" || disaster === "whale" ? centre : from, to, ...how);
         const s = t - CUE.kneel;
         if (i === 2 && mood === "search" && s > 0.35) { // it looks through the front of its telescope
           const off = part(s, 1.7, 2.1);
@@ -339,7 +424,7 @@ window.lostScene = (() => {
         if (t < CUE.notice) return { art: keeper, index: KEEPER.watch + beat(2, 1), x: rock[0], y: rock[1] + drift };
         if (t < CUE.panic) return { art: lost, index: LOST.notice, x: rock[0], y: rock[1] + drift };
         const u = pulled(t);
-        return { art: keeper, index: KEEPER.hang + beat(4, 10), x: mix(rock[0] + Math.sin(t * 9) * 5, centre[0], u), y: mix(rock[1] - Math.abs(Math.sin(t * 13)) * 4, centre[1] + 6, u), turn: u * 5, pivot: 20 * u };
+        return { art: keeper, index: KEEPER.hang + beat(4, 10), x: mix(rock[0] + Math.sin(t * 9) * 5, centre[0], u), y: mix(rock[1] - Math.abs(Math.sin(t * 13)) * 4, centre[1] + 6, u), turn: u * 5, pivot: 20 * u, scale: disaster === "whale" ? 1 - 0.8 * u : 1 };
       }
       if (t < CUE.glass) {
         const u = part(t, CUE.hit, CUE.glass);
@@ -487,7 +572,7 @@ window.lostScene = (() => {
       const under = t >= CUE.home; // near the button there is only room below it
       bubble.classList.toggle("under", under);
       const x = lying ? land : a.x, mouth = who ? talker[0] : x, half = bubble.offsetWidth / 2 + 10, middle = mouth * px;
-      const aside = disaster === "storm" && t < CUE.hit ? half - 14 * px : 0; // the face of the cloud stays visible
+      const aside = ["storm", "phishing"].includes(disaster) && t < CUE.hit && !who ? half - 14 * px : 0; // the cloud and the letter stay visible
       const left = clamp(middle - aside, half, Math.max(half, root.clientWidth - half));
       bubble.style.left = `${left}px`;
       bubble.style.setProperty("--tail", `${middle - left}px`);
@@ -514,7 +599,7 @@ window.lostScene = (() => {
       rock = [Math.round(W / 2), Math.round(Math.min(floor - 26, top + (floor - top) * 0.62))];
       wreck = Math.round(W / 2 + spread * 0.75);
       land = Math.round(W / 2 - spread);
-      centre = disaster === "hole" ? [rock[0] + 34, rock[1] - 26] : rock;
+      centre = disaster === "hole" ? [rock[0] + 34, rock[1] - 26] : disaster === "whale" ? [rock[0] + 30, rock[1] - 6] : rock;
       goal = [(link.left + link.width / 2 - box.left) / px, top + 42];
       big = Math.max(2, Math.min(W / 36, view / 46));
       draw(0);
