@@ -61,6 +61,23 @@ Hiring managers love candidates who **show their work** cleanly:
 
 **You are ready to move on when...** your 1-page resume links directly to your working GitHub portfolio, you can walk an interviewer through two projects you built yourself, and you are applying consistently with tailored resumes.
 
+### Phase 4: Professional — Career Growth After the First Job
+
+The second and third jobs depend on proof of impact. Choose advanced certifications for a role, not for a collection.
+
+- [ ] Choose **one advanced certification** that matches your work, and check the provider's page before you pay, because exams change and retire (Microsoft retired AZ-500 in August 2026):
+  - **Offensive:** [OSEP](https://www.offsec.com/courses/pen-300/) for evasion and mature networks, HTB CWEE for advanced web, CRTO for red team operations
+  - **Defensive:** [SC-200](https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/) for Microsoft SOC work, GCIA for network analysis, GCFA for forensics, [GREM](https://www.giac.org/certifications/reverse-engineering-malware-grem/) for malware
+  - **Cloud:** [CCSK](https://cloudsecurityalliance.org/education/ccsk) for vendor-neutral knowledge, [AWS Certified Security – Specialty](https://aws.amazon.com/certification/certified-security-specialty/) for AWS work
+  - **AI:** [HTB COAE](https://www.hackthebox.com/blog/htb-coae-announcement) for offensive AI testing. This field is new, so projects still say more than certificates
+  - **Leadership and audit:** [CISSP](https://www.isc2.org/certifications/cissp) and [CISA](https://www.isaca.org/credentialing/cisa). Both expect about five years of related work, so they are not beginner exams
+- [ ] Keep a **results log** every month: the problem, what you did, and a number that changed (time saved, alerts removed, risks closed)
+- [ ] Practice **senior interviews**: a system design question, a past incident, a disagreement with a team, and a decision you would change
+
+**Portfolio Project:** Write three one-page case studies from your labs or work (with private details removed): situation, options, decision, result, and lesson.
+
+**You are ready to move on when...** you can answer any senior interview question with a real case study, and explain what you would do differently today. See [Career Paths by Role](./Career-Paths-by-Role.md) for a full plan for each job.
+
 ---
 
 ## How to Do It (Hands-On Practice)

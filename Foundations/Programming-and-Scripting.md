@@ -49,6 +49,18 @@ You do not need to write massive apps in every language—you need **reading flu
 
 **You are ready to move on when...** you can open a 100-line C, Python, or JavaScript snippet from GitHub or an exploit advisory and explain in plain English what it does—and spot whether it is safe to test in a lab.
 
+### Phase 4: Professional — Building Tools Other People Trust
+
+A script solves your problem. A tool solves the problem for people who have never met you.
+
+- [ ] Structure a project with **tests, type hints, logging, packaging, and clear errors**
+- [ ] Handle **untrusted input, timeouts, retries, and rate limits**, and keep secrets out of code and logs
+- [ ] Learn **Go or Rust** for fast single-file tools, and review AI-written code as strictly as code from a stranger
+
+**Portfolio Project:** Publish one security tool on GitHub with tests, automated builds, a release, a security policy, and documentation. Ask two people to use it, and fix what confuses them.
+
+**You are ready to move on when...** a stranger can install your tool, use it correctly from the README, and get a clear message when they give it bad input.
+
 ---
 
 ## How to Do It (Hands-On Practice)

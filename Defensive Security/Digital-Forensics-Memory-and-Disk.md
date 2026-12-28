@@ -81,6 +81,18 @@ Reconstruct attacker activity across weeks or months using filesystem, execution
 
 **Done When:** You can parse `$MFT`, Prefetch, and `NTUSER.DAT` from a test Windows image using Eric Zimmerman tools or Autopsy, spot a simulated timestomped or deleted executable, and assemble a chronological UTC timeline.
 
+### Phase 4: Professional — Defensible Findings and Expert Reporting
+
+A finding is only useful if another examiner can repeat it and a non-technical reader can trust it.
+
+- [ ] Validate every key finding with a **second tool or by hand** (for example, parse one Prefetch or `$MFT` record in a hex editor)
+- [ ] Separate **fact, interpretation, and opinion** in writing, and state what the evidence cannot prove (Shimcache alone does not prove execution on modern Windows)
+- [ ] Plan acquisition for **encrypted disks, SSDs with TRIM, cloud snapshots, and mobile devices**, where the classic pull-the-plug method loses evidence
+
+**Portfolio Project:** Work a public practice image from start to finish and publish a full report: chain of custody, hashes, method, UTC timeline, findings, limits, and an executive summary.
+
+**Done When:** A peer can follow your report with the same image and reach the same three main findings without asking you a question.
+
 ---
 
 ## How to Do It (Hands-On Practice)

@@ -1,6 +1,6 @@
 # HackTheBox Roadmap
 
-Structured progression through Hack The Box (HTB)—from Starting Point and Easy/Medium/Hard/Insane machines to specialized tracks, Pro Labs, and HTB Academy certifications (`CBBH`, `CPTS`, `CAPE`).
+Structured progression through Hack The Box (HTB)—from Starting Point and Easy/Medium/Hard/Insane machines to specialized tracks, Pro Labs, and HTB Academy certifications (`CWES`, `CPTS`, `CAPE`).
 
 ---
 
@@ -68,11 +68,23 @@ In Phase 3, you simulate full enterprise engagements, audit real source code, an
   3. **Offshore / RastaLabs (Intermediate/Advanced):** Corporate AD with AV/EDR evasion, C2 tradecraft, AppLocker bypasses, and lateral movement
   4. **Cybernetics / APTlabs (Advanced):** Full adversary emulation, multi-forest compromise, custom binary/exploit dev, and hardened defender-style environments
 - [ ] Target **HTB Academy Certifications** aligned to your goal:
-  - **CBBH (Certified Bug Bounty Hunter):** Web enumeration, OWASP flaws, API testing, and chain exploitation
+  - **CWES (Certified Web Exploitation Specialist, called CBBH until October 2025):** Web enumeration, OWASP flaws, API testing, and chain exploitation
   - **CPTS (Certified Penetration Testing Specialist):** Full black-box network + web + Active Directory pentest + professional executive/technical report
   - **CAPE (Certified Active Directory Pentesting Expert):** Advanced AD internals, forest trusts, ADCS, and defense evasion
 
 **Done When:** You have completed at least one multi-subnet Pro Lab (like `Dante` or `Zephyr`) with complete Obsidian/SysReptor notes and can write a full client-ready pentest report covering every foothold, pivot, and remediation.
+
+### Phase 4: Professional — From Boxes to Client Work
+
+Labs give you a flag. Clients give you a scope, a deadline, and a network that must stay online.
+
+- [ ] Run a Pro Lab like a **real engagement**: written scope, daily notes, an evidence folder, and a fixed end date
+- [ ] Solve machines **without hints or writeups** under a time limit, then compare your path with the official one
+- [ ] Read the **defensive side**: use Sherlocks to see what your attacks look like in logs
+
+**Portfolio Project:** Write a complete client report for a retired machine or a finished lab, following the platform's rules on sharing. Include an executive summary, findings, evidence, and fixes.
+
+**Done When:** A working tester or an experienced peer reviews your report and says they would send it to a client after small edits only.
 
 ---
 

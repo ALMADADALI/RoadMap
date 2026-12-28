@@ -46,6 +46,18 @@ This roadmap teaches you SQL basics, schemas, database authentication, and how a
 
 **You are ready to move on when...** you can look at a 10-line Python/SQL snippet, spot whether it is vulnerable to SQL injection or properly parameterized, and fix it cleanly.
 
+### Phase 4: Professional — Production Database Security
+
+In production, one shared admin account can turn a small bug into a full data breach.
+
+- [ ] Create **separate accounts** for the app, migrations, reports, and backups, and give each one only the rights it needs
+- [ ] Use **row-level security** in PostgreSQL to separate customers, and test that it holds when the app has a bug
+- [ ] Set up **encrypted backups, audit logs, and a tested restore**, and learn to read a query plan with `EXPLAIN`
+
+**Portfolio Project:** Build a two-customer app database in PostgreSQL with row-level security, limited roles, and audit logs. Publish the schema, tests, and a timed restore exercise.
+
+**You are ready to move on when...** a test that logs in as customer A cannot read any row of customer B, even when the query has no `WHERE` clause.
+
 ---
 
 ## How to Do It (Hands-On Practice)

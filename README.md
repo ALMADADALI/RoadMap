@@ -12,9 +12,9 @@ This repository is designed so students never have to guess **what to learn**, *
 
 | Track | Coverage | Location |
 | :--- | :--- | :--- |
-| **Foundations** | 10 core roadmaps covering IT, networking, OS internals, scripting, labs, and career prep | [Foundations](Foundations/README.md) |
-| **Offensive Security** | 18 domain and platform roadmaps covering web, APIs, Active Directory, exploit dev, cloud, and red teaming | [Offensive Security](Offensive%20Security/README.md) |
-| **Defensive Security** | 15 blue-team roadmaps covering SOC, SIEM, DFIR, malware analysis, threat hunting, detection, cloud defense, and GRC | [Defensive Security](Defensive%20Security/README.md) |
+| **Foundations** | 11 roadmaps covering IT, networking, OS internals, scripting, labs, career paths, and job prep | [Foundations](Foundations/README.md) |
+| **Offensive Security** | 19 roadmaps covering web, APIs, Active Directory, exploit dev, vulnerability research, cloud, and red teaming | [Offensive Security](Offensive%20Security/README.md) |
+| **Defensive Security** | 16 blue-team roadmaps covering SOC, SIEM, DFIR, malware analysis, threat hunting, detection, cloud defense, AI security, and GRC | [Defensive Security](Defensive%20Security/README.md) |
 | **OSINT Roadmap** | 9 structured open-source intelligence modules from IP/domain recon to geolocation | [OSINT Roadmap](OSINT%20Roadmap/README.md) |
 | **Android Hacking** | Study path for Android security, with a chapter guide to the *Android Hacker’s Handbook* | [Android Hacking](Android%20Hacking/README.md) |
 | **TryHackMe RoadMap** | 360 categorized TryHackMe rooms organized across 24 skill areas from intro to hard CTFs | [TryHackMe RoadMap](TryHackMe%20RoadMap/README.md) |
@@ -23,7 +23,7 @@ This repository is designed so students never have to guess **what to learn**, *
 
 ## Recommended Study Paths
 
-Choose the path that matches where you are today. Follow each document in order rather than jumping ahead before completing the hands-on checkpoints.
+Choose the path that matches where you are today. Follow each document in order rather than jumping ahead before completing the hands-on checkpoints. For a full plan for ten security jobs, see [Career Paths by Role](Foundations/Career-Paths-by-Role.md).
 
 ### 1. Complete Beginner (New to IT and Security)
 1. [Security Fundamentals & Career](Foundations/Security-Fundamentals-and-Career.md)
@@ -58,7 +58,7 @@ Every topic roadmap uses the same student-first structure so you always know how
 
 1. **Overview (In Plain English):** Clear explanation of what the subject is and why it matters in real jobs.
 2. **Before You Start (Prerequisites):** Exact topics to finish first so you do not get stuck on unfamiliar terminology.
-3. **Step-by-Step Learning Path (Phases 1 to 3):** Checklists (`- [ ]`) grouped from beginner to advanced, each ending with a **Done When** readiness gate.
+3. **Step-by-Step Learning Path (Phases 1 to 4):** Checklists (`- [ ]`) from beginner to professional, each ending with a **Done When** readiness gate. Phase 4 adds a **Portfolio Project** you can show to employers.
 4. **How to Do It (Hands-On Practice):** Safe lab workflows, commands, mini-projects, and curated TryHackMe, HackTheBox, or PortSwigger exercises.
 5. **How NOT to Do It (Mistakes & Traps):** Common beginner habits that waste time, plus strict legal and ethical boundaries.
 6. **Free Tools, Resources & Next Steps:** Verified tools and direct links to the next roadmap in your progression.
@@ -67,7 +67,7 @@ Every topic roadmap uses the same student-first structure so you always know how
 
 ## Complete Curriculum Directory
 
-### 1. [Foundations](Foundations/README.md) (`Foundations/` — 10 Roadmaps)
+### 1. [Foundations](Foundations/README.md) (`Foundations/` — 11 Roadmaps)
 
 | # | Roadmap | What You Learn |
 | :--- | :--- | :--- |
@@ -81,8 +81,9 @@ Every topic roadmap uses the same student-first structure so you always know how
 | 8 | [Git, Docker & Cloud Basics](Foundations/Git-Docker-and-Cloud-Basics.md) | Git workflows, containerization, Docker Compose, and core cloud architecture |
 | 9 | [Cryptography & PKI](Foundations/Cryptography-and-PKI.md) | Encoding vs hashing vs encryption, AES, RSA/ECC, TLS certificates, and key safety |
 | 10 | [Certifications, Portfolio & Job Hunt](Foundations/Certifications-Portfolio-and-Job-Hunt.md) | Realistic cert sequencing, GitHub writeups, CV structure, and interview prep |
+| 11 | [Career Paths by Role](Foundations/Career-Paths-by-Role.md) | Ten security jobs, study order, portfolio projects, and a 12-month plan |
 
-### 2. [Offensive Security](Offensive%20Security/README.md) (`Offensive Security/` — 18 Roadmaps)
+### 2. [Offensive Security](Offensive%20Security/README.md) (`Offensive Security/` — 19 Roadmaps)
 
 | # | Roadmap | What You Learn |
 | :--- | :--- | :--- |
@@ -104,8 +105,9 @@ Every topic roadmap uses the same student-first structure so you always know how
 | 16 | [Pentest Reporting and Client Communication](Offensive%20Security/Pentest-Reporting-and-Client-Communication.md) | Executive summaries, CVSS scoring, reproducible PoCs, remediation, and retesting |
 | 17 | [HackTheBox Roadmap](Offensive%20Security/HackTheBox-Roadmap.md) | Structured progression from Starting Point to Pro Labs and HTB certifications |
 | 18 | [PortSwigger Labs Roadmap](Offensive%20Security/PortSwigger-Labs-Roadmap.md) | Complete Web Security Academy path from Apprentice to Expert and BSCP preparation |
+| 19 | [Vulnerability Research and Disclosure](Offensive%20Security/Vulnerability-Research-and-Disclosure.md) | Studying CVEs, choosing targets, fuzzing, root cause analysis, and safe disclosure |
 
-### 3. [Defensive Security](Defensive%20Security/README.md) (`Defensive Security/` — 15 Roadmaps)
+### 3. [Defensive Security](Defensive%20Security/README.md) (`Defensive Security/` — 16 Roadmaps)
 
 | # | Roadmap | What You Learn |
 | :--- | :--- | :--- |
@@ -124,6 +126,7 @@ Every topic roadmap uses the same student-first structure so you always know how
 | 13 | [Kubernetes & Container Security](Defensive%20Security/Kubernetes-and-Container-Security.md) | Minimal images, Trivy/Grype scanning, Pod Security Standards, RBAC, and Falco runtime rules |
 | 14 | [AppSec & DevSecOps](Defensive%20Security/AppSec-and-DevSecOps.md) | Secure SDLC, STRIDE threat modeling, SAST/DAST/SCA, secret scanning, and CI/CD gates |
 | 15 | [GRC, Risk & Compliance](Defensive%20Security/GRC-Risk-and-Compliance.md) | ISO 27001, NIST CSF/800-53, SOC 2, risk registers, audits, and BCP/DR planning |
+| 16 | [AI & LLM Security](Defensive%20Security/AI-and-LLM-Security.md) | Prompt injection, safe AI agents, AI red teaming, supply chain, and governance |
 
 ### 4. Specialized Guides & Lab Compendiums
 
@@ -157,5 +160,7 @@ Every topic roadmap uses the same student-first structure so you always know how
 ## Contributing
 
 If you spot a broken link, want to suggest a clearer explanation for students, or have a high-quality lab resource to add, open an issue or pull request following the existing six-section roadmap template.
+
+The career paths, AI security, and vulnerability research pages were partly inspired by the topics in [cybersecurity-career-roadmap](https://github.com/naemazam/cybersecurity-career-roadmap) (MIT License) and [Cybersecurity-Mastery-Roadmap](https://github.com/Hamed233/Cybersecurity-Mastery-Roadmap). The text here is our own.
 
 If this repository helps your learning journey, consider starring it and sharing it with fellow students.

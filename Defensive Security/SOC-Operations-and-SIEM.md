@@ -27,7 +27,7 @@ Make sure you have the baseline skills below before diving into SIEM queries and
 
 ## Step-by-Step Learning Path
 
-Work through these three phases in order: learn what logs tell you, master searching them at scale, and then learn how to run investigations and tune rules without breaking production.
+Work through these four phases in order: learn what logs tell you, master searching them at scale, and then learn how to run investigations and tune rules without breaking production.
 
 ---
 
@@ -115,6 +115,18 @@ In plain English, an alert is just a question ("Hey, did something bad happen he
 - [ ] Practice tuning a noisy rule by excluding one specific signed IT tool without breaking detection of `powershell -enc`.
 
 > **Done When:** You can take a raw high-severity alert, complete a full root-cause and scope timeline, write a clear handoff/escalation note, and propose a safe exclusion rule that preserves true-positive coverage.
+
+### Phase 4: Professional — SOC Design, Automation, and Leadership
+
+This phase moves you from handling alerts to building a SOC that people can work in for years.
+
+- [ ] Manage detections as **code**: version control, peer review, automated tests, and an owner for every rule
+- [ ] Use **AI assistants with care**: let them summarize and enrich, check their claims against raw logs, and keep a person in charge of containment
+- [ ] Plan **capacity**: alerts per analyst, shift handover, escalation rules, and data costs by log source
+
+**Portfolio Project:** Publish a mini SOC repo: ten tested detections, three playbooks, one automated enrichment script, a metrics dashboard, and one full written investigation.
+
+> **Done When:** A new analyst can pick up your repo, investigate a test alert with your playbook, and reach the correct verdict without your help.
 
 ---
 

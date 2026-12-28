@@ -70,6 +70,18 @@ Turn threat reports into working detections and test them cleanly.
 
 **Done When:** You can take a real threat advisory, extract both a short-lived IOC list (with decay/TLP tags) and a durable **Sigma rule** targeting the underlying technique, and validate the Sigma rule syntax cleanly.
 
+### Phase 4: Professional — Analytic Tradecraft and Stakeholder Intelligence
+
+Good intelligence changes a decision. Everything else is reading material.
+
+- [ ] Write **priority intelligence requirements** with real decision makers, and stop collecting data that answers none of them
+- [ ] Use **structured analysis**, such as Analysis of Competing Hypotheses, and clear confidence words (low, moderate, high)
+- [ ] Treat **attribution** carefully: separate infrastructure, tools, behavior, and motive, and consider false flags
+
+**Portfolio Project:** Choose one sector and publish a threat profile: likely actors, top ten techniques, a coverage map, two tested detections, and a one-page brief for leaders.
+
+**Done When:** Your one-page brief leads to a clear recommendation, and a reader can trace each claim to a source and a confidence level.
+
 ---
 
 ## How to Do It (Hands-On Practice)

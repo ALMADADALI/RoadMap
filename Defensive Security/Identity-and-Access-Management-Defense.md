@@ -21,7 +21,7 @@ Before diving into IAM hardening, make sure you understand basic networking, Win
 
 ## Step-by-Step Learning Path
 
-Follow these three phases in order. Do not skip directly to locking down production settings without understanding how authentication flows—breaking Kerberos or Conditional Access can lock out an entire organization.
+Follow these four phases in order. Do not skip directly to locking down production settings without understanding how authentication flows—breaking Kerberos or Conditional Access can lock out an entire organization.
 
 ### Phase 1: Core Identity Architecture, Tiering & Privileged Access
 
@@ -75,6 +75,18 @@ Think like an attacker before they arrive by mapping your own identity blast rad
 - [ ] Practice incident identity containment: safe **double `krbtgt` password reset** (at least 10+ hours apart), revoking cloud refresh tokens, and disabling compromised accounts cleanly
 
 **Done When:** You can run PingCastle and BloodHound in a lab AD, identify at least three dangerous ACL/delegation paths, fix them cleanly, and verify the attack paths disappear on re-scan.
+
+### Phase 4: Professional — Passwordless and Non-Human Identity
+
+Most new attacks steal a session or a machine credential instead of guessing a password.
+
+- [ ] Plan a **passkey rollout**: enrollment, lost devices, shared workstations, and account recovery. Recovery is usually the weakest step, so design it first
+- [ ] Inventory **non-human identities** (service accounts, API keys, OAuth apps, CI runners, AI agents), and give each one an owner, an expiry date, and the least access it needs
+- [ ] Apply **just-in-time access** for administrators and compare your design with [NIST SP 800-63-4](https://csrc.nist.gov/pubs/sp/800/63/4/final)
+
+**Portfolio Project:** Build a lab with an open-source identity provider such as Keycloak: passkey sign-in, role-based access, timed admin access, and alerts for new OAuth grants. Document your recovery process.
+
+**Done When:** You can remove one person or one service from every connected system within minutes, and prove that old sessions and tokens no longer work.
 
 ---
 

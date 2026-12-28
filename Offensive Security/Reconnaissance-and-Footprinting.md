@@ -68,6 +68,18 @@ In Phase 3, you stop treating Nmap output as the finish line and learn to interr
 
 **Done When:** You can take an unfamiliar multi-service lab host (SMB + SNMP + NFS + web behind a reverse proxy), extract every user list, mounted share, and hidden vhost systematically, and hand off a structured attack-surface note ready for exploitation.
 
+### Phase 4: Professional — Continuous Attack Surface Management
+
+A single scan is old the next day. Professionals watch for change.
+
+- [ ] Build a **recon pipeline** that stores results, compares them with the last run, and reports only what is new
+- [ ] Prove **ownership** of each asset before you test it, because shared hosting and acquired companies cause scope mistakes
+- [ ] Rank assets by **likely weakness**: forgotten test systems, old versions, exposed admin panels, and cloud storage
+
+**Portfolio Project:** Build a monitoring pipeline for a domain you own. Publish the code, the data model, rate limits, scope checks, and a sample change report.
+
+**Done When:** When you add a new test subdomain, your pipeline finds it within a day, and it refuses to scan anything outside the scope file.
+
 ---
 
 ## How to Do It (Hands-On Methodology & Practice)

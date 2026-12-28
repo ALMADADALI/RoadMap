@@ -52,6 +52,18 @@ Think of it like shipping cargo:
 
 **You are ready to move on when...** you can read a simple AWS IAM JSON policy and explain what action on what resource it allows, and name the top 3 real-world cloud security mistakes beginners should check first.
 
+### Phase 4: Professional — Secure Delivery From Commit to Cloud
+
+This phase joins Git, containers, and cloud into one delivery process that you can trust.
+
+- [ ] Protect the **main branch** with reviews, required checks, and signed commits
+- [ ] Deploy with **short-lived credentials** through OIDC instead of cloud keys stored as secrets
+- [ ] Write **infrastructure as code** with a budget alert, and practice both a rollback and a leaked-key response
+
+**Portfolio Project:** Build a small web service that goes from commit to a running container: tests, image scan, SBOM, keyless deployment, and automatic rollback. Add a diagram to the README.
+
+**You are ready to move on when...** a bad commit is stopped or rolled back without manual work, and a search of the repo and its settings finds no long-lived cloud key.
+
 ---
 
 ## How to Do It (Hands-On Practice)

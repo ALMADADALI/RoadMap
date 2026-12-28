@@ -71,6 +71,18 @@ Block insecure manifests automatically and alert the second someone spawns a she
 
 **Done When:** Falco fires an alert in your lab cluster when you `kubectl exec` a shell into a running Pod or try to read `/etc/shadow` inside a container.
 
+### Phase 4: Professional — Multi-Tenant Platforms and Trusted Delivery
+
+Platform teams must let many groups share clusters without trusting each other fully.
+
+- [ ] Choose an **isolation level** (namespace, dedicated nodes, sandboxed runtime, or separate cluster) by asking what happens if one tenant is fully compromised
+- [ ] Allow only **signed images with provenance** by checking Sigstore signatures at admission
+- [ ] Use **short-lived workload identity** instead of stored cloud keys, and practice a cluster upgrade and an `etcd` restore
+
+**Portfolio Project:** Build a lab cluster with two tenants, default-deny networking, signature checks, and Falco alerts. Publish the manifests and an attack test that tries to cross from one tenant to the other.
+
+**Done When:** An unsigned image is rejected, tenant A cannot reach tenant B, and both attempts appear in your logs.
+
 ---
 
 ## How to Do It (Hands-On Practice)

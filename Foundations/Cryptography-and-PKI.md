@@ -52,6 +52,18 @@ This roadmap walks you cleanly through ciphers, password hashing, digital signat
 
 **You are ready to move on when...** you can inspect a website's TLS certificate chain with `openssl s_client`, read its SAN and issuer, and generate an `Ed25519` SSH keypair on your own machine.
 
+### Phase 4: Professional — Post-Quantum Migration and Crypto Agility
+
+A large quantum computer could break RSA and elliptic curves. Attackers can store encrypted data today and open it later.
+
+- [ ] Learn the **new standards**: ML-KEM ([FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)) for key exchange, and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures. AES-256 and SHA-2 stay in use
+- [ ] Know the **timeline**: [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), final since October 2026, sets out the move away from RSA and elliptic curves, with 2030 and 2035 as the key years
+- [ ] Automate **certificate renewal**: public TLS certificates are limited to 200 days since March 2026, and the limit falls to 47 days in March 2029
+
+**Portfolio Project:** Create a crypto inventory for your home lab: every protocol, algorithm, key size, certificate, expiry date, and owner. Add a migration plan that starts with data that must stay secret the longest.
+
+**You are ready to move on when...** you can list every place your lab uses RSA or elliptic curves, and replace one certificate with no downtime and no manual step.
+
 ---
 
 ## How to Do It (Hands-On Practice)

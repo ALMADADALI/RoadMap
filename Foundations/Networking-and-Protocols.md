@@ -52,6 +52,18 @@ This roadmap takes you from basic IP addresses and ports all the way to reading 
 
 **You are ready to move on when...** you can explain what happens step-by-step when your laptop on `192.168.1.50` visits `https://example.com`—covering ARP, DNS, NAT, firewall rules, TCP, TLS, and HTTP.
 
+### Phase 4: Professional — Designing Secure Networks
+
+The next step after understanding packets is deciding where they are allowed to go.
+
+- [ ] Design a **segmented network** for a small company: users, servers, guests, management, and backups, with only the needed paths open
+- [ ] Learn **BGP, DNSSEC, IPv6 security, and zero trust access**, and what fails when each one is set up badly
+- [ ] Automate **configuration checks** with Python (Netmiko or NAPALM), and compare the network with its written design
+
+**Portfolio Project:** Design and build a segmented network in GNS3, EVE-NG, or Containerlab. Publish the diagram, address plan, firewall policy, and automated tests of allowed and blocked traffic.
+
+**You are ready to move on when...** your test script proves every rule in the policy, and it fails when you open one extra port by mistake.
+
 ---
 
 ## How to Do It (Hands-On Practice)

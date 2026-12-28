@@ -63,6 +63,18 @@ Build discipline first, then depth. Most successful hunters stick to one program
 
 > **Done When:** You have a repeatable personal checklist for a single target (Recon -> Role Matrix -> JS/API Audit -> Auth/Logic Testing -> Clean PoC Report) and can justify the CVSS/impact of any finding without hype.
 
+### Phase 4: Professional — Research-Led Hunting
+
+Top hunters find new bug patterns first, then look for where else they apply.
+
+- [ ] Do **patch and changelog research** on one technology, turn what you learn into a test, and apply it to programs that allow it
+- [ ] Track your **time and results** by target and bug type, so you can drop weak targets early
+- [ ] Write **public research** after a fix is live and the program agrees, because your reputation leads to private invites and job offers
+
+**Portfolio Project:** Publish a technical article about one bug class: how it works, a local vulnerable demo, a detection method, a fix, and a checklist for other hunters.
+
+> **Done When:** Another person can run your demo, understand the root cause, and use your checklist without asking you for help.
+
 ---
 
 ## How to Do It (Hands-On Practice)
@@ -108,7 +120,7 @@ Verify on the server that `invoice.organization_id == current_user.organization_
 
 - **TryHackMe:** [NahamStore](https://tryhackme.com/room/nahamstore) (specifically built like a real multi-subdomain bug bounty scope), [OWASP Juice Shop](https://tryhackme.com/room/owaspjuiceshop)
 - **PortSwigger Web Security Academy:** [Business Logic Vulnerabilities](https://portswigger.net/web-security/logic-flaws), [Race Conditions](https://portswigger.net/web-security/race-conditions), [Access Control](https://portswigger.net/web-security/access-control)
-- **HackTheBox / Bug Bounty Tracks:** [HackTheBox Roadmap](HackTheBox-Roadmap.md) (CBBH — Certified Bug Bounty Hunter path)
+- **HackTheBox / Bug Bounty Tracks:** [HackTheBox Roadmap](HackTheBox-Roadmap.md) (CWES — Certified Web Exploitation Specialist path)
 - **HackerOne Hacktivity:** Read 2–3 disclosed reports per week ([hackerone.com/hacktivity](https://hackerone.com/hacktivity)) to see how real hunters explain impact.
 
 ---

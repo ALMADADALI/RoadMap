@@ -52,6 +52,18 @@ Think of a modern website like a restaurant:
 
 **You are ready to move on when...** you can state whether two URLs share the same Origin, explain why CORS is a server-opted relaxation of SOP (not an access control replacement), and tell a REST request apart from a GraphQL query in DevTools.
 
+### Phase 4: Professional — Modern Browser Security and Web Architecture
+
+Browsers now include strong protections. Professionals know which ones to turn on and what they break.
+
+- [ ] Deploy a **strict Content Security Policy** with nonces and Trusted Types, starting in report-only mode
+- [ ] Understand **site isolation, COOP, COEP, CORP, and Fetch Metadata**, and which cross-site attacks they stop
+- [ ] Build sign-in with **passkeys (WebAuthn)** and OAuth with PKCE, and learn where tokens should and should not be stored
+
+**Portfolio Project:** Build a small app with passkey login, strict CSP, safe cookies, and Fetch Metadata checks. Publish an attack page that fails against it, with an explanation of each defense.
+
+**You are ready to move on when...** your attack page works on the unprotected version, fails on the protected one, and you can name the exact control that stopped each attempt.
+
 ---
 
 ## How to Do It (Hands-On Practice)

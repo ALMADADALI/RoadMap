@@ -69,6 +69,18 @@ In Phase 3, you target the complex backend architecture behind modern web apps: 
 
 **Done When:** You can complete Practitioner/Expert multi-stage chains (e.g., SSRF -> internal admin panel, or SSTI -> RCE) in PortSwigger Web Security Academy and explain how to fix each flaw at the code level.
 
+### Phase 4: Professional — Full-Scope Assessments of Modern Apps
+
+Senior testers cover a complex app fully, explain root causes, and help the team fix whole groups of bugs.
+
+- [ ] Plan coverage with the **OWASP WSTG and ASVS**, and record what you tested, not only what you found
+- [ ] Test **modern stacks**: OAuth and passkey flows, WebSockets, server-side rendering, edge functions, and AI features
+- [ ] Follow each bug to its **root cause**, and recommend a framework-level fix that removes every similar bug
+
+**Portfolio Project:** Run a full assessment of an open-source web app in Docker. Publish the threat model, coverage checklist, report, and a patch for at least one real or planted issue.
+
+**Done When:** Your report shows clear coverage, each finding can be repeated from your steps, and your patch passes the app's own tests.
+
 ---
 
 ## How to Do It (Hands-On Methodology & Practice)

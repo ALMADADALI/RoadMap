@@ -70,6 +70,18 @@ In Phase 3, you master the enterprise misconfigurations that turn an ordinary se
 
 **Done When:** You can audit an AD lab with `Certipy` and `BloodHound`, exploit at least one delegation or ADCS (`ESC1`/`ESC8`) path to authenticate as a Domain Admin, and run `secretsdump` DCSync to verify domain compromise.
 
+### Phase 4: Professional — Hybrid Identity and Attack Path Removal
+
+Modern Windows networks extend into Entra ID, and clients pay for closed attack paths, not for a list of tools.
+
+- [ ] Study **hybrid identity** in a lab: Entra Connect, synced accounts, Primary Refresh Tokens, and how control can move between on-premises and cloud
+- [ ] Find **choke points** in BloodHound: the few permissions that, once removed, break most routes to Tier 0
+- [ ] Write **fix plans that avoid outages**, including test steps and rollback for certificate templates, delegation, and NTLM limits
+
+**Portfolio Project:** In your own AD lab, document three full attack paths, the logs each one creates, and the fix for each. Include BloodHound graphs from before and after.
+
+**Done When:** After your fixes, the same three paths fail, normal user logins still work, and you can show the detection for each attempt.
+
 ---
 
 ## How to Do It (Hands-On Methodology & Practice)

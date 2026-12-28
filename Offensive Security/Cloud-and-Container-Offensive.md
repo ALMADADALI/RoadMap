@@ -63,6 +63,18 @@ In Phase 3, you target orchestrated container clusters and automated software pi
 
 **Done When:** Inside a deliberately vulnerable Kubernetes lab, you can inspect your ServiceAccount token permissions, deploy or exec into a privileged/hostPath pod if RBAC permits, and explain how to harden both RBAC and CI/CD workflows.
 
+### Phase 4: Professional — Cross-Cloud Attack Paths and Detection
+
+A professional cloud test shows the path, the business impact, and the log entry that should have caught it.
+
+- [ ] Chain **identity trust** across systems: CI/CD to cloud, cloud to cloud, and SaaS to cloud through OIDC and OAuth
+- [ ] Test **serverless and managed services**, where the weakness is usually a wide role or an unsafe event source
+- [ ] Pair every action with its **audit log** (CloudTrail, Azure Activity Log, or GCP Audit Logs), and note what was not logged
+
+**Portfolio Project:** Complete three [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat) scenarios in your own test account. For each one, publish the path, the log evidence, a detection, and a Terraform fix. Destroy the lab after use.
+
+**Done When:** You can redeploy each scenario with your fix, show that the path is closed, and confirm that no paid resources are left running.
+
 ---
 
 ## How to Do It (Hands-On Methodology & Practice)

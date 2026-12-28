@@ -50,6 +50,18 @@ This roadmap walks you through choosing a hypervisor, wiring safe isolated netwo
 
 **You are ready to move on when...** you can boot your Kali/Ubuntu VM and your target Ubuntu/Windows VM on an isolated internal network, run a safe test scan or curl request from VM 1 to VM 2, and see the connection appear in VM 2's logs.
 
+### Phase 4: Professional — A Lab You Can Rebuild From Code
+
+A professional lab is documented, repeatable, and safe to destroy.
+
+- [ ] Build machines with **code** (Vagrant, Packer, Ansible, or Terraform) instead of clicking through installers
+- [ ] Separate networks with **VLANs and a firewall** such as OPNsense, and prove that the attack network cannot reach your home devices
+- [ ] Add **central logging and monitoring**, so every attack you run is also a detection exercise
+
+**Portfolio Project:** Publish a lab-as-code repo that builds one attacker, one Windows, one Linux, and one log server. Include a network diagram, an isolation test, and hardware needs.
+
+**You are ready to move on when...** you delete the whole lab and rebuild it from the repo, and the isolation test passes without manual changes.
+
 ---
 
 ## How to Do It (Hands-On Practice)

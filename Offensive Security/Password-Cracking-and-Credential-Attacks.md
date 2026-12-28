@@ -64,6 +64,18 @@ Start by recognizing hash formats and running clean local dictionary attacks, th
 
 > **Done When:** You can inspect an AD lab's password lockout policy before testing, perform a safe 1-password spray without locking a single test account, and write clear remediation guidance (14+ char passphrases, banned-password lists, Argon2id, FIDO2 MFA).
 
+### Phase 4: Professional — Password Audits That Drive Change
+
+A cracked hash is not the result. A company that stops using weak passwords is the result.
+
+- [ ] Run a **password audit** with written approval, encrypted storage, limited access, and a deletion date for all hashes
+- [ ] Analyze **patterns** (company name, seasons, reuse, shared admin passwords) and report totals, never a person's password
+- [ ] Recommend **modern policy**: long passphrases, breached-password checks, no forced changes without a reason, and a move to passkeys
+
+**Portfolio Project:** Generate a fake company password set, audit it, and publish a report with charts, pattern analysis, and a 90-day improvement plan. Use made-up data only.
+
+> **Done When:** A manager can read your two-page summary, choose the first three actions, and find no real or personal password anywhere in it.
+
 ---
 
 ## How to Do It (Hands-On Practice)

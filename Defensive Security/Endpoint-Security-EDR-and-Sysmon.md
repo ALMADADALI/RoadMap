@@ -76,6 +76,18 @@ Move from passive logging to active fleet-wide triage, live hunting, and host is
 
 **Done When:** You can use Wazuh to alert on a simulated suspicious process tree AND use Velociraptor to query running processes or collect an artifact from a lab endpoint remotely.
 
+### Phase 4: Professional — EDR Engineering and Coverage Testing
+
+Buying an EDR is easy. Knowing what it misses is the professional skill.
+
+- [ ] Build a **telemetry map** that shows, for each ATT&CK technique you care about, which sensor sees it and which event proves it
+- [ ] Monitor **sensor health**: missing agents, tampering, old versions, and devices that stopped sending data
+- [ ] Plan **response at scale**: staged isolation, protected systems that need approval, and a tested way back if a rule isolates too many machines
+
+**Portfolio Project:** Run ten Atomic Red Team tests in your lab against Sysmon plus Wazuh or another free sensor. Publish a table of logged, alerted, and missed results, then close three gaps.
+
+**Done When:** You can show before and after coverage for your ten tests, and explain why each remaining gap is acceptable or what it would cost to close.
+
 ---
 
 ## How to Do It (Hands-On Practice)

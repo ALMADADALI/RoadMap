@@ -113,6 +113,18 @@ Set these at your reverse proxy, API gateway, or framework middleware:
 
 > **Done When:** You can generate an SBOM, inspect a live app's response headers/cookies for gaps, and rewrite vulnerable SQLi, XSS, SSRF, and IDOR snippets into secure production code.
 
+### Phase 4: Professional — Running an AppSec Program
+
+One secure app is a project. Fifty secure apps need a program that developers actually want to use.
+
+- [ ] Build a **paved road**: a starter template with safe defaults (auth, headers, logging, CI checks) so the secure way is also the fastest way
+- [ ] Set **gate rules by risk**: block a merge only for new, high-confidence, exploitable findings, and send everything else to a backlog with an owner
+- [ ] Measure the program with **escaped defects** (bugs found in production), time to fix, and percentage of repos on the paved road, not with the number of findings
+
+**Portfolio Project:** Take a deliberately vulnerable app and publish a repo with its threat model, a CI pipeline (SAST, SCA, secrets, SBOM), five fixed bugs, and a regression test for each fix.
+
+> **Done When:** A pull request that brings back any of the five bugs fails your pipeline, and the error message tells the developer how to fix it.
+
 ---
 
 ## How to Do It (Hands-On Workflow & Practice)

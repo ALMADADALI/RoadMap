@@ -110,6 +110,18 @@ In plain English, modern attackers encrypt their traffic over HTTPS or hide data
 
 > **Done When:** Given a PCAP or Zeek log set containing encrypted HTTPS C2 or DNS tunneling mixed into normal web traffic, you can isolate the malicious destination IP/domain and prove *why* it is a beacon or tunnel.
 
+### Phase 4: Professional — Visibility Architecture for Encrypted Networks
+
+Most traffic is encrypted, so good results depend on where you place sensors and what metadata you keep.
+
+- [ ] Design **sensor placement** for internet edges, data centers, and cloud VPCs, and write down the blind spots that remain
+- [ ] Plan **retention**: a few days of full packets, months of flow and Zeek logs, and a cost estimate for both
+- [ ] Handle **QUIC, encrypted DNS, and Encrypted Client Hello**, which remove some fields that older detections depend on
+
+**Portfolio Project:** Build a lab sensor with Zeek and Suricata. Publish a detection for beaconing, its test traffic, its false-positive rate on normal traffic, and a network visibility diagram.
+
+> **Done When:** You can name three things your sensor cannot see, and explain which endpoint or cloud log fills each gap.
+
 ---
 
 ## How to Do It (Hands-On Workflow & Practice)

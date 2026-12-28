@@ -65,6 +65,18 @@ In Phase 3, you step down to radio waveforms, physical PCB serial/flash interfac
 
 **Done When:** On a cheap sacrificial lab router or microcontroller, you can identify UART pins with a multimeter, read the boot console over USB-TTL, or capture and decode a 433MHz sensor signal in `URH` / `rtl_433`.
 
+### Phase 4: Professional — Full Product Security Assessments
+
+A product is a device, an app, a cloud service, and an update system. Test all four.
+
+- [ ] Threat model the **whole product**: device, radio, mobile app, cloud API, updates, factory, and end of life
+- [ ] Review **secure boot, signed updates, and key storage**, and check whether one device's key opens every device
+- [ ] Learn the **rules** that apply, such as ETSI EN 303 645 and the EU Cyber Resilience Act, and how to report a flaw to a hardware vendor
+
+**Portfolio Project:** Buy a cheap device you own and publish an assessment: photos, firmware analysis, network traffic, threat model, and advice. Report unfixed issues to the vendor before you publish.
+
+**Done When:** You can explain which single weakness puts all devices of that model at risk, and what the vendor should change in the next version.
+
 ---
 
 ## How to Do It (Hands-On Methodology & Practice)

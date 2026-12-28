@@ -70,6 +70,18 @@ Handle the trickiest attacks—ones sent from *compromised legitimate accounts* 
 
 **Done When:** You have a complete step-by-step playbook for triaging a reported phish AND checking a potentially hijacked mailbox for hidden forwarding rules and rogue sessions.
 
+### Phase 4: Professional — Enterprise Email Defense at Scale
+
+Large companies send mail from dozens of services. The hard part is closing the gaps without blocking real business mail.
+
+- [ ] Lead a **DMARC rollout** from `p=none` to `p=reject`: list every sender, fix alignment, and use aggregate reports to decide when each step is safe
+- [ ] Reduce **adversary-in-the-middle** risk with phishing-resistant sign-in (FIDO2 or passkeys), device-bound sessions, and fast token revocation
+- [ ] Agree on a **payment-change process** with finance that needs a call to a known number, because technical controls cannot stop every BEC message
+
+**Portfolio Project:** Use a domain you own to move from no records to enforced SPF, DKIM, and DMARC. Publish the records, sample reports (with private data removed), and the decision log.
+
+**Done When:** Spoofed mail from your domain is rejected by two different mail providers, while every approved sender still passes DMARC.
+
 ---
 
 ## How to Do It (Hands-On Practice)

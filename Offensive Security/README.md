@@ -1,6 +1,6 @@
 # Offensive Security Roadmap
 
-A structured, end-to-end learning path for offensive security, penetration testing, exploit development, cloud/container attacks, and red team operations. Each module progresses from **Beginner** to **Intermediate** to **Advanced** in plain English—with step-by-step checklists, **"Done When"** milestones, practical lab playbooks, TryHackMe/HTB/PortSwigger mappings, and strict authorized-only guardrails.
+A structured, end-to-end learning path for offensive security, penetration testing, exploit development, cloud/container attacks, and red team operations. Each module progresses from **Beginner** to **Intermediate**, **Advanced**, and **Professional** in plain English—with step-by-step checklists, **"Done When"** milestones, practical lab playbooks, TryHackMe/HTB/PortSwigger mappings, and strict authorized-only guardrails.
 
 > **Scope & Authorization:** All techniques, tools, and labs documented here are intended **strictly** for authorized penetration tests, isolated home labs, CTFs, and defensive research. Never test systems without explicit written permission.
 
@@ -45,6 +45,7 @@ Before diving into offensive tooling, make sure you are comfortable with core ne
 | 14 | [Network Pentesting and Pivoting](Network-Pentesting-and-Pivoting.md) | Internal network enumeration, Responder/LLMNR/NBT-NS, MITM6/NTLM relay concepts, SSHuttle/Chisel/Ligolo-ng pivoting, subnet mapping |
 | 15 | [Password Cracking and Credential Attacks](Password-Cracking-and-Credential-Attacks.md) | Hash identification, Hashcat & John the Ripper, rules & masks, custom wordlists (CeWL), spraying vs. lockout safety |
 | 16 | [Pentest Reporting and Client Communication](Pentest-Reporting-and-Client-Communication.md) | Executive summary vs. technical findings, CVSS v3.1/v4, reproducible PoCs, business impact, remediation, retesting & debriefs |
+| 19 | [Vulnerability Research and Disclosure](Vulnerability-Research-and-Disclosure.md) | Patch diffing, target selection, variant analysis, fuzzing, root cause analysis, CVE requests, coordinated disclosure |
 
 ---
 
@@ -52,7 +53,7 @@ Before diving into offensive tooling, make sure you are comfortable with core ne
 
 | # | Platform Track | Focus Areas |
 | --- | --- | --- |
-| 17 | [HackTheBox Roadmap](HackTheBox-Roadmap.md) | Starting Point, Easy -> Insane machines, AD/Web/Reversing tracks, Pro Labs, CPTS / CBBH / CAPE prep |
+| 17 | [HackTheBox Roadmap](HackTheBox-Roadmap.md) | Starting Point, Easy -> Insane machines, AD/Web/Reversing tracks, Pro Labs, CPTS / CWES / CAPE prep |
 | 18 | [PortSwigger Labs Roadmap](PortSwigger-Labs-Roadmap.md) | Complete Web Security Academy progression (Apprentice -> Practitioner -> Expert) and BSCP exam prep |
 
 ---

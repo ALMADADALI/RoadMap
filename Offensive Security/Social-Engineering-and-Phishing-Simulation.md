@@ -64,6 +64,18 @@ Learn the defensive email mechanics first, practice inside a local Docker/VM lab
 
 > **Done When:** You can run a full end-to-end lab simulation, analyze click vs. report rates, identify email authentication gaps, and produce a non-punitive remediation summary.
 
+### Phase 4: Professional — Human Risk Programs and Deepfake Defense
+
+AI makes fake voices and perfect writing cheap. Strong processes matter more than spotting spelling mistakes.
+
+- [ ] Design a **yearly human-risk program** by role: finance, help desk, executives, and developers face different attacks
+- [ ] Test **identity checks at the help desk** with written approval, because password-reset calls are a common way in
+- [ ] Prepare for **voice and video impersonation** with callback rules and shared verification steps that do not depend on recognizing a voice
+
+**Portfolio Project:** Create a program pack for a fictional company: approval form, three role-based scenarios, privacy rules, teaching pages, metrics, and a help desk verification process.
+
+> **Done When:** A legal or HR reader would approve your pack, and your metrics reward reporting instead of punishing people who clicked.
+
 ---
 
 ## How to Do It (Hands-On Practice)

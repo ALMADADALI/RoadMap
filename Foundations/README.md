@@ -19,6 +19,8 @@ Master the **10 core technical pillars** required before specializing in either 
 | 9 | [Cryptography & PKI](./Cryptography-and-PKI.md) | Encoding vs hashing vs encryption, AES/ChaCha20, RSA/ECC, PKI/TLS, Argon2id password storage | `cryptographyfordummies`, `crackthehash`, `passwordsecurity` |
 | 10 | [Certifications, Portfolio & Job Hunt](./Certifications-Portfolio-and-Job-Hunt.md) | Sec+/Net+, eJPT, PNPT, BTL1, CDSA, CPTS, OSCP, GitHub writeups, avoiding cert-collecting traps | `startingoutincybersec`, `introtoresearch`, `learncyberin25days` |
 
+**Career guide:** [Career Paths by Role](./Career-Paths-by-Role.md) gives ten security jobs, the roadmap order for each one, a 12-month plan, and a portfolio scorecard.
+
 ---
 
 ## How to Use This Track

@@ -82,6 +82,18 @@ In Phase 3, you tackle deep HTTP protocol quirks, deserialization gadget chains,
 
 **Done When:** You consistently complete Expert labs and solve two randomized 3-stage Mystery Apps back-to-back within 3 hours using Burp Suite cleanly.
 
+### Phase 4: Professional — From Labs to Original Web Research
+
+After the labs, the next step is to understand new techniques early and adapt them.
+
+- [ ] Rebuild one **published research technique** in a local test app, and explain each parser or browser behavior it depends on
+- [ ] Write a small **Burp extension or BCheck** that automates a check you often do by hand
+- [ ] Finish the [Web LLM attacks](https://portswigger.net/web-security/llm-attacks) topic, then continue with [AI and LLM Security](../Defensive%20Security/AI-and-LLM-Security.md)
+
+**Portfolio Project:** Publish your Burp extension or BCheck with a vulnerable demo app, a safe version, and a short guide that shows when the check gives a wrong result.
+
+**Done When:** Your check finds the bug in the vulnerable app, stays quiet on the safe version, and works for another person after they read your guide.
+
 ---
 
 ## How to Do It (Hands-On Methodology & Practice)
@@ -136,5 +148,5 @@ Pair PortSwigger Academy modules with these TryHackMe rooms for proxy practice a
 ## How to Proceed Next
 
 - **Broaden Full-Stack Web & API Skills:** Pair PortSwigger labs with [Web Application Security](Web-Application-Security.md) and [API and GraphQL Hacking](API-and-GraphQL-Hacking.md).
-- **Apply Web Skills to Real-World Formats:** Continue into [Bug Bounty Methodology](Bug-Bounty-Methodology.md), [Source Code Review for Pentesters](Source-Code-Review-for-Pentesters.md), and [HackTheBox Roadmap](HackTheBox-Roadmap.md) (CBBH prep).
+- **Apply Web Skills to Real-World Formats:** Continue into [Bug Bounty Methodology](Bug-Bounty-Methodology.md), [Source Code Review for Pentesters](Source-Code-Review-for-Pentesters.md), and [HackTheBox Roadmap](HackTheBox-Roadmap.md) (CWES prep).
 - **Cross-Links:** [Offensive Security Index](README.md) · [Reconnaissance and Footprinting](Reconnaissance-and-Footprinting.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Guide](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)

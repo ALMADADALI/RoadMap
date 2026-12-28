@@ -118,6 +118,18 @@ In plain English, audits hurt only when teams scramble once a year taking manual
 
 > **Done When:** You can design an automated evidence collection checklist for SOC 2/ISO 27001, define RTO/RPO targets with a 3-2-1-1-0 backup architecture, and run a realistic tabletop exercise.
 
+### Phase 4: Professional — Risk in Money Terms and AI Governance
+
+Leaders fund what they understand. This phase turns risk into money and covers the newest governance area: AI.
+
+- [ ] Estimate risk as a **range of yearly loss** (how often it happens × how much it costs) using the FAIR approach, and state your assumptions
+- [ ] Map one control to **many frameworks** (ISO 27001, SOC 2, PCI DSS, NIST CSF 2.0) so teams collect evidence once
+- [ ] Learn **AI governance**: the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), ISO/IEC 42001, and the EU AI Act. A 2026 amendment moved its main high-risk rules to 2 December 2027, so always check the current legal text before you give dates to a client
+
+**Portfolio Project:** Create a GRC pack for a fictional 200-person company: risk register with money ranges, AI use policy, AI system inventory, vendor review, and a one-page board summary.
+
+> **Done When:** You can defend one risk estimate in front of a peer who plays the CFO, including your data source, your range, and what would change your mind.
+
 ---
 
 ## How to Do It (Hands-On Workflow & Practice)

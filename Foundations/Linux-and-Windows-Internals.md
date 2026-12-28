@@ -49,6 +49,18 @@ This roadmap teaches you how to navigate both Linux and Windows from the command
 
 **You are ready to move on when...** you can use PowerShell to list running processes with their parent PID and command line, query Security Event IDs `4624`/`4625` (logons), and explain what `lsass.exe` and the Registry `Run` key do.
 
+### Phase 4: Professional — Hardening and Troubleshooting Under Pressure
+
+Senior people understand why a system behaves as it does, even when no guide exists.
+
+- [ ] Trace a problem to its cause with **`strace`, `perf`, eBPF tools, Process Monitor, and WinDbg**
+- [ ] Study the **security boundary** features: namespaces, seccomp, SELinux or AppArmor, Windows integrity levels, and virtualization-based security
+- [ ] Apply a **CIS Benchmark with automation**, and document each setting you skip and the reason
+
+**Portfolio Project:** Write an Ansible or PowerShell DSC baseline for one Linux and one Windows system. Publish the before and after scan results and a list of approved exceptions.
+
+**You are ready to move on when...** your baseline runs twice without unexpected changes, the score improves, and you can explain any five settings without notes.
+
 ---
 
 ## How to Do It (Hands-On Practice)

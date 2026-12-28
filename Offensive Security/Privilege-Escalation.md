@@ -72,6 +72,18 @@ In Phase 3, you go beyond obvious misconfigurations into dynamic library resolut
 
 **Done When:** You can trace a missing `.so` or DLL in a lab binary using `strace` or `procmon`, compile a safe proof-of-concept payload, and identify when a kernel exploit is safe vs. likely to crash the host.
 
+### Phase 4: Professional — Finding New Paths and Fixing Root Causes
+
+Tools find known problems. Professionals find the custom script or service that no tool knows about.
+
+- [ ] Audit **custom software** by hand: installers, updaters, scheduled jobs, backup agents, and their file permissions
+- [ ] Check **macOS, containers, and managed cloud hosts**, where the usual Linux and Windows checklists miss important paths
+- [ ] Write **root-cause fixes**, such as a build template or Group Policy change, instead of a fix for one machine
+
+**Portfolio Project:** Build two lab VMs (Linux and Windows) with five planted weaknesses each. Publish the setup scripts, an audit guide, and a hardening script that fixes them all.
+
+**Done When:** Your hardening script closes all ten paths, normal services still work, and a second run changes nothing.
+
 ---
 
 ## How to Do It (Hands-On Methodology & Practice)

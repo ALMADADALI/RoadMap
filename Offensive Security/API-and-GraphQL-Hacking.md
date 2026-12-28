@@ -30,7 +30,7 @@ Build these fundamentals first so API requests, tokens, and proxy workflows feel
 
 ## Step-by-Step Learning Path
 
-Work through these three phases in order. Do not rush to automated scanners before you can spot an authorization bug by hand in Burp Repeater.
+Work through these four phases in order. Do not rush to automated scanners before you can spot an authorization bug by hand in Burp Repeater.
 
 ### Phase 1: Beginner — REST Anatomy, Postman, Burp, and BOLA/BFLA
 
@@ -64,6 +64,18 @@ Work through these three phases in order. Do not rush to automated scanners befo
 - [ ] Hunt **Shadow / Deprecated API Versions (API9:2023)**: compare `/api/v1/` and `/api/v2/` endpoints where older versions lack modern auth or rate-limiting middleware.
 
 > **Done When:** You can map an undocumented GraphQL API, execute an aliased/batched check in a lab, and chain an API discovery finding (like a leaked internal endpoint or ID) into a verified vulnerability.
+
+### Phase 4: Professional — Testing Whole API Ecosystems
+
+Real companies run hundreds of APIs. Professionals test the trust between them, not only single endpoints.
+
+- [ ] Build an **authorization matrix** (role × object × action) and automate it, so every endpoint is checked with every test account
+- [ ] Test **service-to-service trust**: gRPC, message queues, internal gateways, webhooks, and token scopes that are too wide
+- [ ] Test **business flows** end to end, such as refunds, invites, trials, and approvals, where each single request looks valid
+
+**Portfolio Project:** Pick an open-source API you run locally. Publish its authorization matrix, an automated test script, your findings, and a pull request or patch for one weakness.
+
+> **Done When:** Your script finds an authorization bug you added on purpose, and gives no false alarms on the fixed version.
 
 ---
 

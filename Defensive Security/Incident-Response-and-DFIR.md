@@ -27,7 +27,7 @@ Build these fundamentals before digging into memory dumps and forensic artifacts
 
 ## Step-by-Step Learning Path
 
-Follow these three phases from disciplined evidence handling, through OS artifact recovery, to memory forensics and full-scale ransomware containment.
+Follow these four phases from disciplined evidence handling, through OS artifact recovery, to memory forensics and full-scale ransomware containment.
 
 ---
 
@@ -120,6 +120,18 @@ RAM captures decrypted payloads, injected shellcode, hidden/unlinked processes, 
 - [ ] Build a combined CSV super-timeline using Eric Zimmerman tools or Plaso and trace an intrusion from initial click to persistence.
 
 > **Done When:** You can inspect an unfamiliar RAM dump in Volatility 3, spot an injected or masquerading process, dump its memory region for analysis, and map its network/disk activity onto a UTC timeline.
+
+### Phase 4: Professional — Leading a Major Incident
+
+Technical skill finds the attacker. Leadership decides how much damage the company takes.
+
+- [ ] Run the **incident commander** role: one decision maker, one written timeline, set update times, and separate technical and leadership channels
+- [ ] Work with legal, privacy, and communications teams on **notification deadlines**, evidence holds, and what can be said in public
+- [ ] Align your plan with [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), which ties incident response to the NIST CSF 2.0 functions
+
+**Portfolio Project:** Design and run a two-hour ransomware tabletop for a fictional company. Publish the scenario, timed events, decision log, and an after-action report with owners and due dates.
+
+> **Done When:** Your after-action report lists at least five improvements, and each one has an owner, a due date, and a test that proves it is finished.
 
 ---
 

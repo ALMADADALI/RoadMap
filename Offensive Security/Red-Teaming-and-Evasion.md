@@ -67,6 +67,18 @@ In Phase 3, you study how modern EDR agents actually monitor processes at runtim
 
 **Done When:** You can deploy Sysmon + Defender in a local Windows lab VM, execute a test technique, inspect the exact telemetry events generated (`4688`, Sysmon Event ID 1/3/10, `4104`), and write a MITRE ATT&CK-mapped purple-team summary showing both the attack path and the detection gap.
 
+### Phase 4: Professional — Threat-Led Operations and Purple Teaming
+
+The best red team result is a blue team that catches you faster next time.
+
+- [ ] Plan an **emulation of one real threat group**: choose techniques from public reporting, set goals, and agree on safety limits with a small trusted group
+- [ ] Manage **operational risk**: infrastructure security, client data, a kill date for every implant, and a full cleanup list
+- [ ] Run a **purple team** cycle after the operation: replay each step, record detection and response time, and retest the fixes
+
+**Portfolio Project:** In an isolated lab, emulate one public threat report with existing open-source tools. Publish the plan, the ATT&CK map, the telemetry for each step, and the new detections.
+
+**Done When:** The defender side of your lab detects more steps in the second run than in the first, and you can show both results side by side.
+
 ---
 
 ## How to Do It (Hands-On Methodology & Practice)

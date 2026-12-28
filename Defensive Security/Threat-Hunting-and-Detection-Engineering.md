@@ -114,6 +114,18 @@ In plain English, detections rot over time unless you feed them fresh real-world
 
 > **Done When:** You can read a fresh threat report or CVE advisory, extract its behavioral TTPs (not just hashes), write a detection rule, and prove with a controlled lab test that the rule fires end-to-end.
 
+### Phase 4: Professional — Detection Engineering as a Product
+
+A mature team can prove what it detects today and knows when a rule stops working.
+
+- [ ] Build a **detection pipeline**: a rule in Git, a schema check, a test against saved attack logs, a test against normal logs, then deployment
+- [ ] Find rules that **fail silently** by checking that each data source still arrives and that a scheduled test still fires
+- [ ] Score each detection for **robustness**: how cheaply could an attacker avoid it without giving up the goal?
+
+**Portfolio Project:** Publish a detection-as-code repo with at least eight Sigma rules, sample logs, automated tests, and a short design note for each rule that covers known ways around it.
+
+> **Done When:** If someone breaks a rule or a field name changes, your tests fail before the change reaches production.
+
 ---
 
 ## How to Do It (Hands-On Workflow & Practice)

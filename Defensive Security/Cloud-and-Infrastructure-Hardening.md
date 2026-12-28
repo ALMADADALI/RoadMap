@@ -115,6 +115,18 @@ In plain English, containers share the host Linux kernel—if you run a containe
 
 > **Done When:** You can scan images and K8s YAML for high/critical CVEs and misconfigurations with Trivy, enforce non-root `Restricted` Pod Security Standards, and explain how NetworkPolicies + Falco contain a compromised pod.
 
+### Phase 4: Professional — Multi-Account Cloud Architecture
+
+Senior cloud work is about limits that hold even when one team makes a mistake.
+
+- [ ] Design a **landing zone**: separate accounts or subscriptions for production, development, logging, and security tooling
+- [ ] Enforce **organization guardrails** (AWS SCPs, Azure Policy, or GCP Organization Policy) that block public storage, disabled logging, and unapproved regions
+- [ ] Replace long-lived access keys with **workload identity federation** (OIDC) for CI/CD, and test a **break-glass** account that raises an alert every time it is used
+
+**Portfolio Project:** Write a small landing zone in Terraform with a central log account, three guardrails, and keyless deployment from GitHub Actions. Include a diagram and a cost estimate.
+
+> **Done When:** You can try to turn off logging or create a public bucket as an administrator of the development account, and the guardrail stops you.
+
 ---
 
 ## How to Do It (Hands-On Workflow & Practice)

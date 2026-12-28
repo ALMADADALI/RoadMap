@@ -59,6 +59,18 @@ Track your progress by checking off each item as you practice it.
 
 **You are ready to move on when...** you have set up your Markdown notes, completed your first TryHackMe intro rooms, and picked a primary direction (Blue Team, Red Team, or Cloud/AppSec) to guide your long-term focus while finishing Foundations.
 
+### Phase 4: Professional — Thinking Like a Security Professional
+
+Tools change every year. Good judgment lasts for a whole career.
+
+- [ ] Write a **threat model** for a real service you use: what matters, who could attack it, how, and what you would do first
+- [ ] Compare **controls by cost and effect**, and accept that some risks are better accepted, shared, or avoided
+- [ ] Study one **public breach report** each month and write down the first missed chance to stop it
+
+**Portfolio Project:** Publish a three-page security review of a fictional small clinic: assets, threats, top five risks, a 90-day plan with a small budget, and what you chose not to do.
+
+**You are ready to move on when...** you can present your plan in five minutes to someone who does not work in IT, and they can repeat the top risk and the first action.
+
 ---
 
 ## How to Do It (Hands-On Practice)
