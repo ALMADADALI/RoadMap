@@ -27,7 +27,7 @@ Make sure you are comfortable with OS internals, event logs, and SIEM basics:
 
 Build your endpoint visibility layer by layer so you get rich signals without drowning your SIEM in noise.
 
-## Phase 1: How EDR Telemetry Works & Core Windows/Linux Signals
+### Phase 1: How EDR Telemetry Works & Core Windows/Linux Signals
 
 Understand what endpoints actually generate and how modern EDR sensors catch stealthy attackers.
 
@@ -44,7 +44,7 @@ Understand what endpoints actually generate and how modern EDR sensors catch ste
 
 **Done When:** You can explain the difference between signature AV, kernel callbacks, ETW, and AMSI, and verify that Command Line Process Auditing (`4688`) and PowerShell Script Block Logging (`4104`) are enabled on a lab Windows VM.
 
-## Phase 2: Deploying Sysmon, WEF & Linux `auditd` Safely
+### Phase 2: Deploying Sysmon, WEF & Linux `auditd` Safely
 
 Turn free OS capabilities into clean, noise-filtered telemetry across Windows and Linux fleets.
 
@@ -63,7 +63,7 @@ Turn free OS capabilities into clean, noise-filtered telemetry across Windows an
 
 **Done When:** You have Sysmon running with a tuned modular XML config on Windows and `auditd` running on Ubuntu, and can search for a test PowerShell download or `curl` execution by parent process and command line.
 
-## Phase 3: Open-Source XDR & Fleet Triage (Wazuh & Velociraptor)
+### Phase 3: Open-Source XDR & Fleet Triage (Wazuh & Velociraptor)
 
 Move from passive logging to active fleet-wide triage, live hunting, and host isolation.
 

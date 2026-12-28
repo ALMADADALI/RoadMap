@@ -20,7 +20,7 @@ This roadmap walks you through choosing a hypervisor, wiring safe isolated netwo
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Hypervisors, Hardware Sizing & Snapshots
+### Phase 1: Hypervisors, Hardware Sizing & Snapshots
 
 - [ ] **Understand Type 1 vs Type 2 Hypervisors** — Know the difference between **Type 2** hypervisors that run as apps inside Windows/macOS/Linux (VirtualBox, VMware Workstation/Fusion, UTM on Apple Silicon) and **Type 1** bare-metal hypervisors installed directly on spare hardware (Proxmox VE, ESXi, Hyper-V).
 - [ ] **Enable Hardware Virtualization** — Verify `VT-x` (Intel) or `AMD-V` is enabled in BIOS/UEFI so 64-bit VMs run smoothly instead of crawling or failing to boot.
@@ -30,7 +30,7 @@ This roadmap walks you through choosing a hypervisor, wiring safe isolated netwo
 
 **You are ready to move on when...** you have installed a hypervisor, booted your first Ubuntu or Kali Linux VM, taken a clean baseline snapshot, deliberately changed a harmless setting, and rolled back to the snapshot cleanly.
 
-## Phase 2: Virtual Networking & Lab Isolation
+### Phase 2: Virtual Networking & Lab Isolation
 
 - [ ] **Understand Bridged Mode (and When NOT to Use It)** — Bridged mode puts your VM directly onto your home Wi-Fi/router as if it were another laptop. **Never** run intentionally vulnerable VMs (like Metasploitable) in Bridged mode on a shared network.
 - [ ] **Use NAT / NAT Network** — Let VMs reach the internet safely to download updates while remaining hidden from incoming connections on your home LAN. Note that a **NAT Network** (not plain single-VM NAT) lets multiple VMs talk to each other.
@@ -40,7 +40,7 @@ This roadmap walks you through choosing a hypervisor, wiring safe isolated netwo
 
 **You are ready to move on when...** you can draw your virtual lab's network diagram, explain the difference between Bridged, NAT Network, and Host-Only, and verify two VMs on the same Host-Only subnet can `ping` each other while having no internet access.
 
-## Phase 3: Building the 3-Machine Security Home Lab
+### Phase 3: Building the 3-Machine Security Home Lab
 
 - [ ] **VM 1 — Attack / Analysis Workstation** — Deploy **Kali Linux** (or Ubuntu Desktop with security tools) with `2 vCPU`, `4 GB RAM`. Use it for scanning, scripting, Wireshark, and browser proxies.
 - [ ] **VM 2 — Target & Defender Server (Ubuntu Server)** — Deploy **Ubuntu Server** (`2 vCPU`, `2–4 GB RAM`) running Docker/test web apps (like OWASP Juice Shop) or a free SIEM/EDR collector (Wazuh or Splunk Free).

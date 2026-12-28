@@ -32,7 +32,7 @@ Build these fundamentals first so API requests, tokens, and proxy workflows feel
 
 Work through these three phases in order. Do not rush to automated scanners before you can spot an authorization bug by hand in Burp Repeater.
 
-## Phase 1: Beginner — REST Anatomy, Postman, Burp, and BOLA/BFLA
+### Phase 1: Beginner — REST Anatomy, Postman, Burp, and BOLA/BFLA
 
 - [ ] Learn the difference between REST endpoints, HTTP verbs (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`), and JSON/XML payloads.
 - [ ] Configure a clean proxy chain: Postman or `curl` -> Burp Suite (`127.0.0.1:8080`) -> target API lab.
@@ -43,7 +43,7 @@ Work through these three phases in order. Do not rush to automated scanners befo
 
 > **Done When:** You can import a Swagger/OpenAPI file into Postman, route traffic through Burp Suite, and reliably verify BOLA and BFLA flaws between two test users on OWASP crAPI or vAPI without guessing blindly.
 
-## Phase 2: Intermediate — JWT, OAuth2, Mass Assignment, and Rate Limits
+### Phase 2: Intermediate — JWT, OAuth2, Mass Assignment, and Rate Limits
 
 - [ ] Decode and analyze **JWTs** (`header.payload.signature`): test `alg: none`, weak HMAC secrets, `kid` injection, and RS256-to-HS256 key confusion.
 - [ ] Audit **OAuth 2.0** flows for `redirect_uri` bypasses, missing `state` CSRF checks, authorization code reuse, and implicit token leaks in browser history or `Referer` headers.
@@ -54,7 +54,7 @@ Work through these three phases in order. Do not rush to automated scanners befo
 
 > **Done When:** You can set up Burp Autorize to test an entire API collection in one pass, catch at least one mass-assignment or JWT flaw, and explain how OAuth `redirect_uri` validation fails.
 
-## Phase 3: Advanced — GraphQL, API Gateway Bypasses, and Chaining
+### Phase 3: Advanced — GraphQL, API Gateway Bypasses, and Chaining
 
 - [ ] Understand **GraphQL** building blocks: single endpoint (`/graphql`, `/api/graphql`), **Queries** (reads), **Mutations** (writes), **Subscriptions**, and **Fragments**.
 - [ ] Test for **Introspection exposure** and reconstruct schemas when introspection is disabled using field suggestion error messages (e.g., with `clairvoyance`).

@@ -2,6 +2,8 @@
 
 A structured, end-to-end cybersecurity curriculum curated by [CYBER MIND SPACE](https://www.cybermindspace.com/).
 
+**[Open the interactive roadmap](https://almadadali.github.io/RoadMap/)** to explore every topic on one map.
+
 This repository is designed so students never have to guess **what to learn**, **how to practice**, **what mistakes to avoid**, or **what step comes next**. Every roadmap is written in clear, approachable English and organized from core IT fundamentals through specialized offensive and defensive tracks.
 
 ---
@@ -14,7 +16,7 @@ This repository is designed so students never have to guess **what to learn**, *
 | **Offensive Security** | 18 domain and platform roadmaps covering web, APIs, Active Directory, exploit dev, cloud, and red teaming | [Offensive Security](Offensive%20Security/README.md) |
 | **Defensive Security** | 15 blue-team roadmaps covering SOC, SIEM, DFIR, malware analysis, threat hunting, detection, cloud defense, and GRC | [Defensive Security](Defensive%20Security/README.md) |
 | **OSINT Roadmap** | 9 structured open-source intelligence modules from IP/domain recon to geolocation | [OSINT Roadmap](OSINT%20Roadmap/README.md) |
-| **Android Hacking** | Complete Android Hacker's Handbook covering ecosystem, app security, rooting, kernel, and hardware | [Android Hacking](Android%20Hacking/README.md) |
+| **Android Hacking** | Study path for Android security, with a chapter guide to the *Android Hacker’s Handbook* | [Android Hacking](Android%20Hacking/README.md) |
 | **TryHackMe RoadMap** | 360 categorized TryHackMe rooms organized across 24 skill areas from intro to hard CTFs | [TryHackMe RoadMap](TryHackMe%20RoadMap/README.md) |
 
 ---
@@ -125,9 +127,9 @@ Every topic roadmap uses the same student-first structure so you always know how
 
 ### 4. Specialized Guides & Lab Compendiums
 
-- **OSINT Roadmap** (`OSINT Roadmap/`): [Overview](OSINT%20Roadmap/README.md) | [OSINT_RoadMap.docx](OSINT%20Roadmap/OSINT_RoadMap.docx) (9 modules covering IP/domain intel, username tracking, image forensics, phone/email OSINT, breach hunting, crypto tracing, and geolocation)
-- **Android Hacking** (`Android Hacking/`): [Repository Overview](Android%20Hacking/README.md) | [Android Hacker's Handbook Overview](Android%20Hacking/Android%20Hacker%E2%80%99s%20Handbook/README.md) | [Full Handbook PDF](Android%20Hacking/Android%20Hacker%E2%80%99s%20Handbook/Andriod%20hackers%20Handbook%20by%20Cyber%20Mind%20Space.pdf) (13 chapters plus Appendices A–C)
-- **TryHackMe RoadMap** (`TryHackMe RoadMap/`): [Overview](TryHackMe%20RoadMap/README.md) | [Tryhackme Roadmap.docx](TryHackMe%20RoadMap/Tryhackme%20Roadmap.docx) (360 rooms across 24 categories)
+- **OSINT Roadmap** (`OSINT Roadmap/`): [Overview](OSINT%20Roadmap/README.md) | [OSINT Tools by Module](OSINT%20Roadmap/OSINT-Tools.md) (9 modules covering IP/domain intel, username tracking, image forensics, phone/email OSINT, breach hunting, crypto tracing, and geolocation)
+- **Android Hacking** (`Android Hacking/`): [Overview](Android%20Hacking/README.md) | [Android Hacker’s Handbook Reading Guide](Android%20Hacking/Android%20Hacker%E2%80%99s%20Handbook/README.md) (chapter list for 13 chapters plus Appendices A–C)
+- **TryHackMe RoadMap** (`TryHackMe RoadMap/`): [Overview](TryHackMe%20RoadMap/README.md) | [TryHackMe Rooms by Category](TryHackMe%20RoadMap/TryHackMe-Rooms.md) (360 rooms across 24 categories)
 
 ---
 

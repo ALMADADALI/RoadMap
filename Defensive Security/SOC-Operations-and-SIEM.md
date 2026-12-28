@@ -31,16 +31,16 @@ Work through these three phases in order: learn what logs tell you, master searc
 
 ---
 
-## Phase 1: Tier 1–3 SOC Workflows & Telemetry Fundamentals
+### Phase 1: Tier 1–3 SOC Workflows & Telemetry Fundamentals
 
 In plain English, this phase teaches you how a security operations team divides work and which "black box" flight recorders on a computer or network actually contain the answers you need.
 
-### SOC Tier Structure & Escalation
+#### SOC Tier Structure & Escalation
 - **Tier 1 (Alert Triage & Monitoring)**: Watches the live alert queue, checks if an alert is a **True Positive (TP)** (real attack), **Benign True Positive (BTP)** (real rule match, e.g., an authorized pentest or IT script), or **False Positive (FP)** (bad rule logic), enriches IPs/hashes, documents the evidence, and escalates real incidents fast.
 - **Tier 2 (Incident Investigation & Containment)**: Picks up escalated alerts, checks neighboring hosts, builds a full timeline from initial click to current state, isolates infected endpoints, disables compromised accounts, and coordinates with IT/IR.
 - **Tier 3 (Threat Hunting & Engineering)**: Hunts proactively for quiet attackers who slipped past existing alerts, writes new detection rules, validates them with purple-team tests, and fixes broken log parsers.
 
-### Essential Telemetry Sources (Know What Each Log Proves)
+#### Essential Telemetry Sources (Know What Each Log Proves)
 - **Windows Endpoint Logs**:
   - `Security.evtx`: `4624` (successful logon — check Logon Type `2` local, `3` network/SMB, `10` RDP), `4625` (failed logon), `4688` (process creation — enable command-line auditing), `4697`/`4698` (service/scheduled task created), `4720` (user created), `4768`/`4769` (Kerberos TGT/TGS).
   - `Sysmon`: Event ID `1` (process tree + hashes + parent), `3` (network connection), `7` (DLL loaded), `8` (CreateRemoteThread), `10` (LSASS memory access), `11` (file created), `12/13/14` (registry edits), `22` (DNS query per process).
@@ -49,7 +49,7 @@ In plain English, this phase teaches you how a security operations team divides 
 - **Network Telemetry**: Firewall allow/deny logs (watch outbound denies too—they catch scanning and blocked C2), DNS query logs, HTTP proxy logs, Zeek (`conn.log`, `dns.log`, `http.log`), VPN/RADIUS logins.
 - **Identity & Cloud**: Active Directory Domain Controller logs, Entra ID / Okta sign-in and audit logs, AWS CloudTrail, Microsoft 365 Unified Audit Log.
 
-### Phase 1 Checklist
+#### Phase 1 Checklist
 - [ ] Explain the difference between TP, BTP, and FP using concrete examples.
 - [ ] Memorize the top 10 Windows Security + Sysmon Event IDs (`4624`, `4625`, `4688`, `4698`, `4720`, `Sysmon 1`, `3`, `10`, `11`, `22`) and PowerShell `4104`.
 - [ ] Trace a single login from VPN/IdP -> Firewall -> Endpoint `4624` -> Process `Sysmon 1` on paper.
@@ -59,22 +59,22 @@ In plain English, this phase teaches you how a security operations team divides 
 
 ---
 
-## Phase 2: Log Pipelines & SIEM Platforms (Splunk, Elastic, Wazuh)
+### Phase 2: Log Pipelines & SIEM Platforms (Splunk, Elastic, Wazuh)
 
 In plain English, logs do not magically appear in a search bar. They travel through a pipeline: agent -> shipper/buffer -> parser -> database. Knowing the pipeline helps you spot when logs are missing or fields are parsed wrong.
 
-### Log Ingestion Architecture (4 Stages)
+#### Log Ingestion Architecture (4 Stages)
 1. **Collection / Agents**: Lightweight forwarders on endpoints and servers (`Splunk Universal Forwarder`, `Elastic Agent / Beats`, `Wazuh Agent`, `FluentBit`, `Syslog-ng / Rsyslog`).
 2. **Transport & Buffering**: Message queues (`Kafka`, `Redis`, `Logstash`, `Cribl`) absorb sudden traffic spikes (like a DDoS or worm outbreak) and drop/route noisy debug logs before they burn your SIEM license.
 3. **Parsing, Normalization & Enrichment**: Extracting clean fields (`src_ip`, `user`, `process_name`) with regex/grok and mapping every vendor to one common naming scheme—Splunk **CIM** (Common Information Model), Elastic **ECS** (Elastic Common Schema), or **OCSF**—then adding GeoIP, asset owner, and Threat Intel tags.
 4. **Storage & Retention Tiers**: **Hot** (fast SSD, last 30–90 days for active queries) -> **Warm** -> **Cold / Frozen** (cheap object storage kept 1+ years for audits and deep IR).
 
-### SIEM Query Fluency
+#### SIEM Query Fluency
 - **Splunk (SPL)**: Pipe-driven (`search | where | stats | table | sort`). Great for rapid aggregations and ad-hoc pivoting.
 - **Elastic / ELK / Elastic Security (KQL & EQL)**: Clean `field : value` syntax (`process.name : "powershell.exe" and process.parent.name : ("winword.exe" or "excel.exe")`) plus EQL sequence matching for multi-step behavior.
 - **Wazuh (Open-Source SIEM/XDR)**: Manager + Indexer + Dashboard using OSSEC XML decoders/rules, built-in File Integrity Monitoring (FIM), Security Configuration Assessment (SCA against CIS benchmarks), and optional active response scripts.
 
-### Phase 2 Checklist
+#### Phase 2 Checklist
 - [ ] Stand up a small local lab (Splunk Free, Elastic, or Wazuh OVA/Docker) and ingest Windows Sysmon + Linux `auth.log`.
 - [ ] Write queries that filter by time window, aggregate counts with `stats` / aggregations, and exclude known noise cleanly.
 - [ ] Explain why normalized schemas (CIM / ECS / OCSF) matter when writing one rule across Cisco, Palo Alto, and Windows firewalls.
@@ -84,17 +84,17 @@ In plain English, logs do not magically appear in a search bar. They travel thro
 
 ---
 
-## Phase 3: Alert Triage, Playbooks & Use-Case Tuning
+### Phase 3: Alert Triage, Playbooks & Use-Case Tuning
 
 In plain English, an alert is just a question ("Hey, did something bad happen here?"), never a verdict. This phase teaches you how to answer that question reliably, build repeatable playbooks, and tune rules so your team trusts every alert.
 
-### Repeatable 4-Step Alert Triage Checklist
+#### Repeatable 4-Step Alert Triage Checklist
 1. **Who / What / Where / When**: Identify exact hostname, IP, user account (standard user vs. local admin vs. Domain Admin vs. service account), asset criticality, and full process chain (`Grandparent -> Parent -> Child`).
 2. **Validate Legitimacy**: Is the binary signed by a trusted vendor? Is it sitting in its real folder (`C:\Windows\System32\`) or masquerading in `C:\Users\Public\`? Was there an approved change-management ticket or IT deployment?
 3. **Pivot & Scope (The +/- 24-Hour Window)**: Never look at one event in isolation. Check what happened 15 minutes before (email/browser download? RDP login?) and what happened right after (new files, DNS lookups, outbound connections, other hosts touched by the same user or source IP).
 4. **Enrich, Decide & Act**: Check unknown hashes/IPs/domains in VirusTotal, MISP, or AbuseIPDB. Record `TP` / `BTP` / `FP` with evidence, then trigger containment if active malice is confirmed.
 
-### Playbooks & SOAR Automation
+#### Playbooks & SOAR Automation
 - Keep concise, step-by-step runbooks for your highest-frequency alert types:
   - Phishing link click / malicious attachment
   - Impossible travel / credential stuffing / MFA fatigue (push bombing)
@@ -103,12 +103,12 @@ In plain English, an alert is just a question ("Hey, did something bad happen he
   - Canary file / mass file rename (ransomware early warning)
 - **Automate Safely**: Auto-run *read-only enrichment* (WHOIS, GeoIP, VirusTotal hash check, AD user department lookup, recent ticket check) on every alert. Put human approval gates in front of *destructive containment* (never auto-isolate Domain Controllers, hypervisors, or core payment databases).
 
-### Use-Case Tuning & SOC Health Metrics
+#### Use-Case Tuning & SOC Health Metrics
 - Track **False Positive Rate (FPR)**, **MTTD** (Mean Time to Detect), **MTTR** (Mean Time to Respond), and **alerts per analyst shift**.
 - When tuning out noisy benign alerts, suppress **specific combinations** (Signer + Exact Path + Parent Process + Command-Line Hash/Regex) with an expiration review date—never broad wildcards.
 - Re-test tuned rules using **Atomic Red Team** to prove the rule still catches the real attack after your exclusion was added.
 
-### Phase 3 Checklist
+#### Phase 3 Checklist
 - [ ] Write a 1-page triage playbook for "Brute Force Followed by Successful Logon" and "Encoded PowerShell from Office".
 - [ ] Practice enriching IOCs in MISP via [BT: MISP](https://tryhackme.com/room/btmisp).
 - [ ] Run a full multi-host investigation in [Investigating Windows 2.0](https://tryhackme.com/room/investigatingwindows2) and [REvil Corp](https://tryhackme.com/room/revilcorp).
@@ -135,8 +135,11 @@ Image="*\\powershell.exe"
 **2. Splunk SPL — Brute Force Followed by Success (Same Source IP Within 15 Minutes)**
 ```spl
 index=windows sourcetype="WinEventLog:Security" (EventCode=4625 OR EventCode=4624)
-| stats count(eval(EventCode=4625)) as failed_logins count(eval(EventCode=4624)) as success_logins values(Account_Name) as users by src_ip, host
-| where failed_logins >= 10 AND success_logins >= 1
+| sort 0 _time
+| streamstats time_window=15m count(eval(EventCode=4625)) as failed_last_15m by src_ip, host
+| where EventCode=4624 AND failed_last_15m >= 10
+| stats min(_time) as first_success max(failed_last_15m) as failed_logins values(Account_Name) as users by src_ip, host
+| convert ctime(first_success)
 | sort - failed_logins
 ```
 

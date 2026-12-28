@@ -29,11 +29,11 @@ Work from foundational OS/network baselines and patching, to cloud IAM and audit
 
 ---
 
-## Phase 1: Zero Trust, CIS Benchmarks & Vulnerability Management
+### Phase 1: Zero Trust, CIS Benchmarks & Vulnerability Management
 
 In plain English, you cannot secure servers you don't know exist, and leaving old protocols or unpatched CVEs sitting around gives attackers free entry. Phase 1 gets your baseline infrastructure clean.
 
-### Zero Trust Architecture (NIST SP 800-207)
+#### Zero Trust Architecture (NIST SP 800-207)
 - **Assume Breach**: Never trust a laptop or server just because it sits on the "corporate LAN" or VPN.
 - **Five Practical Pillars**:
   1. **Strong Identity**: Phishing-resistant MFA (FIDO2/WebAuthn) + Conditional Access.
@@ -42,19 +42,19 @@ In plain English, you cannot secure servers you don't know exist, and leaving ol
   4. **Least Privilege & Just-in-Time (JIT)**: Grant admin rights only when needed and expire them automatically.
   5. **Continuous Telemetry**: Log every auth and configuration change centrally.
 
-### CIS Benchmarks & OS Hardening
+#### CIS Benchmarks & OS Hardening
 - Apply **CIS Benchmarks** systematically (Level 1 = safe general server baseline; Level 2 = high-security environments):
   - Kill legacy/insecure protocols: disable `SMBv1`, `LLMNR`, `NetBIOS`, `TLS 1.0/1.1`, Telnet, and `SSH` password/root login.
   - Enforce disk encryption (`BitLocker`, `FileVault`, `LUKS`), host firewalls (`ufw`/`nftables`/Windows Defender Firewall), and application allowlisting (`AppLocker` / `WDAC`) where feasible.
   - Automate drift checking with **Ansible**, **OpenSCAP**, or **Wazuh SCA** so servers don't quietly drift out of compliance over time.
 
-### Vulnerability Management Lifecycle
+#### Vulnerability Management Lifecycle
 1. **Asset Discovery & Inventory**: Maintain a live list of every server, cloud account, container, and public IP.
 2. **Authenticated & Unauthenticated Scanning**: Run **OpenVAS (Greenbone)**, **Nessus**, **Qualys**, or **Nexpose** *with credentials* (authenticated scans see missing local packages/registry patches that external scans completely miss).
 3. **Risk-Based Prioritization**: Never sort blindly by CVSS score alone—combine **EPSS** (exploit probability), **CISA KEV** (actually exploited in the wild right now), internet exposure, and business criticality.
 4. **Patch & Compensating Controls**: Enforce clear SLAs (e.g., internet-facing CISA KEV in 48–72 hours), apply virtual patches (WAF/IPS) if a legacy app requires a weekend maintenance window, and always re-scan to verify the fix stuck.
 
-### Phase 1 Checklist
+#### Phase 1 Checklist
 - [ ] Explain the difference between authenticated and unauthenticated vulnerability scanning—and why unauthenticated scans miss half the picture.
 - [ ] Prioritize three sample CVEs using **CISA KEV + EPSS + Exposure** instead of raw CVSS alone.
 - [ ] Complete [OpenVAS](https://tryhackme.com/room/openvas) and [Nessus](https://tryhackme.com/room/rpnessusredux).
@@ -64,17 +64,17 @@ In plain English, you cannot secure servers you don't know exist, and leaving ol
 
 ---
 
-## Phase 2: Cloud Security (IAM, CloudTrail & GuardDuty)
+### Phase 2: Cloud Security (IAM, CloudTrail & GuardDuty)
 
 In plain English, in the cloud, **IAM permissions are the new network firewall**. One leaked API key or overly permissive role (`*:*`) lets an attacker read your databases or spin up 500 crypto-miners from anywhere on Earth.
 
-### Identity & Access Management (IAM) Least Privilege
+#### Identity & Access Management (IAM) Least Privilege
 - **Kill Static Long-Lived Keys**: Replace permanent `AWS_ACCESS_KEY_ID` keys with short-lived temporary tokens via **IAM Roles** and **OIDC federation** (e.g., GitHub Actions assuming a role via OIDC instead of storing static secrets).
 - **Protect Root & Break-Glass Accounts**: Hardware MFA on root, zero root access keys, and monitor every single root login as a P1 alert.
 - **Guardrails at Org Level**: Use AWS **Service Control Policies (SCPs)** or Azure Policy to forbid disabling CloudTrail, block public S3 buckets account-wide, and restrict unused regions.
 - **Audit Over-Privileged Roles**: Hunt `*:*`, `iam:PassRole`, and `sts:AssumeRole` escalation chains using **IAM Access Analyzer**, **Prowler**, or **ScoutSuite**.
 
-### Cloud Telemetry & Posture Hardening
+#### Cloud Telemetry & Posture Hardening
 - **Audit Logs (`CloudTrail`, Azure Activity Logs, GCP Cloud Audit Logs)**: Enable multi-region Organization trails, enable log file integrity validation, and ship logs into a **separate locked-down security log-archive account** so an attacker who owns an app account cannot erase their tracks.
 - **Threat Detection (`GuardDuty` / `Security Hub` / `Defender for Cloud`)**: Alert immediately on `ConsoleLogin` without MFA, `DeleteTrail` / `StopLogging`, unusual EC2 DNS/crypto-mining traffic, and VPC Flow Log anomalies.
 - **Must-Do Cloud Defaults**:
@@ -82,7 +82,7 @@ In plain English, in the cloud, **IAM permissions are the new network firewall**
   - Enforce **IMDSv2** (`HttpTokens=required`) on EC2 instances to block SSRF metadata credential theft (`169.254.169.254`).
   - Encrypt EBS, RDS, and storage buckets with KMS, and ban `0.0.0.0/0` ingress on SSH (`22`), RDP (`3389`), and database ports.
 
-### Phase 2 Checklist
+#### Phase 2 Checklist
 - [ ] Explain how **IMDSv2** stops classic SSRF attacks from stealing EC2 IAM credentials.
 - [ ] Explain why CloudTrail logs should be shipped to an isolated security archive account.
 - [ ] Review an IAM policy JSON snippet and tighten `*` actions/resources down to least privilege.
@@ -92,22 +92,22 @@ In plain English, in the cloud, **IAM permissions are the new network firewall**
 
 ---
 
-## Phase 3: Container & Kubernetes Hardening
+### Phase 3: Container & Kubernetes Hardening
 
 In plain English, containers share the host Linux kernel—if you run a container as `root` with extra privileges or mount the Docker socket, a container breakout hands over the entire host node. Phase 3 locks down both images and cluster runtime.
 
-### Container Image & Runtime Security
+#### Container Image & Runtime Security
 - **Minimal Base Images**: Use `distroless` or `alpine` with multi-stage builds so compilers, `curl`, `bash`, and package managers never ship to production.
 - **Non-Root & Read-Only**: Set `USER 10001` in your `Dockerfile`, drop all Linux capabilities (`--cap-drop=ALL`), mount the root filesystem read-only (`readOnlyRootFilesystem: true`), and **never** mount `/var/run/docker.sock` inside untrusted workloads.
 - **Image & IaC Scanning**: Scan container images and Kubernetes YAML/Terraform manifests in CI/CD with **Trivy** or **Anchore / Grype** before deploy.
 
-### Kubernetes Cluster Hardening
+#### Kubernetes Cluster Hardening
 - **Control Plane & Nodes**: Encrypt `etcd` at rest, lock down `kube-apiserver` network access, disable anonymous auth, and audit clusters against the CIS Kubernetes Benchmark using **`kube-bench`**.
 - **RBAC & ServiceAccounts**: Never hand out `cluster-admin` to app pods; set `automountServiceAccountToken: false` on pods that don't need to call the Kubernetes API.
 - **Pod Security Standards (PSS)**: Enforce the `Restricted` profile via namespace labels—blocking `privileged: true`, `hostPID`, `hostNetwork`, and `hostPath` mounts.
 - **NetworkPolicies & Runtime Detection**: Apply default-deny ingress/egress `NetworkPolicy` per namespace so pods can only talk to intended services; run eBPF runtime monitoring (**Sysdig Falco** or Tetragon) to alert if someone opens an interactive shell or reads `/etc/shadow` inside a live container.
 
-### Phase 3 Checklist
+#### Phase 3 Checklist
 - [ ] Write or refactor a `Dockerfile` to use multi-stage builds and a non-root `USER`.
 - [ ] Scan a public container image and a sample Kubernetes manifest directory using `trivy image` and `trivy config`.
 - [ ] Explain what `privileged: true`, `hostPath`, and `/var/run/docker.sock` allow an attacker to do on a node.

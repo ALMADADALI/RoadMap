@@ -30,7 +30,7 @@ Jumping straight into Medium HTB boxes before knowing basic Linux, HTTP, and sca
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Beginner — Starting Point and Easy Machines
+### Phase 1: Beginner — Starting Point and Easy Machines
 
 In Phase 1, you get comfortable connecting over OpenVPN, enumerating single services without step-by-step handholding, and solving Easy machines cleanly.
 
@@ -42,7 +42,7 @@ In Phase 1, you get comfortable connecting over OpenVPN, enumerating single serv
 
 **Done When:** You can connect to a brand-new Easy machine, enumerate it from scratch, capture both `user.txt` and `root.txt` with clean notes—and write a short walkthrough explaining every step—on at least 10 boxes without looking up a writeup first.
 
-## Phase 2: Intermediate — Medium Boxes and Specialized Tracks
+### Phase 2: Intermediate — Medium Boxes and Specialized Tracks
 
 In Phase 2, boxes stop giving you one-click CVEs. You learn to chain multiple findings across web apps, internal APIs, Active Directory, and custom binaries.
 
@@ -57,7 +57,7 @@ In Phase 2, boxes stop giving you one-click CVEs. You learn to chain multiple fi
 
 **Done When:** You can solve Medium Active Directory and multi-step Web boxes reliably, script a blind SQLi or custom exploit in Python when needed, and pivot through a DMZ host using `ligolo-ng` or `chisel`.
 
-## Phase 3: Advanced — Hard/Insane Boxes, Pro Labs, and Certifications
+### Phase 3: Advanced — Hard/Insane Boxes, Pro Labs, and Certifications
 
 In Phase 3, you simulate full enterprise engagements, audit real source code, and prepare for practical hands-on certifications.
 
@@ -132,7 +132,7 @@ Use these TryHackMe Easy, Medium, and Hard CTF rooms from the [TryHackMe Rooms R
 - **Platforms:** [Hack The Box](https://www.hackthebox.com/), [HTB Academy](https://academy.hackthebox.com/), [TryHackMe](https://tryhackme.com/)
 - **Enumeration & Wordlists:** [SecLists](https://github.com/danielmiessler/SecLists), [ffuf](https://github.com/ffuf/ffuf), [NetExec](https://github.com/Pennyw0rth/NetExec), [PEASS-ng](https://github.com/carlospolop/PEASS-ng)
 - **Pivoting & Exploitation:** [ligolo-ng](https://github.com/nicocha30/ligolo-ng), [chisel](https://github.com/jpillora/chisel), [Impacket](https://github.com/fortra/impacket), [Pwntools](https://github.com/Gallopsled/pwntools)
-- **Note-Taking & Reporting:** [Obsidian](https://obsidian.md/), [SysReptor](https://github.com/Syslifters/sysreptor), [Offensive Cheat Sheets](../../app/cheatsheets.md)
+- **Note-Taking & Reporting:** [Obsidian](https://obsidian.md/), [SysReptor](https://github.com/Syslifters/sysreptor), [HighOn.Coffee Pentest Cheat Sheet](https://highon.coffee/blog/penetration-testing-tools-cheat-sheet/)
 
 ---
 
@@ -143,4 +143,4 @@ Use these TryHackMe Easy, Medium, and Hard CTF rooms from the [TryHackMe Rooms R
   - [Privilege Escalation](Privilege-Escalation.md) for turning user flags into `root`/`SYSTEM`
   - [Active Directory and Windows Attacks](Active-Directory-and-Windows-Attacks.md) & [Network Pentesting and Pivoting](Network-Pentesting-and-Pivoting.md) for AD & Pro Labs
   - [Pentest Reporting and Client Communication](Pentest-Reporting-and-Client-Communication.md) for CPTS-style reporting
-- **Cross-Links:** [Offensive Security Index](README.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Handbook](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)
+- **Cross-Links:** [Offensive Security Index](README.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Guide](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)

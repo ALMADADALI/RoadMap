@@ -30,7 +30,7 @@ Make sure you have basic HTTP and proxy fundamentals down so Burp Suite feels na
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Beginner — Apprentice Labs and Burp Suite Fundamentals
+### Phase 1: Beginner — Apprentice Labs and Burp Suite Fundamentals
 
 In Phase 1, you build fluent Burp Suite habits and solve every **Apprentice** lab so basic web bugs become instant reflexes.
 
@@ -45,11 +45,11 @@ In Phase 1, you build fluent Burp Suite habits and solve every **Apprentice** la
 
 **Done When:** You have solved all Apprentice-level labs across the core OWASP topics without peeking at the solution box before trying at least three distinct payloads in Burp Repeater.
 
-## Phase 2: Intermediate — Practitioner Labs and Chained Exploitation
+### Phase 2: Intermediate — Practitioner Labs and Chained Exploitation
 
 In Phase 2, you move from simple proof-of-concept inputs into blind extraction, filter bypasses, modern auth protocols, and race conditions.
 
-### Injection & Server-Side Modules
+#### Injection & Server-Side Modules
 - [ ] Complete **SQL Injection (Practitioner)**: Oracle/MySQL/PostgreSQL/MSSQL fingerprinting, Blind Boolean conditional responses/errors, Time-based (`pg_sleep`, `WAITFOR DELAY`), OOB DNS/HTTP via Collaborator, and XML encoding filter bypasses
 - [ ] Complete **NoSQL Injection**: operator injection (`$ne`, `$gt`, `$where`, `$regex`) for login bypass and blind character-by-character extraction
 - [ ] Complete **OS Command Injection & XXE**: blind command injection via output redirection or Collaborator OOB; XXE file read, blind XXE via external DTDs, `XInclude`, and SVG upload XXE
@@ -57,7 +57,7 @@ In Phase 2, you move from simple proof-of-concept inputs into blind extraction, 
 - [ ] Complete **Server-Side Template Injection (SSTI)**: fingerprint ERB, Tornado, Jinja2, Freemarker, Handlebars, and Velocity and escalate to RCE via object gadgets
 - [ ] Complete **File Upload (Practitioner)**: `Content-Type` spoofing, path traversal in `Content-Disposition` filenames, uploading `.htaccess`/`web.config`, and polyglot image webshells
 
-### Client-Side, Auth, and Protocol Modules
+#### Client-Side, Auth, and Protocol Modules
 - [ ] Complete **XSS (Practitioner)**: bypass tag/attribute blocklists, break out of JS strings/template literals, escape AngularJS/Vue sandboxes, and weaponize XSS to steal cookies/CSRF tokens or change account email
 - [ ] Complete **CORS, CSRF, & WebSockets**: `Origin` reflection + credentials, `null` origin trust, CSRF `Referer`/token validation bypasses, `SameSite` Lax/Strict bypasses, and Cross-Site WebSocket Hijacking (CSWSH)
 - [ ] Complete **JWT, OAuth 2.0, & Auth (Practitioner)**: `alg: none`, weak HMAC cracking, `jwk`/`jku` header injection, `kid` path traversal, OAuth `redirect_uri` flaws, and MFA/2FA logic bypasses
@@ -66,7 +66,7 @@ In Phase 2, you move from simple proof-of-concept inputs into blind extraction, 
 
 **Done When:** You can solve Practitioner Mystery Labs without looking up the vulnerability category ahead of time—identifying the bug class purely by inspecting HTTP responses in Burp.
 
-## Phase 3: Advanced — Expert Labs and BSCP Exam Preparation
+### Phase 3: Advanced — Expert Labs and BSCP Exam Preparation
 
 In Phase 3, you tackle deep HTTP protocol quirks, deserialization gadget chains, prototype pollution, and timed 3-stage exam simulations.
 
@@ -129,7 +129,7 @@ Pair PortSwigger Academy modules with these TryHackMe rooms for proxy practice a
 - **Proxy:** [Burp Suite Community Edition](https://portswigger.net/burp/communitydownload), [OWASP ZAP](https://www.zaproxy.org/)
 - **Key BApp Extensions:** `Param Miner`, `JWT Editor`, `HTTP Request Smuggler`, `Autorize`, `Turbo Intruder`
 - **Exam Guide:** [PortSwigger BSCP Certification Overview](https://portswigger.net/web-security/certification)
-- **Cheat Sheets:** [Offensive Cheat Sheets](../../app/cheatsheets.md) & [PortSwigger XSS Cheat Sheet](https://portswigger.net/web-security/cross-site-scripting/cheat-sheet)
+- **Cheat Sheets:** [Pentest Book](https://pentestbook.six2dez.com/) & [PortSwigger XSS Cheat Sheet](https://portswigger.net/web-security/cross-site-scripting/cheat-sheet)
 
 ---
 
@@ -137,4 +137,4 @@ Pair PortSwigger Academy modules with these TryHackMe rooms for proxy practice a
 
 - **Broaden Full-Stack Web & API Skills:** Pair PortSwigger labs with [Web Application Security](Web-Application-Security.md) and [API and GraphQL Hacking](API-and-GraphQL-Hacking.md).
 - **Apply Web Skills to Real-World Formats:** Continue into [Bug Bounty Methodology](Bug-Bounty-Methodology.md), [Source Code Review for Pentesters](Source-Code-Review-for-Pentesters.md), and [HackTheBox Roadmap](HackTheBox-Roadmap.md) (CBBH prep).
-- **Cross-Links:** [Offensive Security Index](README.md) · [Reconnaissance and Footprinting](Reconnaissance-and-Footprinting.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Handbook](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)
+- **Cross-Links:** [Offensive Security Index](README.md) · [Reconnaissance and Footprinting](Reconnaissance-and-Footprinting.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Guide](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)

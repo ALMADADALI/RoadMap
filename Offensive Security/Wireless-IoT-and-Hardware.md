@@ -30,7 +30,7 @@ Make sure your networking, Linux CLI, and basic cryptography skills are solid be
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Beginner — 802.11 Wireless Fundamentals and IoT Recon
+### Phase 1: Beginner — 802.11 Wireless Fundamentals and IoT Recon
 
 In Phase 1, you learn how Wi-Fi works at the packet level and practice capturing and auditing handshakes strictly against your **own** dedicated lab router.
 
@@ -41,18 +41,18 @@ In Phase 1, you learn how Wi-Fi works at the packet level and practice capturing
 
 **Done When:** Using your own isolated test router and a spare client device, you can switch a compatible adapter into monitor mode, capture a WPA2 4-way handshake cleanly, convert it to `.hc22000`, and crack a lab test password with `hashcat`.
 
-## Phase 2: Intermediate — Evil Twin, WPA3, Bluetooth/BLE, and Firmware Analysis
+### Phase 2: Intermediate — Evil Twin, WPA3, Bluetooth/BLE, and Firmware Analysis
 
 In Phase 2, you audit enterprise wireless authentication, Bluetooth Low Energy (BLE) devices, and extract real embedded Linux filesystems from vendor firmware images.
 
 - [ ] Understand **Rogue AP & Evil Twin attacks** (authorized engagements/labs only): captive portals (`Wifiphisher`) and Enterprise RADIUS impersonation (`hostapd-wpe`, `eaphammer`) targeting `PEAP`/`MSCHAPv2` when client devices skip certificate validation
 - [ ] Study **WPA3-SAE security**: Dragonblood downgrade risks in WPA2/WPA3 transition mode, timing side-channels, and why enforcing pure WPA3 + strong passphrases matters
 - [ ] Audit **Bluetooth Classic & BLE** on devices you own: passive/active scanning (`bluetoothctl`, `hcitool`), enumerating GATT services and characteristics (`gatttool`, `bettercap`), sniffing connections (`BtleJack`, `Ubertooth`), and testing replay/unauthenticated writes
-- [ ] Extract and analyze **embedded firmware**: download a vendor `.bin` update for a lab router, unpack its filesystem (`binwalk`, `unsquashfs`, `jefferson`), hunt for hardcoded credentials/private keys (`firmwalker`), and emulate extracted ARM/MIPS binaries with `QEMU`
+- [ ] Extract and analyze **embedded firmware**: download a vendor `.bin` update for a lab router, unpack its filesystem (`binwalk`, `unsquashfs`, `jefferson`), hunt for hardcoded credentials/private keys (`grep` or `EMBA`), and emulate extracted ARM/MIPS binaries with `QEMU`
 
 **Done When:** You can download a sample router firmware image, extract its SquashFS filesystem with `binwalk`, locate hardcoded scripts or web binaries, and emulate one binary locally using `qemu-arm-static` or `qemu-mips-static`.
 
-## Phase 3: Advanced — RF/SDR, Hardware Buses (UART/JTAG/SPI), and ICS/OT
+### Phase 3: Advanced — RF/SDR, Hardware Buses (UART/JTAG/SPI), and ICS/OT
 
 In Phase 3, you step down to radio waveforms, physical PCB serial/flash interfaces, and industrial control protocols in dedicated lab setups.
 
@@ -92,7 +92,7 @@ hashcat -m 22000 hash.hc22000 /usr/share/wordlists/rockyou.txt
 
 # 3. Extract and inspect an IoT firmware image
 binwalk -e firmware.bin
-firmwalker _firmware.bin.extracted/squashfs-root/
+grep -rIlE "BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|passw(or)?d" _firmware.bin.extracted/squashfs-root/
 
 # 4. Emulate an extracted ARM web binary locally with QEMU user-mode
 qemu-arm-static -L ./squashfs-root ./squashfs-root/usr/sbin/httpd
@@ -128,8 +128,8 @@ gatttool -b AA:BB:CC:DD:EE:FF --characteristics
 
 - **Wi-Fi Auditing:** [Aircrack-ng](https://www.aircrack-ng.org/), [Kismet](https://www.kismetwireless.net/), [hcxdumptool / hcxtools](https://github.com/ZerBea/hcxdumptool), [Reaver](https://github.com/t6x/reaver-wps-fork-t6x), [Fern Wifi Cracker](https://github.com/savio-code/fern-wifi-cracker), [Wifiphisher](https://wifiphisher.org/), [WiGLE](https://wigle.net/)
 - **BLE & RF / SDR:** [BetterCAP](https://www.bettercap.org/), [BtleJack](https://github.com/virtualabs/btlejack), [BlueMaho](https://github.com/zenware/bluemaho), [Universal Radio Hacker (URH)](https://github.com/jopohl/urh), [rtl_433](https://github.com/merbanan/rtl_433), [gqrx](https://gqrx.dk/)
-- **Firmware & Hardware:** [FCC ID Search](https://www.fcc.gov/oet/ea/fccid), [binwalk](https://github.com/ReFirmLabs/binwalk), [firmwalker](https://github.com/craigz28/firmwalker), [flashrom](https://www.flashrom.org/), [OpenOCD](https://openocd.org/), [IoTSeeker](https://github.com/rapid7/IoTSeeker)
-- **OT / ICS (Lab Reference):** [s7scan](https://github.com/klsecservices/s7scan), [plcscan](https://code.google.com/archive/p/plcscan/), [Redpoint](https://github.com/digitalbond/Redpoint), [Kamerka-GUI](https://github.com/woj-ciech/Kamerka-GUI), [SCADAPASS](http://www.scada.sl/)
+- **Firmware & Hardware:** [FCC ID Search](https://www.fcc.gov/oet/ea/fccid), [binwalk](https://github.com/ReFirmLabs/binwalk), [EMBA](https://github.com/e-m-b-a/emba), [flashrom](https://www.flashrom.org/), [OpenOCD](https://openocd.org/), [IoTSeeker](https://github.com/rapid7/IoTSeeker)
+- **OT / ICS (Lab Reference):** [s7scan](https://github.com/klsecservices/s7scan), [plcscan](https://code.google.com/archive/p/plcscan/), [Redpoint](https://github.com/digitalbond/Redpoint), [Kamerka-GUI](https://github.com/woj-ciech/Kamerka-GUI)
 
 ---
 
@@ -137,5 +137,5 @@ gatttool -b AA:BB:CC:DD:EE:FF --characteristics
 
 - **Reverse & Exploit Extracted Binaries:** Move to [Exploit Development and Binary Exploitation](Exploit-Dev-and-Binary-Exploitation.md) to hunt memory corruption bugs inside extracted MIPS/ARM firmware binaries.
 - **Crack Captured Handshakes Efficiently:** Learn mask/rule optimization in [Password Cracking and Credential Attacks](Password-Cracking-and-Credential-Attacks.md).
-- **Explore Mobile Hardware & Radios:** Read the [Android Hacking Handbook](../Android%20Hacking/README.md) for Radio Interface Layer (RIL) and mobile hardware/rooting topics.
+- **Explore Mobile Hardware & Radios:** Read the [Android Hacking Guide](../Android%20Hacking/README.md) for Radio Interface Layer (RIL) and mobile hardware/rooting topics.
 - **Cross-Links:** [Offensive Security Index](README.md) · [Reconnaissance and Footprinting](Reconnaissance-and-Footprinting.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)

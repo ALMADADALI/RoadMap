@@ -31,7 +31,7 @@ Privilege escalation is pure operating-system knowledge. Make sure you are comfo
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Beginner — Situational Awareness and Automated Triage
+### Phase 1: Beginner — Situational Awareness and Automated Triage
 
 In Phase 1, you build a repeatable 5-minute manual checklist for any fresh shell before running automated enumeration scripts.
 
@@ -43,17 +43,17 @@ In Phase 1, you build a repeatable 5-minute manual checklist for any fresh shell
 
 **Done When:** On both a Linux and a Windows TryHackMe PrivEsc room, you can run your manual checklist from memory, spot exposed credentials or a misconfigured `sudo`/service entry without automated scripts, and interpret `linPEAS`/`winPEAS` output without getting lost.
 
-## Phase 2: Intermediate — Service, Permission, and Token Abuse
+### Phase 2: Intermediate — Service, Permission, and Token Abuse
 
 In Phase 2, you exploit the most common real-world Linux and Windows local misconfigurations.
 
-### Linux Privilege Escalation
+#### Linux Privilege Escalation
 - [ ] Exploit **Sudo misconfigurations**: `NOPASSWD` rules via [GTFOBins](https://gtfobins.github.io/), `LD_PRELOAD` / `LD_LIBRARY_PATH` when `env_keep` allows it, and wildcard injection (`tar`, `rsync`, `chown`)
 - [ ] Abuse **SUID / SGID & Linux Capabilities**: custom SUID binaries missing full paths (`$PATH` hijacking) and dangerous capabilities (`CAP_SETUID`, `CAP_DAC_READ_SEARCH`, `CAP_SYS_ADMIN`, `CAP_NET_RAW`)
 - [ ] Exploit **Cron jobs & Systemd timers**: writable scripts executed by `root`, relative `PATH` commands inside `/etc/crontab`, and writable `.service` unit files
 - [ ] Escalate via **NFS & Container Groups**: `no_root_squash` NFS mounts (compiling a SUID wrapper remotely) and local `docker` / `lxd` group memberships
 
-### Windows Privilege Escalation
+#### Windows Privilege Escalation
 - [ ] Exploit **Windows Service Misconfigurations**: unquoted service paths with writable parent folders, weak service ACLs (`SERVICE_CHANGE_CONFIG` / `SERVICE_ALL_ACCESS` via `accesschk`), and modifiable service binaries
 - [ ] Abuse **Token Impersonation**: elevate service accounts holding `SeImpersonatePrivilege` or `SeAssignPrimaryTokenPrivilege` (IIS, MSSQL, local services) using `PrintSpoofer`, `GodPotato`, or `RoguePotato`
 - [ ] Exploit **Registry & Scheduled Tasks**: writable `ImagePath` keys under `HKLM\SYSTEM\CurrentControlSet\Services`, `AlwaysInstallElevated` `.msi` packages, and writable task binaries
@@ -61,7 +61,7 @@ In Phase 2, you exploit the most common real-world Linux and Windows local misco
 
 **Done When:** You can complete both `Linux PrivEsc Arena` and `Windows PrivEsc Arena` end-to-end, explaining why each vector works and how an administrator would fix the permission.
 
-## Phase 3: Advanced — Hijacking, Kernel Exploits, and Living-off-the-Land
+### Phase 3: Advanced — Hijacking, Kernel Exploits, and Living-off-the-Land
 
 In Phase 3, you go beyond obvious misconfigurations into dynamic library resolution, kernel CVEs, and stealthier Windows escalation paths.
 
@@ -154,7 +154,7 @@ GodPotato-NET4.exe -cmd "cmd /c whoami"
 - **GTFOBins & LOLBAS:** [GTFOBins](https://gtfobins.github.io/), [LOLBAS](https://lolbas-project.github.io/)
 - **Linux Kernel & Post-Exploit:** [kernelpop](https://github.com/spencerdodd/kernelpop), [linux-kernel-exploits](https://github.com/SecWiki/linux-kernel-exploits), [mimipenguin](https://github.com/huntergregal/mimipenguin)
 - **Windows Analysis & Token Tools:** [Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon), [Process Explorer](https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer), [Sysinternals AccessChk](https://learn.microsoft.com/en-us/sysinternals/downloads/accesschk), [PrintSpoofer](https://github.com/itm4n/PrintSpoofer), [GodPotato](https://github.com/BeichenDream/GodPotato), [FuzzySecurity PrivEsc Guide](https://www.fuzzysecurity.com/tutorials/16.html)
-- **Cheat Sheets:** [Linux & Windows PrivEsc Reference](../../app/cheatsheets.md)
+- **Cheat Sheets:** [Basic Linux Privilege Escalation](https://blog.g0tmi1k.com/2011/08/basic-linux-privilege-escalation/), [Windows Privilege Escalation Fundamentals](https://www.fuzzysecurity.com/tutorials/16.html)
 
 ---
 
@@ -163,4 +163,4 @@ GodPotato-NET4.exe -cmd "cmd /c whoami"
 - **Pivot Across Enterprise Networks:** Move into [Active Directory and Windows Attacks](Active-Directory-and-Windows-Attacks.md) or [Network Pentesting and Pivoting](Network-Pentesting-and-Pivoting.md) once you hold local `SYSTEM` or `root`.
 - **Break Out of Containers:** Learn how host escalation differs inside Docker/Kubernetes in [Cloud and Container Offensive Security](Cloud-and-Container-Offensive.md).
 - **Write Custom Binary Exploits:** Explore [Exploit Development and Binary Exploitation](Exploit-Dev-and-Binary-Exploitation.md) if a SUID or service binary has memory corruption bugs.
-- **Cross-Links:** [Offensive Security Index](README.md) · [HackTheBox Roadmap](HackTheBox-Roadmap.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Handbook](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)
+- **Cross-Links:** [Offensive Security Index](README.md) · [HackTheBox Roadmap](HackTheBox-Roadmap.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Guide](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)

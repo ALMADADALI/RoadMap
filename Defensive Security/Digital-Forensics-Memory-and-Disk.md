@@ -26,7 +26,7 @@ Make sure you know how operating systems store files, processes, and logs before
 
 In forensics, **process matters as much as skill**: mishandling evidence can destroy volatile clues or make findings inadmissible.
 
-## Phase 1: Order of Volatility, Acquisition & Chain of Custody
+### Phase 1: Order of Volatility, Acquisition & Chain of Custody
 
 Capture evidence in the right order and prove nobody tampered with it.
 
@@ -43,7 +43,7 @@ Capture evidence in the right order and prove nobody tampered with it.
 
 **Done When:** You can acquire a memory dump and a targeted triage image from a lab VM, generate `SHA-256` hashes for both, and explain why shutting down a suspect server before dumping RAM is usually a mistake.
 
-## Phase 2: Memory Forensics with Volatility 3
+### Phase 2: Memory Forensics with Volatility 3
 
 Uncover stealthy malware, injected code, and network activity directly from RAM dumps.
 
@@ -60,7 +60,7 @@ Uncover stealthy malware, injected code, and network activity directly from RAM 
 
 **Done When:** Given a Windows memory dump, you can identify the malicious process by abnormal parent/path, extract its network C2 IP, locate an injected memory region with `malfind`, and dump the suspicious binary out of RAM.
 
-## Phase 3: Windows Disk Artifacts, Zimmerman Tools & Autopsy
+### Phase 3: Windows Disk Artifacts, Zimmerman Tools & Autopsy
 
 Reconstruct attacker activity across weeks or months using filesystem, execution, and Registry forensics.
 

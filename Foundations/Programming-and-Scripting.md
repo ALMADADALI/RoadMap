@@ -17,7 +17,7 @@ Think of scripting as building your own power tools. You do not need to be a sen
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Shell Scripting & Regular Expressions (Regex)
+### Phase 1: Shell Scripting & Regular Expressions (Regex)
 
 - [ ] **Write Clean Bash Scripts (Linux)** — Use variables, arrays, `if [[ ... ]]` checks, `for`/`while` loops, functions, exit codes (`$?`), and defensive headers (`set -euo pipefail`) so scripts fail safely instead of silently continuing.
 - [ ] **Chain Unix Text Tools** — Parse messy log files by combining `grep`, `awk`, `sed`, `sort -u`, `uniq -c`, and `jq` (for JSON logs).
@@ -27,7 +27,7 @@ Think of scripting as building your own power tools. You do not need to be a sen
 
 **You are ready to move on when...** you can write a short Bash or PowerShell script that reads a log file, filters for failed logins or error codes, and outputs a clean top-10 summary sorted by count.
 
-## Phase 2: Python for Security & API Automation
+### Phase 2: Python for Security & API Automation
 
 - [ ] **Master Core Python Data Structures** — Feel comfortable using `list`, `dict`, `set`, list comprehensions, `pathlib` for paths, `argparse` for CLI flags, `subprocess` safely (as argument lists, avoiding `shell=True`), and `logging`.
 - [ ] **Work with Files, Formats & Crypto Primitives** — Read and write `csv`, `json`, `xml.etree.ElementTree`, `base64`, `hashlib` (SHA-256/MD5), and binary structs (`struct`).
@@ -37,7 +37,7 @@ Think of scripting as building your own power tools. You do not need to be a sen
 
 **You are ready to move on when...** you can write a 50-line Python script from scratch that takes a file path via `--input`, parses JSON or text lines, handles missing files cleanly, and saves structured results.
 
-## Phase 3: Reading C, Go, Rust, JS & Query Languages
+### Phase 3: Reading C, Go, Rust, JS & Query Languages
 
 You do not need to write massive apps in every language—you need **reading fluency** to understand vulnerabilities, malware, and detections:
 

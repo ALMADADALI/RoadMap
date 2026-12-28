@@ -1,39 +1,24 @@
-# 🧠 TryHackMe Rooms Roadmap
+# TryHackMe Roadmap
 
-This repo is a categorized roadmap for mastering TryHackMe rooms and becoming a full-stack cyber beast 😎⚔️  
-Whether you're a beginner or popping shells on the daily, this roadmap gotchu.
-
----
-
-## 📚 Categories Included:
-
-- 👶 Intro Rooms  
-- 🛠️ Basics  
-- 🔍 Recon  
-- 🐍 Scripting  
-- 🌐 Networking  
-- 🧰 Tooling  
-- 🔐 Crypto & Hashes  
-- 💻 Web Hacking  
-- 📱 Android  
-- 🕵️‍♀️ Forensics  
-- 📡 Wifi Hacking  
-- 🔄 Reverse Engineering  
-- ☠️ Malware Analysis  
-- 🧙 Steganography  
-- 🪜 Privilege Escalation  
-- 🪟 Windows  
-- 🧱 Active Directory  
-- 🧾 PCAP Analysis  
-- 💥 Buffer Overflow  
-- 🧩 Easy CTFs  
-- 🔥 Medium CTFs  
-- 💀 Hard CTFs  
-- 🎉 Special Events  
-- ⚙️ Miscellaneous Rooms  
+360 TryHackMe rooms sorted into 24 skill areas, from your first login to hard Capture The Flag machines.
 
 ---
 
-> 🧠 Keep Learning. Stay Curious. Hack The Planet 🌍  
-> 🚀 Made by a Young Bug Bounty Hunter 🧑‍💻 — **Cyber Mind Space**
+## How to Use This Roadmap
 
+1. Open [TryHackMe Rooms by Category](TryHackMe-Rooms.md).
+2. If you are new, start with **Intro Rooms**, **Basics Rooms** and **Networking**.
+3. Pick a skill area that matches the roadmap you are studying, and finish its rooms before moving on.
+4. Try **Easy CTF** when you can enumerate a machine without a guide. Move to Medium and Hard when Easy feels routine.
+5. Write short notes for every room. They become your portfolio.
+
+## Files
+
+- [TryHackMe Rooms by Category](TryHackMe-Rooms.md): every room with a direct link
+- [Original Word version](Tryhackme%20Roadmap.docx)
+
+## Where to Go Next
+
+- [Foundations](../Foundations/README.md)
+- [Offensive Security](../Offensive%20Security/README.md)
+- [Defensive Security](../Defensive%20Security/README.md)

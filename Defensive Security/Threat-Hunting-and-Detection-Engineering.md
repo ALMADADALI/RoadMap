@@ -31,11 +31,11 @@ Progress from understanding *what* to detect (ATT&CK & Pyramid of Pain) and coll
 
 ---
 
-## Phase 1: MITRE ATT&CK Mapping & Telemetry Engineering
+### Phase 1: MITRE ATT&CK Mapping & Telemetry Engineering
 
 In plain English, you cannot detect what you never logged, and blocking single file hashes is a losing game. Phase 1 teaches you how to aim for attacker *behaviors* and configure Sysmon/Osquery so the right evidence actually exists.
 
-### The Pyramid of Pain & Detection Maturity
+#### The Pyramid of Pain & Detection Maturity
 David Bianco's **Pyramid of Pain** ranks how annoying it is for an attacker when you detect/block different indicators:
 1. **Hash Values** (Trivial — attacker changes 1 byte and your hash is useless)
 2. **IP Addresses** (Easy — attacker spins up a new VPS in 30 seconds)
@@ -44,15 +44,15 @@ David Bianco's **Pyramid of Pain** ranks how annoying it is for an attacker when
 5. **Tools** (Challenging — forcing them to ditch `Mimikatz` or `SharpHound`)
 6. **TTPs / Behaviors (Tough)** — Detecting *credential dumping from LSASS* or *kerberoasting behavior* regardless of which tool they recompiled.
 
-### MITRE ATT&CK Navigation
+#### MITRE ATT&CK Navigation
 - Map **Tactics** (the *why*: Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, C2, Exfiltration, Impact) to **Techniques** (`T1059.001` PowerShell, `T1003.001` LSASS Memory, `T1053.005` Scheduled Task).
 - Audit your real data sources against ATT&CK Navigator: never color a box green just because "we own an EDR"—verify the exact telemetry field (`CommandLine`, `GrantedAccess`, `TargetImage`) actually reaches your SIEM.
 
-### Telemetry Engineering (`Sysmon` + `Osquery`)
+#### Telemetry Engineering (`Sysmon` + `Osquery`)
 - **Sysmon**: Deploy modular configurations (`SwiftOnSecurity` or `olafhartong/sysmon-modular`) tuned to log high-signal events—Process Create (`1`), Network (`3`), ImageLoad (`7` for unsigned/non-System32 DLLs), CreateRemoteThread (`8`), ProcessAccess targeting `lsass.exe` (`10`), FileCreate (`11`), WMI (`19–21`), DNS (`22`)—while excluding noisy benign OS chatter so you don't melt disk I/O or SIEM quotas.
 - **Osquery**: Query live endpoints across Windows, Linux, and macOS using standard SQL (`listening_ports`, `processes`, `startup_items`, `chrome_extensions`, `yara`).
 
-### Phase 1 Checklist
+#### Phase 1 Checklist
 - [ ] Explain why detecting `T1003.001` (process reading `lsass.exe` memory) beats blocking a `Mimikatz.exe` SHA-256 hash.
 - [ ] Complete [MITRE](https://tryhackme.com/room/mitre) and map 5 techniques from a real incident report in ATT&CK Navigator.
 - [ ] Inspect `SwiftOnSecurity` vs `sysmon-modular` XML configs and identify how `Exclude` vs `Include` rules filter noise.
@@ -62,11 +62,11 @@ David Bianco's **Pyramid of Pain** ranks how annoying it is for an attacker when
 
 ---
 
-## Phase 2: Hypothesis-Driven Hunting & Detection-as-Code (Sigma & YARA)
+### Phase 2: Hypothesis-Driven Hunting & Detection-as-Code (Sigma & YARA)
 
 In plain English, good threat hunting is science, not random keyword searching: you state a guess, check the data for rare outliers, and turn every true catch into an automated rule stored in Git.
 
-### The 4-Step Structured Threat Hunting Loop
+#### The 4-Step Structured Threat Hunting Loop
 1. **Form a Hypothesis**: Grounded in threat intel, a new CVE, or an ATT&CK gap (e.g., *"An attacker could abuse `rundll32.exe` or `mshta.exe` to run remote payloads without dropping an `.exe`"*).
 2. **Verify Data Exists**: Confirm your SIEM actually collects `ParentImage`, `Image`, `CommandLine`, and `DestinationIp` for the hosts in scope.
 3. **Hunt via Stacking & Outliers**:
@@ -74,12 +74,12 @@ In plain English, good threat hunting is science, not random keyword searching: 
    - **Anomalies**: Unsigned binaries running from `C:\Users\Public\`, service accounts logging in interactively (`LogonType 2/10`), first-ever outbound connections to rare ASNs.
 4. **Operationalize**: Turn confirmed detections into version-controlled **Sigma** or **YARA** rules—or file a hardening ticket so the underlying misconfiguration gets fixed permanently.
 
-### Detection-as-Code with Sigma & YARA
+#### Detection-as-Code with Sigma & YARA
 - **Sigma**: Write vendor-neutral YAML rules once and transpile them (`sigma-cli` / `pySigma`) into Splunk SPL, Elastic KQL, Microsoft Sentinel KQL, or QRadar AQL.
 - **YARA**: Sweep memory and disk across thousands of endpoints using Velociraptor, Osquery (`yara` table), or Wazuh.
 - **CI/CD Discipline**: Treat detections like production software—store rules in Git, require PR peer review, lint syntax, run unit tests against recorded attack logs (`EVTX-ATTACK-SAMPLES` / `Attack-Range`), and graduate rules from `experimental` -> `test` -> `stable` only after measuring false positives.
 
-### Phase 2 Checklist
+#### Phase 2 Checklist
 - [ ] Run a stack-counting hunt (`stats count by ParentImage, Image | sort count`) on lab Windows logs to spot the rarest process trees.
 - [ ] Write a clean Sigma YAML rule with `logsource`, `selection`, `filter_legit`, `condition`, `level`, and `tags` (`attack.t...`), and transpile it with `sigma-cli`.
 - [ ] Complete [YARA](https://tryhackme.com/room/yara) and [BP: Splunk](https://tryhackme.com/room/bpsplunk).
@@ -89,16 +89,16 @@ In plain English, good threat hunting is science, not random keyword searching: 
 
 ---
 
-## Phase 3: Cyber Threat Intelligence (CTI), Breach Monitoring & Purple Teaming
+### Phase 3: Cyber Threat Intelligence (CTI), Breach Monitoring & Purple Teaming
 
 In plain English, detections rot over time unless you feed them fresh real-world attacker behavior and test whether your alarms still ring when an attack runs.
 
-### Operationalizing CTI
+#### Operationalizing CTI
 - **4 Levels of CTI**: **Strategic** (executive risk trends) -> **Operational** (active campaigns & actor TTPs) -> **Tactical** (ATT&CK procedures & Sigma/YARA logic) -> **Technical** (IPs/domains/hashes with strict expiration TTLs—because attacker IPs go stale fast).
 - **STIX / TAXII & MISP**: Ingest structured feeds safely and enable **warning-list filtering** so a noisy feed never tricks your firewall into blocking `8.8.8.8`, Cloudflare, or Microsoft Update IPs.
 - **Breach, Leak & Domain Monitoring**: Monitor exposed employee passwords, leaked API keys in public repos/pastes, and lookalike phishing domains (`dnstwist`, `PhishTank`, `Netcraft`). Pair with the [OSINT Roadmap](../OSINT%20Roadmap/README.md) for infrastructure pivoting.
 
-### Purple Teaming & Continuous Validation
+#### Purple Teaming & Continuous Validation
 - Run safe adversary simulations (**Atomic Red Team**, **MITRE Caldera**, tracked in **VECTR**) side-by-side with Red/Blue operators.
 - Measure three truths for every test:
   1. Did the **telemetry** get logged?
@@ -106,7 +106,7 @@ In plain English, detections rot over time unless you feed them fresh real-world
   3. Did the **analyst** triage and document it within SLA?
 - Understand deep OS & hardware edge cases (like CPU speculative execution in [Meltdown Explained](https://tryhackme.com/room/meltdownexplained)) so you can separate real enterprise risk from media hype.
 
-### Phase 3 Checklist
+#### Phase 3 Checklist
 - [ ] Complete [BT: MISP](https://tryhackme.com/room/btmisp) and explain why technical IOCs need an expiration date (TTL).
 - [ ] Run `dnstwist` against a domain you own or an authorized lab domain to see how typosquatted lookalikes are spotted early.
 - [ ] Complete [Carnage](https://tryhackme.com/room/c2carnage), [Dunkle Materie](https://tryhackme.com/room/dunklematerieptxc9), [Solar, exploiting log4j](https://tryhackme.com/room/solar), and [Meltdown Explained](https://tryhackme.com/room/meltdownexplained).
@@ -220,7 +220,7 @@ WHERE lp.port != 0;
 | :--- | :--- |
 | **Detection Languages** | Sigma (`sigma-cli` / `pySigma`), YARA (`yara-python`), KQL / SPL / EQL |
 | **Endpoint Telemetry & Hunting** | Sysmon, Osquery, Velociraptor, [OSSEC](https://www.ossec.net), [Sysdig Falco](https://sysdig.com) |
-| **Network & Web Shell Hunts** | [Zeek](https://www.zeek.org), [Suricata](https://suricata-ids.org), [NeoPI](https://github.com/CiscoCXSecurity/NeoPI), [DefenderCheck](https://github.com/matterpreter/DefenderCheck) |
+| **Network & Web Shell Hunts** | [Zeek](https://www.zeek.org), [Suricata](https://suricata.io), [NeoPI](https://github.com/CiscoCXSecurity/NeoPI), [DefenderCheck](https://github.com/matterpreter/DefenderCheck) |
 | **CTI & Brand / Leak Monitoring** | MISP, OpenCTI, [dnstwist](https://github.com/elceef/dnstwist), [PhishTank](https://phishtank.com), [Netcraft](https://toolbar.netcraft.com) |
 | **Validation & Attack Simulation** | Atomic Red Team, MITRE Caldera, VECTR, `EVTX-ATTACK-SAMPLES` |
 

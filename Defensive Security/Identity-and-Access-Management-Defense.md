@@ -23,7 +23,7 @@ Before diving into IAM hardening, make sure you understand basic networking, Win
 
 Follow these three phases in order. Do not skip directly to locking down production settings without understanding how authentication flows—breaking Kerberos or Conditional Access can lock out an entire organization.
 
-## Phase 1: Core Identity Architecture, Tiering & Privileged Access
+### Phase 1: Core Identity Architecture, Tiering & Privileged Access
 
 Understand who holds the keys, separate high-privilege accounts from daily browsing, and stop credential exposure on everyday laptops.
 
@@ -39,7 +39,7 @@ Understand who holds the keys, separate high-privilege accounts from daily brows
 
 **Done When:** You can draw a clean diagram showing why a Domain Admin logging into a helpdesk workstation creates a lateral-movement path, and you have separated standard vs. admin accounts in your lab AD.
 
-## Phase 2: Hardening Kerberos, NTLM, AD CS & Cloud Identity
+### Phase 2: Hardening Kerberos, NTLM, AD CS & Cloud Identity
 
 Close the classic Windows and cloud identity abuse paths before attackers exploit them.
 
@@ -59,7 +59,7 @@ Close the classic Windows and cloud identity abuse paths before attackers exploi
 
 **Done When:** Your lab Domain Controller enforces SMB signing, Protected Users is configured for admins, no accounts are AS-REP Roastable or running RC4-only Kerberos, and you can explain how FIDO2 defeats adversary-in-the-middle (AiTM) phishing proxies.
 
-## Phase 3: Defender Graph Auditing & Continuous Monitoring
+### Phase 3: Defender Graph Auditing & Continuous Monitoring
 
 Think like an attacker before they arrive by mapping your own identity blast radius and alerting on suspicious identity behavior.
 
@@ -135,7 +135,7 @@ Build a local 2-VM Active Directory lab (1 Windows Server DC + 1 Windows 10/11 c
 | :--- | :--- | :--- |
 | **PingCastle** | Fast AD security health check & scoring | [pingcastle.com](https://www.pingcastle.com/) |
 | **BloodHound (CE)** | Graph analysis of hidden AD & Azure/Entra attack paths | [github.com/SpecterOps/BloodHound](https://github.com/SpecterOps/BloodHound) |
-| **Locksmith** | Automated auditing and remediation guidance for AD CS ESC1–ESC13 | [github.com/TrimarcSecurity/Locksmith](https://github.com/TrimarcSecurity/Locksmith) |
+| **Locksmith** | Automated auditing and remediation guidance for AD CS ESC1–ESC13 | [github.com/jakehildreth/Locksmith](https://github.com/jakehildreth/Locksmith) |
 | **Purple Knight** | Free AD & Entra ID posture assessment tool by Semperis | [purple-knight.com](https://www.purple-knight.com/) |
 | **Microsoft Tiered Access Model** | Official architecture guide for Enterprise Access (Control/Management/Data planes) | [learn.microsoft.com](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model) |
 | **Maester** | PowerShell test framework to monitor Entra ID & Conditional Access drift | [maester.dev](https://maester.dev/) |

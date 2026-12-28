@@ -1,51 +1,37 @@
-# Cyber Mind Space – OSINT Roadmap 🧠🔍
+# OSINT Roadmap
 
-Welcome to the **Cyber Mind Space – OSINT Roadmap**! This is a comprehensive guide designed to help you explore and enhance your skills in **Open Source Intelligence (OSINT)**. The roadmap is organized into various modules covering different aspects of OSINT investigations.
-
-## Overview 🌐
-
-The OSINT roadmap contains practical use-cases, verified links, and real-world tools to gather information on various aspects such as:
-
-- IP & Domain Intelligence 🌍
-- Username & Identity Tracking 🕵️‍♂️
-- Image & Video Forensics 📸
-- Phone Number OSINT 📞
-- Email Tracing & Reputation 📧
-- Social Media Profiling 📱
-- Breach & Leak Hunting 🔓
-- Cryptocurrency Wallet Tracking 💰
-- Geolocation from Media 🗺
-
-This guide is ideal for individuals looking to:
-
-- Learn how to use OSINT tools effectively 🛠️
-- Map online presence and uncover hidden information 🧩
-- Investigate visual data and media 🧐
-- Monitor and track breaches, leaks, and vulnerabilities 🚨
-- Trace cryptocurrency transactions and wallets 💳
-- Conduct geolocation analysis using visual clues 📍
-
-## Features 🚀
-
-- **Real-World Toolkit**: Provides practical tools for real-time investigations. ⚙️
-- **Verified Links**: Tools and resources that are tried and tested for reliability 🔗
-- **Comprehensive Modules**: Learn OSINT techniques step-by-step, starting from domain intelligence to cryptocurrency tracking 📘
-
-## How to Use 📝
-
-1. Explore the modules one by one 🧭.
-2. Each module comes with a set of tools and resources for practical application 🧰.
-3. Use the tools mentioned in the roadmap to enhance your investigative techniques and gain insights into your target 🔍.
-
-## Contributing 🤝
-
-If you have additional tools, methods, or suggestions, feel free to contribute! This roadmap is always evolving, and your contributions can help others in the cybersecurity community 💬.
-
-## License 📜
-
-This roadmap is freely available for personal and educational use 🎓. You are free to share and modify the content, but please attribute Cyber Mind Space 🔒.
+Open-source intelligence (OSINT) means finding and checking information that is already public. Investigators, journalists, threat analysts and penetration testers all use it.
 
 ---
 
-Stay safe, and happy exploring! 🌟
+## What You Will Learn
 
+1. IP and domain intelligence
+2. Username and identity tracking
+3. Image and video forensics
+4. Phone number research
+5. Email tracing and reputation
+6. Social media profiling
+7. Breach and leak hunting
+8. Cryptocurrency wallet tracking
+9. Geolocation from photos and video
+
+## How to Use This Roadmap
+
+1. Open [OSINT Tools by Module](OSINT-Tools.md) and work through the modules in order.
+2. Practise on yourself first: search your own username, email address and domain.
+3. Save a screenshot, the URL and the time for everything you find.
+4. Confirm each finding with a second source before you rely on it.
+
+## Legal and Ethical Rules
+
+Use only public information, follow your local privacy laws, and never log in to or reset an account that is not yours. For client work, get written permission first.
+
+## Files
+
+- [OSINT Tools by Module](OSINT-Tools.md): every tool, with links
+- [Original Word version](OSINT_RoadMap.docx)
+
+## Contributing and Reuse
+
+Suggestions for tools and corrections are welcome. You may share and adapt this roadmap for personal and educational use if you credit Cyber Mind Space.

@@ -19,7 +19,7 @@ This roadmap gives you an honest, beginner-to-job playbook: which certs actually
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Choosing the Right Certification Tier (Without Overpaying)
+### Phase 1: Choosing the Right Certification Tier (Without Overpaying)
 
 Match your certification to the **exact job tier** you want—never buy certs out of panic:
 
@@ -39,7 +39,7 @@ Match your certification to the **exact job tier** you want—never buy certs ou
 
 **You are ready to move on when...** you have chosen one target role (e.g., Junior SOC Analyst, Junior Cloud Security, or Junior Pentester), checked 10 real job listings in your region, and selected at most **one** certification that actually appears in those listings.
 
-## Phase 2: Building a High-Signal GitHub Portfolio & Writeups
+### Phase 2: Building a High-Signal GitHub Portfolio & Writeups
 
 Hiring managers love candidates who **show their work** cleanly:
 
@@ -52,7 +52,7 @@ Hiring managers love candidates who **show their work** cleanly:
 
 **You are ready to move on when...** your GitHub profile has a clean pinned overview, 2–3 original scripts or detection/hardening repos with solid `README.md` docs, and at least 3 well-written retired lab walkthroughs.
 
-## Phase 3: Resume, Applications & Technical Interviews
+### Phase 3: Resume, Applications & Technical Interviews
 
 - [ ] **Tailor a Clean 1-Page Resume** — Put **Hands-On Projects & Home Lab** near the top if you lack prior security job titles. Use action + result bullets (*"Built isolated 3-VM Windows AD + Wazuh lab to detect Kerberoasting and brute-force logons"* instead of *"Familiar with Wazuh"*).
 - [ ] **Bridge Into Security via Adjacent Roles When Needed** — Remember that **IT Support / Sysadmin / Network Admin / Junior Developer / QA** roles are legitimate stepping stones into security if junior security openings are scarce in your city.

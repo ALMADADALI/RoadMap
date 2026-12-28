@@ -31,7 +31,7 @@ Red teaming sits at the top of the offensive pyramid. Master these foundations b
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Beginner — Red Team Lifecycle, Initial Access, and Pivoting
+### Phase 1: Beginner — Red Team Lifecycle, Initial Access, and Pivoting
 
 In Phase 1, you learn how red teams plan engagements, model adversary behavior, build authorized phishing/delivery labs, and tunnel across segmented subnets.
 
@@ -42,7 +42,7 @@ In Phase 1, you learn how red teams plan engagements, model adversary behavior, 
 
 **Done When:** In a multi-subnet TryHackMe or HackTheBox lab, you can compromise an edge box, stand up a `ligolo-ng` or `chisel` tunnel, and enumerate and exploit an internal host that wasn't directly reachable from your attacker VM.
 
-## Phase 2: Intermediate — C2 Architecture, Tradecraft, and Static Evasion
+### Phase 2: Intermediate — C2 Architecture, Tradecraft, and Static Evasion
 
 In Phase 2, you design resilient lab C2 infrastructure, shift toward built-in OS tooling, and understand how static AV signatures work.
 
@@ -53,7 +53,7 @@ In Phase 2, you design resilient lab C2 infrastructure, shift toward built-in OS
 
 **Done When:** In a dedicated local lab with a C2 framework like `Sliver` or `Mythic` behind an Nginx redirector, you can establish a beacon, pivot via SOCKS, run a built-in .NET assembly in memory, and log every IOC generated.
 
-## Phase 3: Advanced — EDR Internals, AMSI/ETW, and Operational Reporting
+### Phase 3: Advanced — EDR Internals, AMSI/ETW, and Operational Reporting
 
 In Phase 3, you study how modern EDR agents actually monitor processes at runtime and how red teams deliver transparent, high-value purple-team reporting.
 
@@ -62,7 +62,7 @@ In Phase 3, you study how modern EDR agents actually monitor processes at runtim
   - **AMSI & ETW Patching:** How patching `AmsiScanBuffer` and `EtwEventWrite` affects in-process telemetry—and how blue teams detect memory tampering
   - **Unhooking & Direct/Indirect Syscalls:** Remapping clean `.text` sections of `ntdll.dll` or resolving System Service Numbers (SSNs) dynamically to bypass user-land hooks
   - **Call-Stack & Sleep Obfuscation:** Spoofing return addresses and encrypting beacon heap/stack during sleep (`Ekko`, `Foliage`-style techniques) against memory scanners
-- [ ] Maintain **OPSEC & forensic awareness**: understand Windows Event Logs (`4624`, `4688`, `4104`), Sysmon telemetry, and why wholesale log wiping triggers immediate SOC alarms (see [Clearing Logs Reference](../../app/clearinglogs.md))
+- [ ] Maintain **OPSEC & forensic awareness**: understand Windows Event Logs (`4624`, `4688`, `4104`), Sysmon telemetry, and why wholesale log wiping triggers immediate SOC alarms
 - [ ] Deliver **operational reporting & deconfliction**: log every implant, timestamp, source IP, command, and IOC for blue-team purple debriefs using [Dradis](https://dradisframework.com/ce/) or [Faraday](https://github.com/infobyte/faraday) mapped to MITRE ATT&CK
 
 **Done When:** You can deploy Sysmon + Defender in a local Windows lab VM, execute a test technique, inspect the exact telemetry events generated (`4688`, Sysmon Event ID 1/3/10, `4104`), and write a MITRE ATT&CK-mapped purple-team summary showing both the attack path and the detection gap.
@@ -127,7 +127,7 @@ sudo ip tuntap add user $USER mode tun ligolo && sudo ip link set ligolo up
 - **Phishing & SE Simulation (Authorized):** [Gophish](https://getgophish.com/), [Evilginx](https://github.com/kgretzky/evilginx), [Modlishka](https://github.com/drk1wi/Modlishka), [dnstwist](https://github.com/elceef/dnstwist), [SET](https://www.trustedsec.com/tools/the-social-engineer-toolkit-set/)
 - **Tunneling & Pivoting:** [ligolo-ng](https://github.com/nicocha30/ligolo-ng), [chisel](https://github.com/jpillora/chisel), [proxychains-ng](https://github.com/rofl0r/proxychains-ng), [iodine](https://code.kryo.se/iodine/), [Tunna](https://github.com/SECFORCE/Tunna)
 - **PowerShell, LotL & Signature Testing:** [Invoke-Obfuscation](https://github.com/danielbohannon/Invoke-Obfuscation), [Macro_Pack](https://github.com/sevagas/macro_pack), [DefenderCheck](https://github.com/matterpreter/DefenderCheck), [PowerSploit](https://github.com/PowerShellMafia/PowerSploit), [Nishang](https://github.com/samratashok/nishang), [LOLBAS](https://lolbas-project.github.io/), [GTFOBins](https://gtfobins.github.io/)
-- **Reporting & Reference:** [Dradis CE](https://dradisframework.com/ce/), [Faraday](https://github.com/infobyte/faraday), [Post-Exploitation Wiki](https://github.com/mubix/post-exploitation-wiki), [Cheat Sheets](../../app/cheatsheets.md), [Clearing Logs Reference](../../app/clearinglogs.md)
+- **Reporting & Reference:** [Dradis CE](https://dradisframework.com/ce/), [Faraday](https://github.com/infobyte/faraday), [Post-Exploitation Wiki](https://github.com/mubix/post-exploitation-wiki), [Windows & Active Directory Cheat Sheet](https://casvancooten.com/posts/2020/11/windows-active-directory-exploitation-cheat-sheet-and-command-reference/)
 
 ---
 
@@ -136,4 +136,4 @@ sudo ip tuntap add user $USER mode tun ligolo && sudo ip link set ligolo up
 - **Deepen Pivoting & Phishing Simulations:** Read [Network Pentesting and Pivoting](Network-Pentesting-and-Pivoting.md) and [Social Engineering and Phishing Simulation](Social-Engineering-and-Phishing-Simulation.md).
 - **Master Enterprise Targets & Reporting:** Review [Active Directory and Windows Attacks](Active-Directory-and-Windows-Attacks.md) and [Pentest Reporting and Client Communication](Pentest-Reporting-and-Client-Communication.md).
 - **Test Against Realistic Pro Labs:** Tackle `RastaLabs`, `Offshore`, and `Cybernetics` in the [HackTheBox Roadmap](HackTheBox-Roadmap.md).
-- **Cross-Links:** [Offensive Security Index](README.md) · [Endpoint Security, EDR & Sysmon](../Defensive%20Security/Endpoint-Security-EDR-and-Sysmon.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Handbook](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)
+- **Cross-Links:** [Offensive Security Index](README.md) · [Endpoint Security, EDR & Sysmon](../Defensive%20Security/Endpoint-Security-EDR-and-Sysmon.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Guide](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)

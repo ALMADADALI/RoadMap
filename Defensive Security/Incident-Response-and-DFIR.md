@@ -31,11 +31,11 @@ Follow these three phases from disciplined evidence handling, through OS artifac
 
 ---
 
-## Phase 1: PICERL IR Lifecycle & Evidence Handling
+### Phase 1: PICERL IR Lifecycle & Evidence Handling
 
 In plain English, panicking during a breach makes things worse—rebooting a server wipes RAM, and wiping a laptop destroys how the attacker got in. Phase 1 gives you a calm, repeatable script to follow under pressure.
 
-### NIST / SANS PICERL Phases
+#### NIST / SANS PICERL Phases
 1. **Preparation**: Build jump bags, pre-test forensic collection scripts (KAPE / Velociraptor), centralize logs, set up out-of-band chat (never discuss IR on potentially compromised company email/Teams), verify offline immutable backups, and get written containment authority in advance.
 2. **Identification**: Confirm it is a real incident, find **Patient Zero** (first compromised host/account), assign an Incident Commander, and start a timestamped **Master Evidence Log in UTC only**.
 3. **Containment**:
@@ -45,12 +45,12 @@ In plain English, panicking during a breach makes things worse—rebooting a ser
 5. **Recovery**: Rebuild compromised hosts from known-good golden images, restore verified clean backups, reconnect in stages, and watch closely for re-infection.
 6. **Lessons Learned**: Hold a blameless post-incident review within 7 days, close the blind spots you discovered, and update playbooks.
 
-### Order of Volatility (RFC 3227)
+#### Order of Volatility (RFC 3227)
 Always collect what disappears fastest first:
 1. CPU registers / cache -> **RAM (Memory dump)** -> Running network connections, ARP/routing tables, logged-on users -> Temporary files (`/tmp`) -> **Disk image (`E01` / `dd`)** -> Remote logs and offline backups.
 2. Generate a `SHA-256` hash immediately at collection, record chain of custody, and **analyze only verified copies**—never work directly on original evidence.
 
-### Phase 1 Checklist
+#### Phase 1 Checklist
 - [ ] List all 6 PICERL phases and name one concrete action you take in each.
 - [ ] Explain why you network-isolate a compromised server instead of pulling its power plug.
 - [ ] Practice hashing and mounting a forensic image read-only in a lab VM.
@@ -60,11 +60,11 @@ Always collect what disappears fastest first:
 
 ---
 
-## Phase 2: Windows & Linux Host Forensics
+### Phase 2: Windows & Linux Host Forensics
 
 In plain English, operating systems are notorious gossips. Even if an attacker clears Event Logs or deletes their malware `.exe`, dozens of other OS subsystems quietly remember what ran, when, and from what folder.
 
-### High-Value Windows Artifacts
+#### High-Value Windows Artifacts
 - **Event Logs (`.evtx`)**:
   - `Security.evtx`: `4624`/`4625` (logons—watch Logon Type `3` network/PsExec and `10` RDP), `4648` (`runas` / explicit credentials), `4672` (admin privs assigned), `4688` (process creation), `4720`/`4732` (new user / local group add).
   - `System.evtx`: `7045` (new Windows service installed—classic PsExec/Cobalt Strike lateral movement signature).
@@ -79,12 +79,12 @@ In plain English, operating systems are notorious gossips. Even if an attacker c
   - **`LNK` files, Jump Lists, Shellbags**: Show folders and files an interactive user opened (even on mounted USBs or network shares).
   - **Persistence locations**: `Run`/`RunOnce` keys, Services, Scheduled Tasks, WMI Event Subscriptions, Startup folders.
 
-### High-Value Linux Artifacts
+#### High-Value Linux Artifacts
 - **Logs**: `/var/log/auth.log` or `/var/log/secure` (SSH/sudo), `wtmp` (`last`), `btmp` (`lastb` failed logins), `lastlog`, `/var/log/audit/audit.log`, web server access logs (`/var/log/nginx/`, `/var/log/apache2/`).
 - **Persistence**: `/etc/crontab`, `/var/spool/cron/crontabs/`, `/etc/systemd/system/*.service`, `~/.ssh/authorized_keys`, `/etc/ld.so.preload` (userland rootkit hooking), `~/.bashrc` / `/etc/profile`.
 - **Live Volatile State**: `ps auxf`, `/proc/<pid>/exe` (you can copy a running deleted binary right out of `/proc/<pid>/exe`!), `/proc/<pid>/cmdline`, `ss -tulnp`, `lsof -i`.
 
-### Phase 2 Checklist
+#### Phase 2 Checklist
 - [ ] Explain how comparing `$STANDARD_INFORMATION` vs `$FILE_NAME` catches timestomping.
 - [ ] Name 4 Windows artifacts that prove a program existed or executed even after `del malware.exe`.
 - [ ] Complete [Investigating Windows](https://tryhackme.com/room/investigatingwindows), [Investigating Windows 2.0](https://tryhackme.com/room/investigatingwindows2), and [Investigating Windows 3.x](https://tryhackme.com/room/investigatingwindows3).
@@ -94,26 +94,26 @@ In plain English, operating systems are notorious gossips. Even if an attacker c
 
 ---
 
-## Phase 3: Memory Forensics, Disk Timelines & Ransomware Containment
+### Phase 3: Memory Forensics, Disk Timelines & Ransomware Containment
 
 In plain English, disk artifacts tell you what touched the hard drive, **RAM** tells you what was actively alive in the computer's brain at the moment of capture, and **super-timelines** stitch every clue into one chronological movie.
 
-### Memory Forensics with Volatility 3
+#### Memory Forensics with Volatility 3
 RAM captures decrypted payloads, injected shellcode, hidden/unlinked processes, active network sockets, command histories, and cached plaintext/NTLM material:
 - Look for **process hollowing & DLL injection**: executable memory marked `PAGE_EXECUTE_READWRITE` (`RWX`) containing an `MZ` header in `windows.malfind`, `svchost.exe` whose parent is *not* `services.exe`, or processes running out of `C:\Users\Public\` or `%TEMP%`.
 
-### Disk & Super-Timeline Analysis
+#### Disk & Super-Timeline Analysis
 - **Autopsy / The Sleuth Kit**: Carve deleted files, search keywords across unallocated space, filter known-good OS files (NSRL), and inspect browser/email/USB artifacts.
 - **Eric Zimmerman Tools** (fast Windows CLI parsers): `MFTECmd` (`$MFT`), `EvtxECmd` (`.evtx`), `PECmd` (Prefetch), `RECmd` (Registry), `AppCompatCacheParser`, viewed in `Timeline Explorer`.
 - **Plaso (`log2timeline` / `psort`) + Timesketch**: Combine `$MFT`, EVTX, Registry, Prefetch, browser history, and Linux logs into one unified UTC super-timeline so you can read attacker dwell time minute-by-minute.
 
-### Ransomware Containment & Triage Playbook
+#### Ransomware Containment & Triage Playbook
 1. **Isolate immediately**: Cut SMB/RDP lateral movement, disable compromised VPN/domain accounts, and isolate hypervisor management (ESXi/vCenter) interfaces.
 2. **Preserve evidence before wiping**: Dump RAM on at least one still-running impacted host; save the ransom note, an encrypted file sample, and any dropped tools (`Rclone`, `PsExec`, `AnyDesk`, `Cobalt Strike`).
 3. **Identify strain & encryption path**: Check `ID Ransomware` / `No More Ransom` (sometimes free decryptors exist for older strains); check if Volume Shadow Copies were wiped (`vssadmin delete shadows`).
 4. **Hunt the pre-encryption phase (Double Extortion)**: Modern ransomware gangs steal data days *before* encrypting. Hunt outbound firewall spikes, `Rclone` / `MegaSync` / `WinSCP` runs, and AD recon (`SharpHound`, `AdFind`) over the preceding 7–14 days.
 
-### Phase 3 Checklist
+#### Phase 3 Checklist
 - [ ] Run `windows.info`, `windows.pstree`, `windows.psscan`, `windows.netscan`, `windows.cmdline`, and `windows.malfind` in Volatility 3 on a lab dump.
 - [ ] Complete [Forensics](https://tryhackme.com/room/forensics), [Memory Forensics](https://tryhackme.com/room/memoryforensics), and [BP: Volatility](https://tryhackme.com/room/bpvolatility).
 - [ ] Complete [Autopsy](https://tryhackme.com/room/autopsy2ze0) and [Overpass 2 - Hacked](https://tryhackme.com/room/overpass2hacked).

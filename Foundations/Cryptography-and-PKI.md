@@ -22,7 +22,7 @@ This roadmap walks you cleanly through ciphers, password hashing, digital signat
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Encoding vs Hashing vs Encryption
+### Phase 1: Encoding vs Hashing vs Encryption
 
 - [ ] **Draw Hard Lines Between the Three** — Never call Base64 "encryption" and never call SHA-256 "encryption." Encoding is for transport (no key); hashing is for integrity (one-way); encryption is for confidentiality (keyed).
 - [ ] **Recognize Common Encodings** — Spot Base64 (`=` padding, `A-Za-z0-9+/=`), Hex (`0-9a-f`), and URL encoding (`%20`, `%2F`) instantly in logs and web traffic.
@@ -32,7 +32,7 @@ This roadmap walks you cleanly through ciphers, password hashing, digital signat
 
 **You are ready to move on when...** you can look at a Base64 string, an MD5/SHA-256 file checksum, and an encrypted ciphertext and explain which ones are reversible, which require a key, and why.
 
-## Phase 2: Symmetric, Asymmetric & Password Cryptography
+### Phase 2: Symmetric, Asymmetric & Password Cryptography
 
 - [ ] **Understand Symmetric Encryption (`AES`, `ChaCha20`)** — Know that the same secret key encrypts and decrypts, making it super fast for files, disks, and HTTPS data streams.
 - [ ] **Compare Cipher Modes (ECB vs CBC vs AEAD)** — Understand why **ECB** leaks visual patterns, why **CBC** needs random IVs and is fragile without authentication, and why **AEAD modes (`AES-GCM`, `ChaCha20-Poly1305`)** are the modern default (confidentiality + integrity tag together, never reuse a nonce/IV with the same key).
@@ -42,7 +42,7 @@ This roadmap walks you cleanly through ciphers, password hashing, digital signat
 
 **You are ready to move on when...** you can explain why TLS uses *both* asymmetric crypto (to verify identity and agree on a session key) and symmetric crypto (to encrypt the actual data), and why storing passwords with salted `Argon2id` defeats rainbow tables and GPU cracking.
 
-## Phase 3: Digital Signatures, PKI & TLS Certificates
+### Phase 3: Digital Signatures, PKI & TLS Certificates
 
 - [ ] **Trace Digital Signatures** — Follow how signing works: hash the message -> encrypt/sign the digest with the sender's **private key** -> anyone verifies with the sender's **public key**. Used in JWTs (`RS256`/`ES256`/`EdDSA`), SSH keys, Windows/Linux package signing, and TLS.
 - [ ] **Read an X.509 Certificate** — Identify the Subject, **SAN (Subject Alternative Name)**, Issuer, Validity dates, Public Key, Key Usage, and CA signature.

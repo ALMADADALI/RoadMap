@@ -31,23 +31,23 @@ Move from understanding security policies and frameworks, to measuring and treat
 
 ---
 
-## Phase 1: Governance Foundations & Core Frameworks
+### Phase 1: Governance Foundations & Core Frameworks
 
 In plain English, every framework sounds intimidating until you realize they all ask versions of the same core questions: *Do you know what assets you have? Who has access? Are they patched? Are logs kept? Do backups work?* Phase 1 gives you the vocabulary and mental map.
 
-### Policies, Standards, Procedures & Baselines (Know the Difference)
+#### Policies, Standards, Procedures & Baselines (Know the Difference)
 - **Policy**: Short, high-level management rule (*"All sensitive customer data must be protected in transit and at rest"*). Reviewed yearly; rarely mentions specific tool names.
 - **Standard**: Mandatory technical requirement (*"AES-256 at rest, TLS 1.2+ in transit, phishing-resistant MFA on all admin accounts"*).
 - **Procedure / Runbook**: Exact step-by-step recipe (*"How to rotate AWS KMS keys and verify services"*).
 - **Baseline / Guideline**: Recommended starter config (e.g., CIS Level 1 server image).
 
-### Major Security Frameworks
+#### Major Security Frameworks
 - **NIST Cybersecurity Framework (CSF 2.0)**: Six plain-English pillars—**Govern, Identify, Protect, Detect, Respond, Recover**—with maturity Tiers 1–4. The best bridge for talking to executives and boards.
 - **ISO/IEC 27001 & 27002**: The gold-standard international cert for running an **ISMS** (Information Security Management System) using Plan-Do-Check-Act (PDCA), a **Statement of Applicability (SoA)**, and Annex A controls.
 - **NIST SP 800-53**: Massive, detailed control catalog used by governments and large enterprises (`AC` Access Control, `AU` Audit, `CM` Configuration Management, `IR` Incident Response, `RA` Risk Assessment, `SC` System & Communications Protection).
 - **CIS Critical Security Controls (v8)**: 18 prioritized, no-nonsense technical safeguards ordered by impact (Asset Inventory -> Data Protection -> Access -> Continuous Vuln Mgmt -> Audit Logs -> Email/Browser -> IR).
 
-### Phase 1 Checklist
+#### Phase 1 Checklist
 - [ ] Explain the difference between a Policy, a Standard, a Procedure, and a Guideline using one concrete example (like passwords or encryption).
 - [ ] Map 5 technical security tools (SIEM, EDR, MFA, Trivy, Backups) onto the 6 functions of **NIST CSF 2.0**.
 - [ ] Complete [ISO 27001](https://tryhackme.com/room/iso27001) and [Principles of Security](https://tryhackme.com/room/principlesofsecurity).
@@ -57,11 +57,11 @@ In plain English, every framework sounds intimidating until you realize they all
 
 ---
 
-## Phase 2: Risk Assessment, Compliance Regimes & Vendor Risk
+### Phase 2: Risk Assessment, Compliance Regimes & Vendor Risk
 
 In plain English, you cannot eliminate every risk—nor should you spend $100,000 protecting a $500 asset. Phase 2 teaches you how to score risks honestly, handle third-party vendors, and navigate major regulations.
 
-### Practical Risk Management Lifecycle
+#### Practical Risk Management Lifecycle
 1. **Asset & Data Classification**: Tag data clearly—*Public*, *Internal*, *Confidential*, *Restricted/Regulated* (PII, PHI, PCI cardholder data, production secrets).
 2. **Threat & Vulnerability Identification**: Pull real inputs from vulnerability scans, CISA KEV, pentest reports, and threat models.
 3. **Risk Analysis**:
@@ -73,14 +73,14 @@ In plain English, you cannot eliminate every risk—nor should you spend $100,00
    - **Avoid**: Stop collecting risky data you don't need, or retire the legacy service.
    - **Accept**: Formal executive sign-off recorded in the **Risk Register** with an explicit **expiration/review date**—never indefinite!
 
-### Major Compliance & Assurance Standards
+#### Major Compliance & Assurance Standards
 - **SOC 2 (Type I vs. Type II)**: Built around Trust Services Criteria (Security, Availability, Processing Integrity, Confidentiality, Privacy). **Type I** proves controls are designed properly on one day; **Type II** proves you actually operated them consistently over 3–12 months.
 - **GDPR**: Lawful basis, data minimization, **72-hour** breach notification to regulators, DPIAs, and user access/deletion rights.
 - **HIPAA / HITECH**: Safeguards for electronic Protected Health Information (ePHI) + Business Associate Agreements (BAAs).
 - **PCI-DSS (v4.0)**: Strict security for payment cards—and why **network segmentation** shrinks the Cardholder Data Environment (CDE) audit scope dramatically.
 - **Third-Party / Vendor Risk Management (TPRM)**: Screen SaaS/cloud vendors before onboarding using **SIG / CAIQ** questionnaires, read their SOC 2 Type II report (especially the **exceptions/carve-outs** and bridge letter!), require DPAs, and monitor them for breaches.
 
-### Phase 2 Checklist
+#### Phase 2 Checklist
 - [ ] Classify 5 sample company datasets (marketing blog, employee SSNs, source code, customer credit cards, internal wiki) and pick protections for each.
 - [ ] Write 3 realistic entries in a sample Risk Register using Mitigate, Avoid, and Time-Bound Accept.
 - [ ] Explain the difference between **SOC 2 Type I** and **SOC 2 Type II** in plain English.
@@ -90,11 +90,11 @@ In plain English, you cannot eliminate every risk—nor should you spend $100,00
 
 ---
 
-## Phase 3: Audit Readiness, Evidence Automation & BCP/DR
+### Phase 3: Audit Readiness, Evidence Automation & BCP/DR
 
 In plain English, audits hurt only when teams scramble once a year taking manual screenshots. Phase 3 turns evidence into automated pipelines and tests whether your company can survive a real ransomware outage.
 
-### Continuous Audit Readiness ("Evidence-as-Code")
+#### Continuous Audit Readiness ("Evidence-as-Code")
 - Stop taking 400 manual screenshots in December. Automate weekly exports via APIs:
   - List of all employees + MFA enforcement status
   - GitHub branch protection & peer-review settings across production repos
@@ -103,14 +103,14 @@ In plain English, audits hurt only when teams scramble once a year taking manual
 - Track every policy exception with a Jira ticket link, compensating control, approver name, and hard expiry date.
 - **Metrics Executives & Auditors Actually Trust**: `% critical assets with healthy EDR`, `% laptops with full-disk encryption`, `Mean Time to Patch CISA KEVs`, `% staff completing phishing training`, `Count of expired risk exceptions`.
 
-### Business Continuity & Disaster Recovery (BCP / DR)
+#### Business Continuity & Disaster Recovery (BCP / DR)
 - **BIA (Business Impact Analysis)**: Define two critical numbers for every core business workflow:
   - **RTO (Recovery Time Objective)**: How long can the system be down before serious business harm? (e.g., 4 hours).
   - **RPO (Recovery Point Objective)**: How much recent data can we afford to lose? (e.g., 15 minutes).
 - **3-2-1-1-0 Backup Rule**: **3** copies of data, on **2** different media types, **1** copy offsite, **1** copy **immutable / air-gapped** (ransomware cannot delete or encrypt it), and **0** errors verified by test restores.
 - **Tabletop & Failover Drills**: Rehearse ransomware attacks, cloud region outages, and locked-out admin accounts with Engineering, Legal, PR, and Execs—**an untested backup is just wishful thinking**.
 
-### Phase 3 Checklist
+#### Phase 3 Checklist
 - [ ] Define **RTO** and **RPO** for an e-commerce checkout service vs. an internal HR portal.
 - [ ] Explain every digit of the **3-2-1-1-0** backup rule and why the immutable copy defeats modern ransomware.
 - [ ] Complete [OpenVAS](https://tryhackme.com/room/openvas) to see how vulnerability scan reports serve as audit evidence.

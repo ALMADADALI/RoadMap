@@ -29,7 +29,7 @@ Before diving into recon tools, make sure you understand what IP addresses, port
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Beginner — Passive Recon and OSINT Foundations
+### Phase 1: Beginner — Passive Recon and OSINT Foundations
 
 In Phase 1, you learn how to map an organization's digital footprint using only public sources—zero direct traffic sent to the target.
 
@@ -42,7 +42,7 @@ In Phase 1, you learn how to map an organization's digital footprint using only 
 
 **Done When:** Given a fictional or authorized lab domain, you can build a clean one-page map containing its ASN/IP ranges, registrar info, email format, at least 10 subdomains from CT logs/search caches, and historical URLs—without sending a single packet to the target server.
 
-## Phase 2: Intermediate — DNS, Subdomain, and Network Enumeration
+### Phase 2: Intermediate — DNS, Subdomain, and Network Enumeration
 
 In Phase 2, you move to controlled active probing in your lab environment to verify live hosts, open ports, and hidden web paths.
 
@@ -54,7 +54,7 @@ In Phase 2, you move to controlled active probing in your lab environment to ver
 
 **Done When:** On a fresh TryHackMe or HackTheBox machine, you consistently capture all open TCP and top UDP ports in saved output files (`-oA`), identify the exact web stack and virtual hosts, and discover hidden directories before attempting any exploit.
 
-## Phase 3: Advanced — Deep Service Enumeration and Attack Surface Mapping
+### Phase 3: Advanced — Deep Service Enumeration and Attack Surface Mapping
 
 In Phase 3, you stop treating Nmap output as the finish line and learn to interrogate every non-web service manually, bypass CDN/WAF blind spots, and organize massive target maps.
 
@@ -158,7 +158,7 @@ cewl https://target.lab -d 2 -m 5 -w notes/custom_words.txt
 - **OSINT Suites:** [theHarvester](https://github.com/laramies/theHarvester), [Maltego](https://www.maltego.com/downloads/), [Recon-ng](https://github.com/lanmaster53/recon-ng), [Sherlock](https://github.com/sherlock-project/sherlock), [OSINT Framework](https://osintframework.com/)
 - **Web History & Metadata:** [archive.org](https://archive.org/), [Metagoofil](https://github.com/laramies/metagoofil), [FOCA](https://github.com/ElevenPaths/FOCA), [ExifTool](https://exiftool.org/)
 - **Wordlists & Fuzzing:** [SecLists](https://github.com/danielmiessler/SecLists), [ffuf](https://github.com/ffuf/ffuf), [Gobuster](https://github.com/OJ/gobuster), [Feroxbuster](https://github.com/epi052/feroxbuster)
-- **Reference:** [Offensive Tooling Reference](../../app/hacking.json) & [Cheat Sheets](../../app/cheatsheets.md)
+- **Reference:** [Pentest Book](https://pentestbook.six2dez.com/) & [HighOn.Coffee Pentest Cheat Sheet](https://highon.coffee/blog/penetration-testing-tools-cheat-sheet/)
 
 ---
 

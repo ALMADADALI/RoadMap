@@ -23,7 +23,7 @@ Build familiarity with core attack concepts, SIEM logs, and basic YAML/JSON form
 
 Great CTI teams focus far more on **how attackers behave** than on ephemeral IP addresses that expire in 24 hours.
 
-## Phase 1: CTI Fundamentals, Frameworks & the Pyramid of Pain
+### Phase 1: CTI Fundamentals, Frameworks & the Pyramid of Pain
 
 Learn to separate high-value behavioral intelligence from noisy, short-lived indicators.
 
@@ -43,7 +43,7 @@ Learn to separate high-value behavioral intelligence from noisy, short-lived ind
 
 **Done When:** Given a public threat report (e.g., DFIR Report or CISA Advisory), you can extract a full Diamond Model summary and separate low-value hashes/IPs from durable TTPs.
 
-## Phase 2: Mastering MITRE ATT&CK & ATT&CK Navigator
+### Phase 2: Mastering MITRE ATT&CK & ATT&CK Navigator
 
 Use ATT&CK as a practical gap-analysis map rather than just a buzzword wall poster.
 
@@ -57,7 +57,7 @@ Use ATT&CK as a practical gap-analysis map rather than just a buzzword wall post
 
 **Done When:** You have built an ATT&CK Navigator JSON layer comparing a chosen threat group's techniques against your lab logging coverage and identified 3 concrete visibility gaps.
 
-## Phase 3: Threat Intel Platforms (MISP / OpenCTI) & Intel-to-Detection
+### Phase 3: Threat Intel Platforms (MISP / OpenCTI) & Intel-to-Detection
 
 Turn threat reports into working detections and test them cleanly.
 

@@ -30,7 +30,7 @@ Cloud and container attacks combine web exploitation, Linux internals, and ident
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Beginner — Cloud Recon, Storage Misconfigs, and Metadata SSRF
+### Phase 1: Beginner — Cloud Recon, Storage Misconfigs, and Metadata SSRF
 
 In Phase 1, you learn how cloud identity works and how exposed storage buckets, leaked secrets, and Instance Metadata Service (IMDS) flaws give attackers their initial cloud foothold.
 
@@ -41,7 +41,7 @@ In Phase 1, you learn how cloud identity works and how exposed storage buckets, 
 
 **Done When:** In a local or CloudGoat lab, you can verify a leaked or IMDS-retrieved AWS key using `aws sts get-caller-identity`, inspect its accessible S3 buckets safely, and explain why enforcing IMDSv2 blocks simple SSRF credential theft.
 
-## Phase 2: Intermediate — Cloud IAM Escalation and Container Breakouts
+### Phase 2: Intermediate — Cloud IAM Escalation and Container Breakouts
 
 In Phase 2, you move from initial low-privilege cloud keys or a container shell to administrative control over the cloud account or container host.
 
@@ -52,7 +52,7 @@ In Phase 2, you move from initial low-privilege cloud keys or a container shell 
 
 **Done When:** You can complete at least two CloudGoat AWS IAM escalation scenarios and escape a misconfigured Docker lab container (via `docker.sock` or `--privileged`) onto the host VM.
 
-## Phase 3: Advanced — Kubernetes Exploitation and CI/CD Supply Chain Attacks
+### Phase 3: Advanced — Kubernetes Exploitation and CI/CD Supply Chain Attacks
 
 In Phase 3, you target orchestrated container clusters and automated software pipelines.
 
@@ -134,7 +134,7 @@ kube-bench
 ## Free Tools & Resources
 
 - **AWS / Multi-Cloud Labs & Enumeration:** [CloudGoat](https://rhinosecuritylabs.com/aws/cloudgoat-vulnerable-design-aws-environment/), [Pacu](https://github.com/RhinoSecurityLabs/pacu), [ScoutSuite](https://github.com/nccgroup/ScoutSuite), [AWS IAM Escalation Reference](https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/), [CloudPentestCheatsheets](https://github.com/dafthack/CloudPentestCheatsheets)
-- **Storage & Secret Hunting:** [S3Scanner](https://github.com/sa7mon/S3Scanner), [S3Inspector](https://github.com/clario-tech/s3-inspector), [DumpsterDiver](https://github.com/securing/DumpsterDiver), [TruffleHog](https://github.com/trufflesecurity/trufflehog)
+- **Storage & Secret Hunting:** [S3Scanner](https://github.com/sa7mon/S3Scanner), [DumpsterDiver](https://github.com/securing/DumpsterDiver), [TruffleHog](https://github.com/trufflesecurity/trufflehog)
 - **Azure & GCP Tooling:** [ROADtools](https://github.com/dirkjanm/ROADtools), [AADInternals](https://github.com/Gerenios/AADInternals), [aws_pwn](https://github.com/dagrz/aws_pwn), [Nimbostratus](https://andresriancho.github.io/nimbostratus/)
 - **Container & Kubernetes Auditing:** [CCAT (Cloud Container Attack Tool)](https://github.com/RhinoSecurityLabs/ccat), [Trivy](https://github.com/aquasecurity/trivy), [Kube-bench](https://github.com/aquasecurity/kube-bench), [KubeXray](https://github.com/jfrog/kubexray), [Peirates](https://github.com/inguardians/peirates), [CDK](https://github.com/cdk-team/CDK)
 
@@ -145,4 +145,4 @@ kube-bench
 - **Secure What You Break:** Pair offensive cloud skills with [Cloud and Infrastructure Hardening](../Defensive%20Security/Cloud-and-Infrastructure-Hardening.md) and [Kubernetes and Container Security](../Defensive%20Security/Kubernetes-and-Container-Security.md).
 - **Bridge Hybrid Networks:** Advance into [Red Teaming and Evasion](Red-Teaming-and-Evasion.md) and [Active Directory and Windows Attacks](Active-Directory-and-Windows-Attacks.md) for hybrid Entra ID / on-prem AD environments.
 - **Find SSRF & Code Bugs:** Deepen your SSRF and CI/CD review skills in [Web Application Security](Web-Application-Security.md) and [Source Code Review for Pentesters](Source-Code-Review-for-Pentesters.md).
-- **Cross-Links:** [Offensive Security Index](README.md) · [HackTheBox Roadmap](HackTheBox-Roadmap.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Handbook](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)
+- **Cross-Links:** [Offensive Security Index](README.md) · [HackTheBox Roadmap](HackTheBox-Roadmap.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Guide](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)

@@ -29,7 +29,7 @@ Understand how email travels and how public information leaks before designing a
 
 Learn the defensive email mechanics first, practice inside a local Docker/VM lab, and master governance and safety guardrails before ever touching a live client engagement.
 
-## Phase 1: Beginner — Email Anatomy, SPF/DKIM/DMARC, and Authorization Rules
+### Phase 1: Beginner — Email Anatomy, SPF/DKIM/DMARC, and Authorization Rules
 
 - [ ] Understand how SMTP works and why the `From:` header is trivially spoofable without authentication controls.
 - [ ] Learn how **SPF** (authorized sending IPs), **DKIM** (cryptographic message signature), and **DMARC** (alignment + `none` / `quarantine` / `reject` policy) work together.
@@ -39,7 +39,7 @@ Learn the defensive email mechanics first, practice inside a local Docker/VM lab
 
 > **Done When:** You can audit any domain's DNS for SPF, DKIM, and DMARC records, explain why `p=none` or `+all` leaves a domain exposed, and write a clear pre-engagement safety checklist.
 
-## Phase 2: Intermediate — OSINT Pretexts, Gophish Lab Setup, and Safe Lures
+### Phase 2: Intermediate — OSINT Pretexts, Gophish Lab Setup, and Safe Lures
 
 - [ ] Practice **passive organizational OSINT** (public job postings, naming conventions like `first.last@company.com`, public tech stack clues, seasonal business cycles) to understand how real attackers craft believable pretexts.
 - [ ] Deploy **Gophish** inside an isolated local lab (`localhost` or private VM subnet with MailHog/Postfix) to learn sending profiles, email templates, landing pages, user groups, and tracking pixels.
@@ -52,7 +52,7 @@ Learn the defensive email mechanics first, practice inside a local Docker/VM lab
 
 > **Done When:** You have a working local Gophish + local SMTP test lab where you can run a mock campaign against test inboxes, log opens/clicks without storing passwords, and export clean CSV metrics.
 
-## Phase 3: Advanced — Metrics, SOC Coordination, and Defensive Improvement
+### Phase 3: Advanced — Metrics, SOC Coordination, and Defensive Improvement
 
 - [ ] Distinguish **vanity metrics** ("click rate") from **meaningful resilience metrics**:
   - Click rate vs. Submit rate

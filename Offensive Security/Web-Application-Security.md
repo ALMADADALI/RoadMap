@@ -31,7 +31,7 @@ Web hacking makes far more sense once HTTP, basic scripting, and encoding are se
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Beginner — HTTP Anatomy, Proxy Mastery, and OWASP Top 10
+### Phase 1: Beginner — HTTP Anatomy, Proxy Mastery, and OWASP Top 10
 
 In Phase 1, you learn how to read raw HTTP traffic, route your browser through an intercepting proxy, and spot the most common access control and exposure bugs.
 
@@ -43,7 +43,7 @@ In Phase 1, you learn how to read raw HTTP traffic, route your browser through a
 
 **Done When:** You can walk through an entire lab app like OWASP Juice Shop or DVWA with Burp Suite logging every page, replay requests in Repeater to confirm an IDOR and an exposed sensitive file, and explain why each bug happened in plain English.
 
-## Phase 2: Intermediate — Injection, Auth/Session, and Client-Side Attacks
+### Phase 2: Intermediate — Injection, Auth/Session, and Client-Side Attacks
 
 In Phase 2, you move from simple parameter tampering into database injection, browser-side script execution, and breaking authentication/session logic.
 
@@ -55,7 +55,7 @@ In Phase 2, you move from simple parameter tampering into database injection, br
 
 **Done When:** You can manually extract database tables via `UNION` or Blind Boolean SQLi in Burp Repeater, trigger a confirmed XSS PoC in a browser, and crack or forge a misconfigured JWT without relying on automated scanners.
 
-## Phase 3: Advanced — Server-Side Exploitation, Deserialization, and APIs
+### Phase 3: Advanced — Server-Side Exploitation, Deserialization, and APIs
 
 In Phase 3, you target the complex backend architecture behind modern web apps: internal proxies, XML/template parsers, object serialization, and HTTP protocol quirks.
 
@@ -153,4 +153,4 @@ hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt
 - **Master Interactive Web Labs:** Follow the [PortSwigger Labs Roadmap](PortSwigger-Labs-Roadmap.md) from Apprentice through Expert.
 - **Specialize in Modern APIs & Bounties:** Read [API and GraphQL Hacking](API-and-GraphQL-Hacking.md), [Bug Bounty Methodology](Bug-Bounty-Methodology.md), and [Source Code Review for Pentesters](Source-Code-Review-for-Pentesters.md).
 - **Turn Web Shells into Root:** Continue into [Privilege Escalation](Privilege-Escalation.md) after landing code execution on a web server.
-- **Cross-Links:** [Offensive Security Index](README.md) · [Android Hacking Handbook](../Android%20Hacking/README.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)
+- **Cross-Links:** [Offensive Security Index](README.md) · [Android Hacking Guide](../Android%20Hacking/README.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)

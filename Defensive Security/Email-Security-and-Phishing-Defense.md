@@ -27,7 +27,7 @@ Make sure you understand DNS records, basic HTTP/URL structures, and public-key 
 
 Work through these phases steadily. Email changes affect live business communication, so always monitor before enforcing.
 
-## Phase 1: Email Authentication (SPF, DKIM, DMARC & BIMI)
+### Phase 1: Email Authentication (SPF, DKIM, DMARC & BIMI)
 
 Stop attackers from spoofing your company's exact domain name (`@yourcompany.com`) and gain visibility into everyone sending mail on your behalf.
 
@@ -44,7 +44,7 @@ Stop attackers from spoofing your company's exact domain name (`@yourcompany.com
 
 **Done When:** You can inspect any domain's `TXT`, `_dmarc`, and `._domainkey` DNS records, spot an SPF 10-lookup violation, and explain why `p=none` gives zero spoofing protection by itself.
 
-## Phase 2: Email Header Forensics & Payload Analysis
+### Phase 2: Email Header Forensics & Payload Analysis
 
 Learn to dissect suspicious `.eml` / `.msg` files safely without detonating malware on your own machine.
 
@@ -56,7 +56,7 @@ Learn to dissect suspicious `.eml` / `.msg` files safely without detonating malw
 
 **Done When:** Given a raw `.eml` file, you can trace the real sending IP, prove whether SPF/DKIM/DMARC passed and aligned, extract hidden redirect URLs safely, and classify it as spam, credential phishing, malware delivery, or BEC.
 
-## Phase 3: BEC Triage, Sandboxing & User Reporting Workflows
+### Phase 3: BEC Triage, Sandboxing & User Reporting Workflows
 
 Handle the trickiest attacks—ones sent from *compromised legitimate accounts* where SPF/DKIM/DMARC all pass—and build an operational SOC phishing pipeline.
 

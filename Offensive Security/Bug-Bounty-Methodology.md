@@ -30,7 +30,7 @@ Do not jump straight into live programs before you can recognize vulnerabilities
 
 Build discipline first, then depth. Most successful hunters stick to one program for weeks rather than jumping between 20 targets a day.
 
-## Phase 1: Beginner — Program Selection, Scope Hygiene, and Manual Mapping
+### Phase 1: Beginner — Program Selection, Scope Hygiene, and Manual Mapping
 
 - [ ] Learn how bug bounty platforms work (**HackerOne**, **Bugcrowd**, **Intigriti**, **YesWeHack**, plus independent **VDP**s — Vulnerability Disclosure Programs).
 - [ ] Practice reading a program policy line by line: wildcard scope (`*.example.com`), exact hosts, out-of-scope exclusions, prohibited tests (DoS, social engineering, automated scanners), and required HTTP headers (like `X-Bug-Bounty`).
@@ -40,7 +40,7 @@ Build discipline first, then depth. Most successful hunters stick to one program
 
 > **Done When:** You can pick a practice target or VDP, write down its exact in-scope vs. out-of-scope assets, map all user roles and core workflows in Burp Suite, and identify 5 specific areas worth testing manually.
 
-## Phase 2: Intermediate — Targeted Recon, High-Signal Bugs, and Avoiding Duplicates
+### Phase 2: Intermediate — Targeted Recon, High-Signal Bugs, and Avoiding Duplicates
 
 - [ ] Use **targeted recon** to find forgotten assets rather than spamming massive wordlists: check Certificate Transparency (`crt.sh`), ASN/IP ranges, GitHub dorks for company repos, and JavaScript bundle parsing (`LinkFinder` / `xnLinkFinder`) for hidden API routes.
 - [ ] Focus on **vulnerabilities scanners miss**:
@@ -54,7 +54,7 @@ Build discipline first, then depth. Most successful hunters stick to one program
 
 > **Done When:** You consistently ignore informational scanner noise and can write a clean, step-by-step reproduction for an access-control, logic, or auth-flow bug in a realistic multi-user lab (like NahamStore or Juice Shop).
 
-## Phase 3: Advanced — Deep Target Specialization, Chaining, and Clean Triage
+### Phase 3: Advanced — Deep Target Specialization, Chaining, and Clean Triage
 
 - [ ] Pick **one complex target** (a SaaS platform, e-commerce app, or mobile + API ecosystem) and study its architecture over several weeks: frontend JS bundles, mobile APK/IPA API calls, webhooks, and third-party integrations.
 - [ ] Practice **vulnerability chaining** to raise severity from Low/Medium to High/Critical (e.g., Open Redirect + OAuth `redirect_uri` bypass -> Account Takeover; Self-XSS + CSRF/Login-CSRF -> Stored XSS on victim; Info Disclosure -> Admin API access).

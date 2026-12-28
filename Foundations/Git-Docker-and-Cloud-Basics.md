@@ -20,7 +20,7 @@ Think of it like shipping cargo:
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Git & GitHub Workflows (Plus Secret Hygiene)
+### Phase 1: Git & GitHub Workflows (Plus Secret Hygiene)
 
 - [ ] **Master Daily Git Commands** — Clone repos (`git clone`), check changes (`git status`, `git diff`), stage and save work (`git add`, `git commit -m`), and sync (`git pull`, `git push`).
 - [ ] **Understand Branches & Pull Requests** — Create feature branches (`git checkout -b` or `git switch -c`), merge changes cleanly, and understand how PR reviews act as a security gate before code ships.
@@ -29,7 +29,7 @@ Think of it like shipping cargo:
 
 **You are ready to move on when...** you can initialize a Git repo, work across two branches, inspect full commit diffs with `git log -p`, and explain why committing an API key and deleting it in the next commit still leaves it exposed.
 
-## Phase 2: Docker Containers & Docker Compose
+### Phase 2: Docker Containers & Docker Compose
 
 - [ ] **Compare VMs vs Containers** — Understand that a VM virtualizes a whole computer (its own kernel, GBs of RAM), while a **container** shares the host Linux kernel using namespaces and cgroups (starts in under 1 second, uses MBs).
 - [ ] **Read a `Dockerfile`** — Understand `FROM` (base image), `RUN`, `COPY`, `ENV`, `EXPOSE`, `USER` (why running as root inside a container is risky), and `CMD`/`ENTRYPOINT`.
@@ -39,7 +39,7 @@ Think of it like shipping cargo:
 
 **You are ready to move on when...** you can spin up a multi-container lab app using `docker compose`, read its logs, open a shell inside a running container (`docker exec`), and tear it down cleanly.
 
-## Phase 3: AWS, Azure & GCP Core Cloud Concepts
+### Phase 3: AWS, Azure & GCP Core Cloud Concepts
 
 - [ ] **Learn the Shared Responsibility Model** — Know what the cloud provider secures (physical datacenters, hardware, hypervisor) vs what *you* secure (IAM permissions, OS patches, network security groups, encryption, public storage settings).
 - [ ] **Understand Cloud IAM (Identity & Access Management)** — Learn the core objects: Users, Groups, Roles, Policies (JSON rules), Service Principals / Service Accounts, and temporary credentials—and why **root accounts** must have MFA and stay unused daily.

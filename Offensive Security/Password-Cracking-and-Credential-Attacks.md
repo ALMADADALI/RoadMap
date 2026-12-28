@@ -29,7 +29,7 @@ Understand how hashes, salts, and authentication protocols work before firing up
 
 Start by recognizing hash formats and running clean local dictionary attacks, then master rules/masks, and finally learn safe online spraying mechanics.
 
-## Phase 1: Beginner — Hash Identification, Wordlists, and Basic Cracking
+### Phase 1: Beginner — Hash Identification, Wordlists, and Basic Cracking
 
 - [ ] Learn to identify common hash formats by length, prefix, and structure:
   - Raw **MD5** (`32 hex`), **SHA-1** (`40 hex`), **SHA-256** (`64 hex`)
@@ -42,7 +42,7 @@ Start by recognizing hash formats and running clean local dictionary attacks, th
 
 > **Done When:** You can identify 8 common hash formats accurately, convert an encrypted SSH key or ZIP into a crackable format with `*2john`, and crack sample hashes in both Hashcat and John the Ripper.
 
-## Phase 2: Intermediate — Rules, Masks, Hybrid Attacks, and Custom Wordlists
+### Phase 2: Intermediate — Rules, Masks, Hybrid Attacks, and Custom Wordlists
 
 - [ ] Master **Rule-Based Attacks (`-r`)** in Hashcat: apply mutations (append `!`, capitalize first letter, `l33t` substitutions, append current years) using `best64.rule`, `dive.rule`, or `OneRuleToRuleThemAll.rule`.
 - [ ] Master **Mask Attacks (`-a 3`)** using Hashcat charsets (`?l` lowercase, `?u` uppercase, `?d` digit, `?s` symbol, `?a` all) for structured passwords like `?u?l?l?l?l?d?d?d?d?s` (e.g., `March2026!`).
@@ -52,7 +52,7 @@ Start by recognizing hash formats and running clean local dictionary attacks, th
 
 > **Done When:** You can generate a custom CeWL wordlist from a local lab site, combine it with Hashcat rules and a year-suffix mask, and crack realistic corporate-style passwords (`Company2026!`) that are completely absent from `rockyou.txt`.
 
-## Phase 3: Advanced — Safe Credential Spraying, Lockout Policy Checks, and Defense
+### Phase 3: Advanced — Safe Credential Spraying, Lockout Policy Checks, and Defense
 
 - [ ] Understand the difference between **Brute-Force** (many passwords -> 1 user = instant lockout) and **Password Spraying** (1 carefully chosen password -> many users, spaced safely outside the lockout reset window).
 - [ ] **Mandatory Pre-Spray Check in AD Labs:** Always query the domain password policy (`net accounts`, `nxc smb <DC> --pass-pol`) to verify:

@@ -22,7 +22,7 @@ This roadmap gives you that big-picture map in plain English so every technical 
 
 Track your progress by checking off each item as you practice it.
 
-## Phase 1: Core Security Principles & Trust Boundaries
+### Phase 1: Core Security Principles & Trust Boundaries
 
 - [ ] **Learn the CIA Triad** — Understand **Confidentiality** (only authorized people can read data, e.g., encryption and access lists), **Integrity** (data has not been secretly altered, e.g., hashes and digital signatures), and **Availability** (systems stay online and usable when needed, e.g., backups and redundancy).
 - [ ] **Add Accountability & Non-Repudiation** — Learn why systems keep tamper-evident audit logs and cryptographic signatures so users cannot deny performing an action.
@@ -34,7 +34,7 @@ Track your progress by checking off each item as you practice it.
 
 **You are ready to move on when...** you can look at any app or login screen and explain in plain words how it handles AuthN, AuthZ, and at least one layer each of Confidentiality, Integrity, and Availability.
 
-## Phase 2: Threat Modeling & Attacker Frameworks
+### Phase 2: Threat Modeling & Attacker Frameworks
 
 - [ ] **Practice the 4 Threat Modeling Questions** — On any system, practice asking: (1) What are we building? (2) What can go wrong? (3) What are we going to do about it? (4) Did our fix actually work?
 - [ ] **Learn STRIDE** — Categorize threats into **S**poofing (faking identity), **T**ampering (modifying data), **R**epudiation (denying actions), **I**nformation Disclosure (data leaks), **D**enial of Service (crashing systems), and **E**levation of Privilege (becoming admin).
@@ -45,7 +45,7 @@ Track your progress by checking off each item as you practice it.
 
 **You are ready to move on when...** you can pick a simple web app (like a school portal or note-taking site), draw its trust boundaries on paper, and list 3 concrete STRIDE threats against it.
 
-## Phase 3: Career Tracks, Daily Realities & Safe Practice
+### Phase 3: Career Tracks, Daily Realities & Safe Practice
 
 - [ ] **Compare Core Security Roles** — Understand what people actually do day-to-day in each path:
   - **SOC Analyst / Blue Team:** Monitors SIEM alerts, investigates suspicious logins/processes, and contains incidents -> [SOC Operations & SIEM](../Defensive%20Security/SOC-Operations-and-SIEM.md)

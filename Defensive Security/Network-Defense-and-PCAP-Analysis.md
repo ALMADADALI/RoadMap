@@ -30,11 +30,11 @@ Move step-by-step from reading raw packets manually, to running automated networ
 
 ---
 
-## Phase 1: Packet Capture & Wireshark / TShark Fundamentals
+### Phase 1: Packet Capture & Wireshark / TShark Fundamentals
 
 In plain English, Phase 1 teaches you how to grab traffic off a wire without dropping packets, and how to slice a 5-gigabyte capture down to the 12 suspicious packets that actually matter.
 
-### Core Packet Analysis Skills
+#### Core Packet Analysis Skills
 - **How Traffic Is Captured**:
   - **SPAN / Mirror Port** (switch copies port traffic to your sensor) vs. **Network TAP** (passive hardware splitter—never drops packets under heavy switch load).
   - **Capture Filters (BPF)** vs. **Display Filters**: BPF (`tcp port 443 and host 10.0.0.5`) decides what gets saved to disk during capture; Wireshark display filters (`http.request.method == "POST"`) hide noise while inspecting an existing PCAP.
@@ -45,7 +45,7 @@ In plain English, Phase 1 teaches you how to grab traffic off a wire without dro
   - Decrypt TLS in controlled lab/proxy setups using `SSLKEYLOGFILE` (session keys exported by the browser/client).
 - **TShark CLI Speed**: Never load a multi-gigabyte PCAP straight into GUI Wireshark—filter and summarize with `tshark` on the command line first.
 
-### Phase 1 Checklist
+#### Phase 1 Checklist
 - [ ] Explain the difference between a BPF capture filter and a Wireshark display filter.
 - [ ] Use Wireshark *IO Graphs* and *Conversations* to identify the top talker and biggest data transfer in a PCAP.
 - [ ] Export an executable or script from a PCAP using *Export Objects -> HTTP* or *SMB* and compute its `SHA-256`.
@@ -55,26 +55,26 @@ In plain English, Phase 1 teaches you how to grab traffic off a wire without dro
 
 ---
 
-## Phase 2: Network Security Monitoring (Zeek, Suricata, Snort) & Perimeter Controls
+### Phase 2: Network Security Monitoring (Zeek, Suricata, Snort) & Perimeter Controls
 
 In plain English, nobody has disk space to store full PCAPs for a whole year. Instead, you run **Zeek** (to write compact, searchable logs of every connection) alongside **Suricata/Snort** (to fire signature alerts on known-bad traffic), backed by properly tuned firewalls, WAFs, and honeypots.
 
-### Zeek (Metadata & Behavioral Telemetry)
+#### Zeek (Metadata & Behavioral Telemetry)
 - **Zeek** (formerly Bro) does not just match bad strings—it parses protocols into clean structured logs (`conn.log`, `dns.log`, `http.log`, `ssl.log`, `x509.log`, `files.log`, `smb_files.log`, `notice.log`).
 - Every event shares a unique connection ID (`uid`), so you can pivot straight from a suspicious TLS certificate in `x509.log` to its exact connection duration and byte count in `conn.log`.
 - Query Zeek logs effortlessly with `zeek-cut` in bash or ingest them as JSON into Splunk/Elastic.
 
-### Suricata & Snort (Signature IDS/IPS)
+#### Suricata & Snort (Signature IDS/IPS)
 - **IDS vs. IPS**: Passive **IDS** watches a TAP/SPAN copy and alerts without breaking anything. Inline **IPS** sits in the path of live traffic and drops bad packets—meaning a bad IPS rule causes a real outage.
 - **Rule Anatomy**: `action protocol src_ip src_port -> dst_ip dst_port (msg:"..."; flow:...; content:"..."; pcre:"..."; sid:...; rev:1;)`
 - **Smart Tuning**: Define `$HOME_NET` and `$EXTERNAL_NET` accurately, turn off rule categories for tech you don't run (like SCADA rules in an office subnet), use `threshold.conf` / `suppress` for noisy authorized vulnerability scanners, and always replay PCAPs (`suricata -r test.pcap`) before pushing a rule to IPS inline mode.
 
-### Firewalls, WAFs & Deception (Honeypots)
+#### Firewalls, WAFs & Deception (Honeypots)
 - **Firewalls & Layer 2 Defense**: Enforce **egress allowlisting** on servers (why does a database server need outbound internet access at all?), block GeoIP/known-bad feeds carefully, and enable Dynamic ARP Inspection (DAI) or tools like `XArp` / `ArpON` on sensitive VLANs to catch ARP spoofing.
 - **WAF Tuning**: Always deploy OWASP Core Rule Set (CRS) in *Detection/Log-Only* mode first, review anomaly scores on real user traffic, add **per-parameter exclusions** rather than turning off entire SQLi/XSS rule groups, and validate blocking with `WAFW00F` or authorized tests.
 - **Honeypots**: Place fake decoy services (`Modern Honey Network`, `KFSensor`, `Artillery`) on unused internal IPs. No legitimate employee ever touches a decoy IP—so any connection to it is an instant, near-zero-false-positive lateral movement alert.
 
-### Phase 2 Checklist
+#### Phase 2 Checklist
 - [ ] Explain why Zeek metadata logs are kept for months/years even when full PCAPs rotate out in days.
 - [ ] Write a valid Suricata rule with `flow`, `content`, `sid`, and `rev`, and test it offline with `suricata -r`.
 - [ ] Explain the difference between running a WAF/IPS in Detection mode vs. Inline Blocking mode.
@@ -84,25 +84,25 @@ In plain English, nobody has disk space to store full PCAPs for a whole year. In
 
 ---
 
-## Phase 3: Detecting C2 Beaconing, Encrypted Channels & DNS Tunneling
+### Phase 3: Detecting C2 Beaconing, Encrypted Channels & DNS Tunneling
 
 In plain English, modern attackers encrypt their traffic over HTTPS or hide data inside DNS requests so simple keyword signatures miss them. Phase 3 teaches you how to catch them using **timing, math, and protocol behavior** instead of payload strings.
 
-### Hunting C2 & Beaconing
+#### Hunting C2 & Beaconing
 - **Periodicity & Jitter**: Malware implants "phone home" for commands on a timer (e.g., every 60 seconds +/- 10% random jitter). Look for tight clustering of inter-arrival times (`delta_t`), tiny uniform response sizes, and low `orig_bytes` vs `resp_bytes` variance across hundreds of connections.
 - **Encrypted Channel Clues (Without Decrypting TLS)**:
   - **JA3 / JA3S / JA4 Fingerprints**: TLS client/server hello hashes identify *what program* actually started the TLS session—catching a Python script or Cobalt Strike beacon pretending to be Chrome over port 443.
   - **Certificate Red Flags (`x509.log`)**: Self-signed certs on external servers, brand-new Let's Encrypt certs for gibberish domains, mismatched Subject Alternative Names (SAN), or default framework certs.
   - **Direct-to-IP HTTPS**: A workstation connecting straight to `https://203.0.113.45` with zero preceding DNS lookup in `dns.log` is almost never normal web browsing.
 
-### Detecting DNS Tunneling & DGA
+#### Detecting DNS Tunneling & DGA
 - Look in `dns.log` or PCAPs for:
   - Abnormally long subdomains (`>50` characters) packed with Base32/Base64/Hex entropy (e.g., `a9f4c82b1e...evil.com`).
   - Unusual spikes in `TXT`, `NULL`, `CNAME`, or `MX` queries to one obscure domain.
   - Huge waves of `NXDOMAIN` (non-existent domain) replies from one workstation—classic sign of a **DGA (Domain Generation Algorithm)** trying hundreds of random backup C2 domains until one resolves.
 - **Automated Scoring**: Run **RITA** (Real Intelligence Threat Analytics) against Zeek logs to score beacons, long connections, and DNS tunneling candidates automatically.
 
-### Phase 3 Checklist
+#### Phase 3 Checklist
 - [ ] Explain what JA3/JA4 fingerprints reveal even when HTTPS payloads are encrypted.
 - [ ] Identify three DNS anomalies that separate DNS tunneling from normal CDN traffic.
 - [ ] Complete [Carnage](https://tryhackme.com/room/c2carnage) and [CCT2019](https://tryhackme.com/room/cct2019).
@@ -186,7 +186,7 @@ cat ./logs/fast.log
 | Category | Tools & References |
 | :--- | :--- |
 | **Packet Capture & Dissection** | [Wireshark](https://www.wireshark.org), [Tcpdump](https://www.tcpdump.org/manpages/tcpdump.1.html), TShark, [Xplico](https://www.xplico.org), NetworkMiner |
-| **IDS / IPS / NSM** | [Zeek (BroIDS)](https://www.zeek.org), [Suricata](https://suricata-ids.org), [Snort](https://www.snort.org), [AlienVault OSSIM](https://www.alienvault.com), RITA |
+| **IDS / IPS / NSM** | [Zeek (BroIDS)](https://www.zeek.org), [Suricata](https://suricata.io), [Snort](https://www.snort.org), [AlienVault OSSIM](https://www.alienvault.com), RITA |
 | **Firewalls & L2 Defense** | [pfSense](https://www.pfsense.org), [Sophos XG](https://www.sophos.com), [XArp](http://www.xarp.net), [ArpON](https://sourceforge.net) |
 | **WAF & DDoS Protection** | ModSecurity + OWASP CRS, [Cloudflare](https://www.cloudflare.com), [Barracuda WAF](https://www.barracuda.com), [Qualys WAF](https://www.qualys.com), [WAFW00F](https://github.com/EnableSecurity/wafw00f) |
 | **Honeypots** | [Modern Honey Network (MHN)](https://github.com/pwnlandia/mhn), [KFSensor](http://www.keyfocus.net), [Artillery](https://github.com/BinaryDefense/artillery), [Honeyd](http://www.honeyd.org) |

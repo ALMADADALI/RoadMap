@@ -31,7 +31,7 @@ Active Directory builds heavily on Windows internals, networking, and credential
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Beginner — AD Architecture, Enumeration, and Initial Foothold
+### Phase 1: Beginner — AD Architecture, Enumeration, and Initial Foothold
 
 In Phase 1, you learn the vocabulary of Active Directory and how attackers gain their first valid domain account in an authorized internal lab.
 
@@ -43,7 +43,7 @@ In Phase 1, you learn the vocabulary of Active Directory and how attackers gain 
 
 **Done When:** In a TryHackMe or local AD lab, you can enumerate valid usernames without locking accounts, inspect shares and BloodHound data from a low-privilege user, and explain the difference between cracking a captured `Net-NTLMv2` hash and relaying it.
 
-## Phase 2: Intermediate — Kerberos Attacks, Credential Extraction, and Lateral Movement
+### Phase 2: Intermediate — Kerberos Attacks, Credential Extraction, and Lateral Movement
 
 In Phase 2, you turn one low-privilege domain account into deeper access by abusing Kerberos tickets, BloodHound ACL paths, and dumped credentials across workstations and servers.
 
@@ -56,7 +56,7 @@ In Phase 2, you turn one low-privilege domain account into deeper access by abus
 
 **Done When:** You can start with a standard unprivileged domain user in a multi-host AD lab, run BloodHound + Kerberoasting to compromise a mid-tier server admin, dump local/LSASS credentials, and move laterally to a second machine via PtH or PtT.
 
-## Phase 3: Advanced — ADCS, Delegation Abuse, and Forest Dominance
+### Phase 3: Advanced — ADCS, Delegation Abuse, and Forest Dominance
 
 In Phase 3, you master the enterprise misconfigurations that turn an ordinary server or user into a Domain/Forest Admin even when passwords are strong.
 
@@ -161,7 +161,7 @@ impacket-ticketer -nthash <KRBTGT_NT> -domain-sid <SID> -domain corp.local Admin
 - **Core AD & Enumeration Suites:** [Impacket](https://github.com/fortra/impacket), [NetExec](https://github.com/Pennyw0rth/NetExec), [BloodHound](https://github.com/SpecterOps/BloodHound), [ADExplorer](https://learn.microsoft.com/en-us/sysinternals/downloads/adexplorer), [enum4linux-ng](https://github.com/cddmp/enum4linux-ng)
 - **Poisoning, Kerberos & ADCS:** [Responder](https://github.com/lgandx/Responder), [Kerbrute](https://github.com/ropnop/kerbrute), [Rubeus](https://github.com/GhostPack/Rubeus), [Certipy](https://github.com/ly4k/Certipy), [pywhisker](https://github.com/ShutdownRepo/pywhisker)
 - **Credential & Post-Exploit Toolkits:** [Mimikatz](https://github.com/gentilkiwi/mimikatz), [DSInternals](https://github.com/MichaelGrafnetter/DSInternals), [Ntdsxtract](https://github.com/csababarta/ntdsxtract), [PowerSploit / PowerView](https://github.com/PowerShellMafia/PowerSploit), [AD Attack & Defense](https://github.com/infosecn1nja/AD-Attack-Defense#privilege-escalation)
-- **Cheat Sheets:** [Windows & AD Exploitation Reference](../../app/cheatsheets.md)
+- **Cheat Sheets:** [Windows & Active Directory Cheat Sheet](https://casvancooten.com/posts/2020/11/windows-active-directory-exploitation-cheat-sheet-and-command-reference/)
 
 ---
 
@@ -171,4 +171,4 @@ impacket-ticketer -nthash <KRBTGT_NT> -domain-sid <SID> -domain corp.local Admin
 - **Network Tunneling & Cracking:** Pair AD attacks with [Network Pentesting and Pivoting](Network-Pentesting-and-Pivoting.md) and [Password Cracking and Credential Attacks](Password-Cracking-and-Credential-Attacks.md).
 - **Operationalize & Evade:** Advance into [Red Teaming and Evasion](Red-Teaming-and-Evasion.md) for C2 tradecraft, AMSI/ETW concepts, and OPSEC.
 - **Validate on Enterprise Labs:** Tackle `Dante`, `Zephyr`, `RastaLabs`, and `Offshore` in the [HackTheBox Roadmap](HackTheBox-Roadmap.md).
-- **Cross-Links:** [Offensive Security Index](README.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Handbook](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)
+- **Cross-Links:** [Offensive Security Index](README.md) · [OSINT Roadmap](../OSINT%20Roadmap/README.md) · [Android Hacking Guide](../Android%20Hacking/README.md) · [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md)

@@ -72,6 +72,6 @@ Before diving into offensive tooling, make sure you are comfortable with core ne
 - [Foundations Roadmap](../Foundations/README.md) — Core networking, OS internals, scripting, and cryptography prerequisites
 - [Defensive Security Roadmap](../Defensive%20Security/README.md) — SOC, DFIR, detection engineering, AppSec, and hardening counterparts
 - [OSINT Roadmap](../OSINT%20Roadmap/README.md) — Deep-dive open-source intelligence modules and tools
-- [Android Hacking Handbook](../Android%20Hacking/README.md) — Mobile OS internals, APK reversing, rooting, and kernel exploitation
+- [Android Hacking Guide](../Android%20Hacking/README.md) — Mobile OS internals, APK reversing, rooting, and kernel exploitation
 - [TryHackMe Rooms Roadmap](../TryHackMe%20RoadMap/README.md) — Full categorized TryHackMe room directory
-- [Offensive Tooling Reference](../../app/hacking.json) & [Cheat Sheets](../../app/cheatsheets.md)
+- [Pentest Book](https://pentestbook.six2dez.com/) & [HighOn.Coffee Pentest Cheat Sheet](https://highon.coffee/blog/penetration-testing-tools-cheat-sheet/)

@@ -29,18 +29,18 @@ Move from securing software design on a whiteboard, to automating scanners insid
 
 ---
 
-## Phase 1: Secure SDLC & Threat Modeling (STRIDE)
+### Phase 1: Secure SDLC & Threat Modeling (STRIDE)
 
 In plain English, the cheapest bug you will ever fix is the one you spot on a whiteboard before anyone writes a single line of code. Phase 1 teaches you where security fits in the software lifecycle and how to run practical 30-minute threat models.
 
-### Shifting Security Left Without Slowing Teams Down
+#### Shifting Security Left Without Slowing Teams Down
 1. **Design**: Architecture review + lightweight **STRIDE** threat modeling whenever adding new services, auth flows, payment endpoints, or third-party integrations.
 2. **Code (IDE & Pre-Commit)**: Pre-commit secret hooks (`gitleaks`), IDE linters, and secure-by-default framework wrappers (ORMs, auto-escaping templates).
 3. **Build / CI**: Fast SAST, SCA, IaC/container scans, and artifact signing.
 4. **Staging / Deploy**: DAST smoke checks against ephemeral preview environments + verifying HTTP security headers.
 5. **Production**: WAF rules, runtime telemetry, and a clear vulnerability disclosure policy (`/.well-known/security.txt`).
 
-### Threat Modeling with STRIDE
+#### Threat Modeling with STRIDE
 Draw the trust boundaries (Browser -> API Gateway -> Auth Service -> Database) and ask six questions at every boundary:
 - **S**poofing -> Can someone pretend to be another user/service? (*Fix: strong OIDC/FIDO2, strict JWT `alg`/`iss`/`aud` verification*).
 - **T**ampering -> Can someone alter data in transit or storage? (*Fix: TLS, HMACs, parameterized SQL, strict server-side schema validation*).
@@ -49,7 +49,7 @@ Draw the trust boundaries (Browser -> API Gateway -> Auth Service -> Database) a
 - **D**enial of Service -> Can one user crash or starve the app? (*Fix: rate limits, pagination caps, upload size limits, regex timeouts*).
 - **E**levation of Privilege -> Can a regular user hit admin routes? (*Fix: server-side default-deny RBAC/ABAC on every single endpoint*).
 
-### Phase 1 Checklist
+#### Phase 1 Checklist
 - [ ] Sketch a 4-box data-flow diagram for a login + file-upload feature, mark two trust boundaries, and list one STRIDE threat per letter.
 - [ ] Complete [OWASP Top 10](https://tryhackme.com/room/owasptop10), [Web Fundamentals](https://tryhackme.com/room/webfundamentals), and [WebAppSec 101](https://tryhackme.com/room/webappsec101).
 - [ ] Complete [Walking An Application](https://tryhackme.com/room/walkinganapplication) and [Vulnerabilities 101](https://tryhackme.com/room/vulnerabilities101).
@@ -58,22 +58,22 @@ Draw the trust boundaries (Browser -> API Gateway -> Auth Service -> Database) a
 
 ---
 
-## Phase 2: Automated Testing (SAST, DAST, SCA & Secret Scanning)
+### Phase 2: Automated Testing (SAST, DAST, SCA & Secret Scanning)
 
 In plain English, humans miss repetitive mistakes when shipping fast. Phase 2 puts four different security robots into CI/CD—each watching a different blind spot—while keeping noise low enough that engineers don't bypass them.
 
-### Know What Each Scanner Actually Finds
+#### Know What Each Scanner Actually Finds
 - **Secret Scanning (`Gitleaks`, `TruffleHog`)**: Catches AWS keys, database passwords, and `.env` files *before* they land in Git history. Remember: `git revert` or deleting a file later **does not** remove a leaked secret from Git history or forks—**rotate the secret immediately**.
 - **SAST (Static Application Security Testing)**: Reads your source code / AST without running the app (**Semgrep**, **CodeQL**, Checkmarx `CxSAST`, Veracode, Flawfinder/Splint for C/C++). Write custom Semgrep rules tailored to your exact framework so findings have near-zero false positives.
 - **SCA (Software Composition Analysis)**: Scans `package.json`, `requirements.txt`, `pom.xml`, `go.mod` for vulnerable third-party libraries and risky licenses (**Snyk**, Dependabot, OWASP Dependency-Check, Trivy, Retire.js).
 - **DAST (Dynamic Application Security Testing)**: Attacks a live running staging/preview app over HTTP to spot missing headers, reflected XSS, SQLi, and misconfigured CORS (**OWASP ZAP**, Nuclei, Burp Enterprise, Nikto, Wapiti).
 
-### Smart CI/CD Rollout Strategy
+#### Smart CI/CD Rollout Strategy
 1. Start non-blocking (`warn` / PR comment) for 2 weeks so you can tune out noisy rules.
 2. Only **block merges** on high-confidence, actionable bugs (leaked active secrets, high-confidence SQLi/RCE patterns, reachable Critical CVEs *that have a patch available*).
 3. Give developers the **one-line fix**, not just a generic CVE link.
 
-### Phase 2 Checklist
+#### Phase 2 Checklist
 - [ ] Explain the difference between SAST, DAST, SCA, and Secret Scanning—and give one blind spot for each.
 - [ ] Run `gitleaks` or inspect exposed Git history lessons via [Git Happens](https://tryhackme.com/room/githappens) and [Git and Crumpets](https://tryhackme.com/room/gitandcrumpets).
 - [ ] Run an automated baseline scan against a practice app in [Learn OWASP ZAP](https://tryhackme.com/room/learnowaspzap).
@@ -83,15 +83,15 @@ In plain English, humans miss repetitive mistakes when shipping fast. Phase 2 pu
 
 ---
 
-## Phase 3: Supply Chain (SBOM), Security Headers & Code Remediation
+### Phase 3: Supply Chain (SBOM), Security Headers & Code Remediation
 
 In plain English, modern apps are 80% third-party packages and 20% your own code. Phase 3 teaches you how to track what is inside your builds (**SBOMs**), lock down browser protections (**Security Headers**), and write the exact code fixes for the bugs attackers exploit most.
 
-### Software Supply Chain & SBOM
+#### Software Supply Chain & SBOM
 - **SBOM (Software Bill of Materials)**: Auto-generate a machine-readable ingredient list (`CycloneDX` or `SPDX` via **Syft** or **Trivy**) on every build so you can answer *"Which services run Log4j or this compromised npm package?"* in 10 seconds instead of 10 days.
 - **Build Integrity**: Commit lockfiles (`package-lock.json`, `poetry.lock`), pin GitHub Actions to **full 40-char commit SHAs** (not mutable `@v4` tags), sign artifacts/containers (`Sigstore Cosign`), and work toward **SLSA** build provenance.
 
-### Defense-in-Depth HTTP Security Headers & Cookie Flags
+#### Defense-in-Depth HTTP Security Headers & Cookie Flags
 Set these at your reverse proxy, API gateway, or framework middleware:
 - `Content-Security-Policy`: Nonce/hash-based `script-src`, `object-src 'none'`, `frame-ancestors 'none'` (kills most XSS impact and clickjacking).
 - `Strict-Transport-Security: max-age=31536000; includeSubDomains` (forces HTTPS).
@@ -99,13 +99,13 @@ Set these at your reverse proxy, API gateway, or framework middleware:
 - `Referrer-Policy: strict-origin-when-cross-origin`.
 - Session Cookies: `HttpOnly; Secure; SameSite=Lax` (or `Strict` for sensitive apps).
 
-### High-Impact Code Remediation Patterns
+#### High-Impact Code Remediation Patterns
 - **SQL Injection (SQLi)**: Parameterized queries / prepared statements—never concatenate user input into SQL strings.
 - **Cross-Site Scripting (XSS)**: Context-aware auto-escaping (React/Vue/Django templates); avoid `dangerouslySetInnerHTML`/`innerHTML`, or sanitize strictly with DOMPurify.
 - **SSRF (Server-Side Request Forgery)**: Allowlist exact schemes/hosts, resolve DNS and block RFC 1918 private IPs + cloud metadata (`169.254.169.254`) *at connect time*, and disable automatic HTTP redirects.
 - **IDOR / Broken Object Level Authorization (BOLA)**: Never trust `?invoice_id=1042` alone—always scope database queries by the authenticated owner (`WHERE id = ? AND owner_id = ?`).
 
-### Phase 3 Checklist
+#### Phase 3 Checklist
 - [ ] Generate a CycloneDX SBOM for a sample app or container image using `syft` or `trivy`.
 - [ ] Pin a GitHub Action step to a full commit SHA instead of a floating version tag.
 - [ ] Complete [Injection](https://tryhackme.com/room/injection), [SQL Injection Lab / LM](https://tryhackme.com/room/sqlinjectionlm), [SSTI](https://tryhackme.com/room/learnssti), [Django](https://tryhackme.com/room/django), and [Flask](https://tryhackme.com/room/flask).

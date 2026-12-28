@@ -25,7 +25,7 @@ Get comfortable with Linux namespaces, basic Docker usage, and cloud fundamental
 
 Securing containers works in three stages: **Build time** (the image itself), **Deploy time** (cluster rules & permissions), and **Runtime** (watching live behavior).
 
-## Phase 1: Container Image Hardening & Supply Chain Scanning
+### Phase 1: Container Image Hardening & Supply Chain Scanning
 
 Make sure every container starts clean, minimal, and non-privileged before it reaches a cluster.
 
@@ -38,7 +38,7 @@ Make sure every container starts clean, minimal, and non-privileged before it re
 
 **Done When:** You can rewrite a bloated `Dockerfile` into a multi-stage, non-root image, scan it with Trivy, and verify zero `CRITICAL` CVEs and zero embedded secrets.
 
-## Phase 2: Kubernetes Cluster, RBAC & Pod Hardening
+### Phase 2: Kubernetes Cluster, RBAC & Pod Hardening
 
 Lock down what Pods can do on the node and who (or what ServiceAccount) can talk to the Kubernetes API.
 
@@ -57,7 +57,7 @@ Lock down what Pods can do on the node and who (or what ServiceAccount) can talk
 
 **Done When:** You have a `restricted`-compliant Pod manifest with `readOnlyRootFilesystem`, dropped capabilities, `automountServiceAccountToken: false`, and a default-deny `NetworkPolicy` applied in a local `kind` or `minikube` cluster.
 
-## Phase 3: Admission Control & Runtime Threat Detection
+### Phase 3: Admission Control & Runtime Threat Detection
 
 Block insecure manifests automatically and alert the second someone spawns a shell or tries a container escape.
 

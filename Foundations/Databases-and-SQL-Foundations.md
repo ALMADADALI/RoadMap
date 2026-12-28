@@ -19,7 +19,7 @@ This roadmap teaches you SQL basics, schemas, database authentication, and how a
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Relational Databases & Core SQL Queries
+### Phase 1: Relational Databases & Core SQL Queries
 
 - [ ] **Understand Tables, Rows, Columns & Keys** — Know what a **Primary Key** (`id` uniquely identifying a row) and a **Foreign Key** (linking a row in `orders` to a user in `users`) do.
 - [ ] **Write Core CRUD Queries** — Read data (`SELECT ... FROM ... WHERE ... ORDER BY ... LIMIT`), insert rows (`INSERT INTO`), update rows (`UPDATE ... SET ... WHERE`), and delete rows (`DELETE FROM ... WHERE`).
@@ -28,7 +28,7 @@ This roadmap teaches you SQL basics, schemas, database authentication, and how a
 
 **You are ready to move on when...** you can create two small SQLite tables (`users` and `logins`), insert sample rows, and write a `JOIN` query to list failed logins by username.
 
-## Phase 2: SQL vs NoSQL, Schemas & Database Authentication
+### Phase 2: SQL vs NoSQL, Schemas & Database Authentication
 
 - [ ] **Compare Major Database Engines** — Recognize default ports and use cases for **PostgreSQL** (`5432`), **MySQL / MariaDB** (`3306`), **Microsoft SQL Server (MSSQL)** (`1433`), **SQLite** (single local file), **MongoDB** (`27017`, document NoSQL), and **Redis** (`6379`, in-memory key-value store).
 - [ ] **Understand NoSQL Data Models** — Read basic JSON-like document queries (e.g., MongoDB `{ "username": "alice", "role": "user" }`) and key-value caches (Redis `GET`/`SET`), and know why Redis or MongoDB left exposed without auth is a top breach cause.
@@ -37,7 +37,7 @@ This roadmap teaches you SQL basics, schemas, database authentication, and how a
 
 **You are ready to move on when...** you can name the default ports for PostgreSQL, MySQL, MSSQL, MongoDB, and Redis, and explain why a web app should never connect to its database as `sa` or `root`.
 
-## Phase 3: How Apps Connect to Databases (And Where Bugs Happen)
+### Phase 3: How Apps Connect to Databases (And Where Bugs Happen)
 
 - [ ] **Trace the App-to-DB Connection Flow** — Follow how a user submits a web form -> backend reads connection string (`DB_HOST`, `DB_USER`, `DB_PASS`) from environment variables -> backend runs a query -> returns only safe fields to the browser.
 - [ ] **Compare String Concatenation vs Parameterized Queries** — Understand in plain code why building SQL by gluing user input (`"SELECT * FROM users WHERE name = '" + user + "'"`) creates **SQL Injection**, while **parameterized queries / prepared statements** (`WHERE name = ?`) separate code from data completely.

@@ -19,7 +19,7 @@ This roadmap teaches you how to navigate both Linux and Windows from the command
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Linux Command Line, Filesystem & Permissions
+### Phase 1: Linux Command Line, Filesystem & Permissions
 
 - [ ] **Navigate the Linux Filesystem (FHS)** — Know what lives in `/bin` & `/sbin` (binaries), `/etc` (configs), `/var/log` (logs), `/tmp` & `/dev/shm` (temporary/shared memory often abused by attackers), `/proc` (live kernel/process info), `/home`, and `/root`.
 - [ ] **Manage Users, Groups & Permissions** — Read `/etc/passwd`, `/etc/shadow`, and `/etc/group`. Understand `rwx` octal modes (`755`, `644`, `600`), ownership (`chown`/`chgrp`), and special bits: **SUID** (`4xxx`), **SGID** (`2xxx`), and **Sticky Bit** (`1xxx`).
@@ -29,7 +29,7 @@ This roadmap teaches you how to navigate both Linux and Windows from the command
 
 **You are ready to move on when...** you can locate any file modified in the last 24 hours, explain why `chmod 777` is dangerous, and extract unique IP addresses from a text log in one piped command.
 
-## Phase 2: Linux Processes, Systemd & Kernel Visibility
+### Phase 2: Linux Processes, Systemd & Kernel Visibility
 
 - [ ] **Inspect Live Processes via `/proc`** — Understand `PID` (Process ID), `PPID` (Parent PID), `fork()`/`execve()`, signals (`SIGTERM` vs `SIGKILL`), and how `/proc/<pid>/cmdline`, `/proc/<pid>/exe`, and `/proc/<pid>/fd` expose what a program is really doing.
 - [ ] **Manage Services with `systemd` & `cron`** — Read unit files in `/etc/systemd/system/`, control services with `systemctl`, and inspect scheduled tasks (`crontab -l`, `/etc/cron*`, systemd timers).
@@ -38,7 +38,7 @@ This roadmap teaches you how to navigate both Linux and Windows from the command
 
 **You are ready to move on when...** you can check what process owns an open listening port, read its service unit file, and inspect recent SSH login attempts in `journalctl` or `/var/log/auth.log`.
 
-## Phase 3: Windows Architecture, Registry, Services & AD Basics
+### Phase 3: Windows Architecture, Registry, Services & AD Basics
 
 - [ ] **Understand Kernel vs User Mode & Core Processes** — Know what `ntoskrnl.exe` does and recognize normal Windows system processes (`smss.exe`, `csrss.exe`, `wininit.exe`, `services.exe`, `lsass.exe`, `svchost.exe`)—including their normal parent processes and paths (`C:\Windows\System32\`).
 - [ ] **Learn Tokens, Privileges & Integrity Levels** — Understand SIDs, UAC Integrity Levels (Untrusted -> Low -> Medium -> High -> System), and high-impact privileges like `SeDebugPrivilege`.

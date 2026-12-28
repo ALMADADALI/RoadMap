@@ -19,7 +19,7 @@ This roadmap takes you from basic IP addresses and ports all the way to reading 
 
 ## Step-by-Step Learning Path
 
-## Phase 1: Core Models, IP Addressing & Transport
+### Phase 1: Core Models, IP Addressing & Transport
 
 - [ ] **Understand OSI (7-Layer) vs TCP/IP (4-Layer) Models** — Know what each layer actually does in practice: Physical/Link (MAC addresses, Ethernet frames), Network (IP addresses, routing packets), Transport (TCP/UDP segments, port numbers), and Application (DNS, HTTP, SSH payloads).
 - [ ] **Follow Encapsulation & Decapsulation** — Trace how data wraps in headers going down the stack (`Payload -> Segment -> Packet -> Frame`) and unwraps going back up on the receiving machine.
@@ -30,7 +30,7 @@ This roadmap takes you from basic IP addresses and ports all the way to reading 
 
 **You are ready to move on when...** you can look at `192.168.10.0/24` and immediately state its usable host range, explain why TCP needs a 3-way handshake while UDP does not, and recognize at least 12 common port numbers without searching.
 
-## Phase 2: Application & Enterprise Protocols
+### Phase 2: Application & Enterprise Protocols
 
 - [ ] **Trace DNS Resolution End-to-End** — Follow how your device asks a recursive resolver, which queries Root -> TLD (`.com`) -> Authoritative nameservers.
 - [ ] **Read Common DNS Record Types** — Distinguish `A` (IPv4), `AAAA` (IPv6), `CNAME` (alias), `MX` (mail server), `TXT` (SPF/DKIM/DMARC verification), `NS` (nameserver), `PTR` (reverse lookup), and `SRV` (service location, heavily used by Active Directory).
@@ -41,7 +41,7 @@ This roadmap takes you from basic IP addresses and ports all the way to reading 
 
 **You are ready to move on when...** you can run `dig` and `curl -I` on a domain you own or test site, explain every header returned, and explain the difference between a DNS `A` record, a TLS certificate, and a Kerberos TGT.
 
-## Phase 3: Switching, Routing, Firewalls, NAT & VPNs
+### Phase 3: Switching, Routing, Firewalls, NAT & VPNs
 
 - [ ] **Understand Switching & Layer 2** — Learn how switches map MAC addresses to physical ports (CAM tables), how ARP resolves an IP to a MAC address on a local LAN, and how VLANs (`802.1Q`) separate networks on shared switches.
 - [ ] **Recognize Layer 2 Attacks & Defenses** — Know what ARP spoofing, DHCP starvation, and MAC flooding do, and how defenders block them with Dynamic ARP Inspection (DAI), DHCP Snooping, and Port Security.

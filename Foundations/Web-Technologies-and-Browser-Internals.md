@@ -22,7 +22,7 @@ Think of a modern website like a restaurant:
 
 ## Step-by-Step Learning Path
 
-## Phase 1: HTML, CSS, JavaScript & the DOM
+### Phase 1: HTML, CSS, JavaScript & the DOM
 
 - [ ] **Read Basic HTML & Forms** — Know how tags, attributes (`href`, `src`, `onclick`), `<form action="..." method="POST">`, hidden inputs, and `<iframe>` elements work—and why user text inserted straight into HTML becomes dangerous.
 - [ ] **Understand CSS Basics** — Know how selectors style elements and how untrusted styles/URLs can sometimes leak data or mislead users (clickjacking overlays).
@@ -31,7 +31,7 @@ Think of a modern website like a restaurant:
 
 **You are ready to move on when...** you can open DevTools (`F12`) on any webpage, edit text live in the DOM, filter Network requests to find an API call, and inspect what cookies or `localStorage` keys the site saved.
 
-## Phase 2: HTTP Requests, Cookies, Sessions & JWTs
+### Phase 2: HTTP Requests, Cookies, Sessions & JWTs
 
 - [ ] **Master Raw HTTP Requests & Responses** — Read a raw HTTP request line (`POST /api/login HTTP/1.1`), `Host` header, request body (form-encoded vs `application/json`), response status codes (`200`, `301/302`, `401`, `403`, `404`, `500`), and headers (`Set-Cookie`, `Location`, `Content-Type`).
 - [ ] **Understand Why HTTP is Stateless (Sessions vs Cookies)** — HTTP forgets you after every request. Websites solve this by giving your browser a **Session ID** inside a `Cookie` header that maps to your user record on the server.
@@ -43,7 +43,7 @@ Think of a modern website like a restaurant:
 
 **You are ready to move on when...** you can decode a sample JWT's header and payload, explain what `HttpOnly`, `Secure`, and `SameSite` protect against, and read a raw HTTP request from top to bottom.
 
-## Phase 3: Browser Security Boundaries, CORS & APIs (REST / GraphQL)
+### Phase 3: Browser Security Boundaries, CORS & APIs (REST / GraphQL)
 
 - [ ] **Master the Same-Origin Policy (SOP)** — Know the exact 3 parts of an **Origin**: `scheme` (`https`) + `host` (`app.example.com`) + `port` (`443`). Understand why `https://evil.com` cannot read responses from `https://bank.com` inside your browser, even if your browser holds valid cookies.
 - [ ] **Understand CORS (Cross-Origin Resource Sharing)** — Learn how servers intentionally relax SOP using headers (`Access-Control-Allow-Origin`, `Access-Control-Allow-Credentials`), why `OPTIONS` preflight requests happen, and why reflecting arbitrary origins with `Allow-Credentials: true` leaks private user data.
