@@ -1,6 +1,6 @@
 # Cryptography & PKI
 
-## Overview (In Plain English)
+## The big picture
 
 Cryptography is what stops anyone on public Wi-Fi from reading your passwords, guarantees that a software update truly came from Microsoft or Ubuntu, and proves a website is really your bank. Yet confusing encoding, hashing, and encryption is one of the most common mistakes in both software development and beginner security work.
 
@@ -11,16 +11,32 @@ Think of it with three simple everyday objects:
 
 This roadmap walks you cleanly through ciphers, password hashing, digital signatures, and TLS/PKI certificates without drowning you in advanced math.
 
+![A digital signature. The sender signs with a private key. Anyone checks it with the public key. If the message changed, the check fails.](../images/digital-signature.svg)
+
+### See it happen
+
+This is real output from OpenSSL 3.5. We signed a letter, checked it, changed `100` to `900`, and checked it again.
+
+```console
+$ openssl dgst -sha256 -sign private.pem -out letter.sig letter.txt
+$ openssl dgst -sha256 -verify public.pem -signature letter.sig letter.txt
+Verified OK
+
+$ printf 'Pay Maya 900 dollars\n' > letter.txt
+$ openssl dgst -sha256 -verify public.pem -signature letter.sig letter.txt
+Verification failure
+```
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** [Networking & Protocols](./Networking-and-Protocols.md) (especially HTTP/TLS) and [Programming & Scripting](./Programming-and-Scripting.md).
 - **Tools Needed:** `openssl` CLI (built into Linux/macOS and Git Bash on Windows), Python 3, and [CyberChef](https://gchq.github.io/CyberChef/).
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: Encoding vs Hashing vs Encryption
 
@@ -52,7 +68,7 @@ This roadmap walks you cleanly through ciphers, password hashing, digital signat
 
 **You are ready to move on when...** you can inspect a website's TLS certificate chain with `openssl s_client`, read its SAN and issuer, and generate an `Ed25519` SSH keypair on your own machine.
 
-### Phase 4: Professional — Post-Quantum Migration and Crypto Agility
+### Phase 4: Post-Quantum Migration and Crypto Agility
 
 A large quantum computer could break RSA and elliptic curves. Attackers can store encrypted data today and open it later.
 
@@ -66,7 +82,7 @@ A large quantum computer could break RSA and elliptic curves. Attackers can stor
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Safe OpenSSL & SSH Key Commands
 ```bash
@@ -103,7 +119,7 @@ openssl x509 -in server.crt -noout -text
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **Rolling Your Own Crypto:** Never invent a custom XOR cipher or homemade encryption function for real applications—subtle math or timing flaws break homemade crypto fast. Always use vetted libraries (`libsodium`, OpenSSL, Python `cryptography`).
 - **Using Base64 or URL Encoding to "Hide" Secrets:** Base64 takes 1 second to decode. Never treat encoded config values, JWT payloads, or API tokens as secret.
@@ -113,7 +129,7 @@ openssl x509 -in server.crt -noout -text
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Category | Tools & References |
 | :--- | :--- |
@@ -126,7 +142,7 @@ openssl x509 -in server.crt -noout -text
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next in Foundations:** Pull everything together into your career and portfolio strategy in [Certifications, Portfolio & Job Hunt](./Certifications-Portfolio-and-Job-Hunt.md).
 - **Defensive Path:** Apply TLS, JWT, and password-hashing controls in [AppSec & DevSecOps](../Defensive%20Security/AppSec-and-DevSecOps.md) and inspect encrypted traffic metadata in [Network Defense & PCAP Analysis](../Defensive%20Security/Network-Defense-and-PCAP-Analysis.md).

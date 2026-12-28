@@ -1,6 +1,6 @@
 # Career Paths by Role
 
-## Overview (In Plain English)
+## The big picture
 
 "Cybersecurity" is not one job. A SOC analyst, a cloud engineer, and an auditor can work in the same company and share almost no daily tasks.
 
@@ -8,7 +8,7 @@ This page helps you choose **one role**, then gives you the exact order of roadm
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - Read [Security Fundamentals & Career](./Security-Fundamentals-and-Career.md)
 - Finish [Networking & Protocols](./Networking-and-Protocols.md) and [Linux & Windows Internals](./Linux-and-Windows-Internals.md), or study them at the same time
@@ -130,7 +130,7 @@ Give each line 0, 1, or 2 points. Publish at 8 or more.
 
 ---
 
-## How NOT to Do It (Mistakes & Traps)
+## Mistakes to avoid
 
 - **Following three tracks at once:** Choose one for six months. You will learn more by finishing than by comparing.
 - **Copying a portfolio project:** Interviewers ask why you made each decision. Change the problem and make it yours.
@@ -151,7 +151,7 @@ Give each line 0, 1, or 2 points. Publish at 8 or more.
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Prepare your CV and applications with [Certifications, Portfolio & Job Hunt](./Certifications-Portfolio-and-Job-Hunt.md)
 - Start your track in [Defensive Security](../Defensive%20Security/README.md) or [Offensive Security](../Offensive%20Security/README.md)

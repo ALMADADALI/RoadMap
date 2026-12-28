@@ -4,7 +4,7 @@ Governance, Risk, and Compliance (GRC) connects technical security work to busin
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Imagine an engineering team building a house with zero blueprints, no smoke detectors, and no insurance—every team picks different locks, nobody checks if backups actually restore, and when a major customer asks *"Prove your customer data is safe"*, everyone panics for three weeks.
 
@@ -15,7 +15,7 @@ Imagine an engineering team building a house with zero blueprints, no smoke dete
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Build a basic understanding of core security concepts and technical environments first:
 
@@ -25,7 +25,7 @@ Build a basic understanding of core security concepts and technical environments
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Move from understanding security policies and frameworks, to measuring and treating risk across vendors and regulations, to automating audit evidence and testing business continuity.
 
@@ -118,7 +118,7 @@ In plain English, audits hurt only when teams scramble once a year taking manual
 
 > **Done When:** You can design an automated evidence collection checklist for SOC 2/ISO 27001, define RTO/RPO targets with a 3-2-1-1-0 backup architecture, and run a realistic tabletop exercise.
 
-### Phase 4: Professional — Risk in Money Terms and AI Governance
+### Phase 4: Risk in Money Terms and AI Governance
 
 Leaders fund what they understand. This phase turns risk into money and covers the newest governance area: AI.
 
@@ -132,7 +132,7 @@ Leaders fund what they understand. This phase turns risk into money and covers t
 
 ---
 
-## How to Do It (Hands-On Workflow & Practice)
+## Practice
 
 ### 1. Control-to-Evidence Mapping Table (SOC 2 / ISO 27001 Cheat Sheet)
 | Control Area | What Policy Requires | Automated Evidence You Collect |
@@ -171,7 +171,7 @@ Leaders fund what they understand. This phase turns risk into money and covers t
 
 ---
 
-## How NOT to Do It (Common Analyst & Engineering Mistakes)
+## Mistakes to avoid
 
 1. **Treating compliance as "checkbox theater" (passing the audit while staying insecure)**:
    - *Why it fails*: Having a pretty SOC 2 badge while storing backups on the same AD-joined NAS or skipping MFA on legacy VPNs still ends in ransomware.
@@ -191,7 +191,7 @@ Leaders fund what they understand. This phase turns risk into money and covers t
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Domain | Tools & Standards |
 | :--- | :--- |
@@ -203,7 +203,7 @@ Leaders fund what they understand. This phase turns risk into money and covers t
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Connect policy and compliance mandates directly to technical enforcement in [Cloud & Infrastructure Hardening](./Cloud-and-Infrastructure-Hardening.md), [Vulnerability Management & Patching](./Vulnerability-Management-and-Patching.md), and [AppSec & DevSecOps](./AppSec-and-DevSecOps.md).
 - Review [Security Fundamentals & Career](../Foundations/Security-Fundamentals-and-Career.md) for GRC career tracks and certifications (ISO 27001 Lead Implementer/Auditor, CISM, CRISC, CISSP).

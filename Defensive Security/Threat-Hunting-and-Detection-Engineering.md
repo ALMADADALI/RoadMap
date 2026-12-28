@@ -4,7 +4,7 @@ Waiting passively for vendor alerts leaves huge blind spots against attackers wh
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Think of out-of-the-box antivirus and SIEM alerts as basic smoke alarms: they catch obvious fires, but a quiet intruder who uses stolen credentials, PowerShell, and scheduled tasks looks almost identical to a normal IT admin—until someone goes looking for them.
 
@@ -14,7 +14,7 @@ Think of out-of-the-box antivirus and SIEM alerts as basic smoke alarms: they ca
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Build these fundamentals before writing Sigma rules or hunting across fleet telemetry:
 
@@ -25,7 +25,7 @@ Build these fundamentals before writing Sigma rules or hunting across fleet tele
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Progress from understanding *what* to detect (ATT&CK & Pyramid of Pain) and collecting clean telemetry, to running structured hunts and shipping tested Sigma/YARA rules, to operationalizing CTI and purple-team testing.
 
@@ -114,7 +114,7 @@ In plain English, detections rot over time unless you feed them fresh real-world
 
 > **Done When:** You can read a fresh threat report or CVE advisory, extract its behavioral TTPs (not just hashes), write a detection rule, and prove with a controlled lab test that the rule fires end-to-end.
 
-### Phase 4: Professional — Detection Engineering as a Product
+### Phase 4: Detection Engineering as a Product
 
 A mature team can prove what it detects today and knows when a rule stops working.
 
@@ -128,7 +128,7 @@ A mature team can prove what it detects today and knows when a rule stops workin
 
 ---
 
-## How to Do It (Hands-On Workflow & Practice)
+## Practice
 
 ### 1. Sigma Rule Example: Non-System Process Reading LSASS Memory (`T1003.001`)
 ```yaml
@@ -206,7 +206,7 @@ WHERE lp.port != 0;
 
 ---
 
-## How NOT to Do It (Common Analyst & Engineering Mistakes)
+## Mistakes to avoid
 
 1. **Writing detections purely on file hashes or single IP addresses**:
    - *Why it fails*: Attackers recompile a binary or rotate a cloud IP in seconds, turning hours of rule work obsolete immediately.
@@ -226,7 +226,7 @@ WHERE lp.port != 0;
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Category | Tools & References |
 | :--- | :--- |
@@ -238,7 +238,7 @@ WHERE lp.port != 0;
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Deepen Sysmon, EDR, and Windows Event Forwarding skills in [Endpoint Security, EDR & Sysmon](./Endpoint-Security-EDR-and-Sysmon.md).
 - Master intelligence lifecycles and ATT&CK mapping in [Threat Intelligence & MITRE ATT&CK](./Threat-Intelligence-and-MITRE-ATTACK.md).

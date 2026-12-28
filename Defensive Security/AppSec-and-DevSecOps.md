@@ -4,7 +4,7 @@ Fixing a security bug in design or inside a pull request costs a fraction of cle
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Most security teams used to show up **two days before launch**, run a slow scan, hand developers a 200-page PDF of bugs, and get hated by everyone. **AppSec & DevSecOps** fixes that by baking fast, helpful guardrails right into how software is designed, coded, built, and deployed.
 
@@ -12,7 +12,7 @@ Instead of blocking every commit over trivia, you put lightweight automated chec
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Get comfortable with how web apps, code, and security fundamentals fit together first:
 
@@ -23,7 +23,7 @@ Get comfortable with how web apps, code, and security fundamentals fit together 
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Move from securing software design on a whiteboard, to automating scanners inside CI/CD pipelines, to locking down software supply chains and fixing the highest-impact code bugs directly.
 
@@ -113,7 +113,7 @@ Set these at your reverse proxy, API gateway, or framework middleware:
 
 > **Done When:** You can generate an SBOM, inspect a live app's response headers/cookies for gaps, and rewrite vulnerable SQLi, XSS, SSRF, and IDOR snippets into secure production code.
 
-### Phase 4: Professional — Running an AppSec Program
+### Phase 4: Running an AppSec Program
 
 One secure app is a project. Fifty secure apps need a program that developers actually want to use.
 
@@ -127,7 +127,7 @@ One secure app is a project. Fifty secure apps need a program that developers ac
 
 ---
 
-## How to Do It (Hands-On Workflow & Practice)
+## Practice
 
 ### 1. Local DevSecOps CLI Checks (Run Before Pushing Code)
 ```bash
@@ -184,7 +184,7 @@ row = db.execute(
 
 ---
 
-## How NOT to Do It (Common Analyst & Engineering Mistakes)
+## Mistakes to avoid
 
 1. **Blocking every PR over Info/Low SAST findings on Day 1**:
    - *Why it fails*: Developers get blocked on 140 noisy warnings when trying to ship a hotfix—so leadership tells them to disable the security scanner entirely.
@@ -204,7 +204,7 @@ row = db.execute(
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Category | Tools & References |
 | :--- | :--- |
@@ -216,7 +216,7 @@ row = db.execute(
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Pair defensive coding with offensive verification in [Web Application Security](../Offensive%20Security/Web-Application-Security.md) and [PortSwigger Labs Roadmap](../Offensive%20Security/PortSwigger-Labs-Roadmap.md).
 - Harden where your built apps actually run in [Cloud & Infrastructure Hardening](./Cloud-and-Infrastructure-Hardening.md) and [Kubernetes & Container Security](./Kubernetes-and-Container-Security.md).

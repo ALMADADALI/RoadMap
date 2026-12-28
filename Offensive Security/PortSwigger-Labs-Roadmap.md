@@ -4,7 +4,7 @@ Complete progression through the free [PortSwigger Web Security Academy](https:/
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 If you want to get genuinely good at web application hacking or bug bounties, **PortSwigger Web Security Academy** is the single best free training ground on the internet. Every single web vulnerability class comes with clear written lessons and live interactive labs you attack directly through your browser and Burp Suite.
 
@@ -17,7 +17,7 @@ Working through all three tiers builds the **muscle memory** to look at an HTTP 
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Make sure you have basic HTTP and proxy fundamentals down so Burp Suite feels natural:
 
@@ -28,9 +28,9 @@ Make sure you have basic HTTP and proxy fundamentals down so Burp Suite feels na
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
-### Phase 1: Beginner — Apprentice Labs and Burp Suite Fundamentals
+### Phase 1: Apprentice Labs and Burp Suite Fundamentals
 
 In Phase 1, you build fluent Burp Suite habits and solve every **Apprentice** lab so basic web bugs become instant reflexes.
 
@@ -45,7 +45,7 @@ In Phase 1, you build fluent Burp Suite habits and solve every **Apprentice** la
 
 **Done When:** You have solved all Apprentice-level labs across the core OWASP topics without peeking at the solution box before trying at least three distinct payloads in Burp Repeater.
 
-### Phase 2: Intermediate — Practitioner Labs and Chained Exploitation
+### Phase 2: Practitioner Labs and Chained Exploitation
 
 In Phase 2, you move from simple proof-of-concept inputs into blind extraction, filter bypasses, modern auth protocols, and race conditions.
 
@@ -66,7 +66,7 @@ In Phase 2, you move from simple proof-of-concept inputs into blind extraction, 
 
 **Done When:** You can solve Practitioner Mystery Labs without looking up the vulnerability category ahead of time—identifying the bug class purely by inspecting HTTP responses in Burp.
 
-### Phase 3: Advanced — Expert Labs and BSCP Exam Preparation
+### Phase 3: Expert Labs and BSCP Exam Preparation
 
 In Phase 3, you tackle deep HTTP protocol quirks, deserialization gadget chains, prototype pollution, and timed 3-stage exam simulations.
 
@@ -82,7 +82,7 @@ In Phase 3, you tackle deep HTTP protocol quirks, deserialization gadget chains,
 
 **Done When:** You consistently complete Expert labs and solve two randomized 3-stage Mystery Apps back-to-back within 3 hours using Burp Suite cleanly.
 
-### Phase 4: Professional — From Labs to Original Web Research
+### Phase 4: From Labs to Original Web Research
 
 After the labs, the next step is to understand new techniques early and adapt them.
 
@@ -96,7 +96,7 @@ After the labs, the next step is to understand new techniques early and adapt th
 
 ---
 
-## How to Do It (Hands-On Methodology & Practice)
+## Practice
 
 Follow these rules so PortSwigger labs translate directly into real pentests and bug bounties:
 
@@ -125,7 +125,7 @@ Pair PortSwigger Academy modules with these TryHackMe rooms for proxy practice a
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Only run Burp Suite active scans, Intruder brute-forces, or smuggling probes on PortSwigger labs or explicitly authorized targets:** Running HTTP Request Smuggling probes or automated Burp Active Scanner on random websites can corrupt live user sessions or poison real caches—which is illegal without permission.
 - **Don't read the solution tab after 5 minutes:** Struggling for 20–30 minutes in Repeater is where pattern recognition actually grows. If you read the solution immediately, you memorize the answer instead of the debugging process.
@@ -135,7 +135,7 @@ Pair PortSwigger Academy modules with these TryHackMe rooms for proxy practice a
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 - **Training Platform:** [PortSwigger Web Security Academy](https://portswigger.net/web-security) (100% free labs & topic guides)
 - **Proxy:** [Burp Suite Community Edition](https://portswigger.net/burp/communitydownload), [OWASP ZAP](https://www.zaproxy.org/)
@@ -145,7 +145,7 @@ Pair PortSwigger Academy modules with these TryHackMe rooms for proxy practice a
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Broaden Full-Stack Web & API Skills:** Pair PortSwigger labs with [Web Application Security](Web-Application-Security.md) and [API and GraphQL Hacking](API-and-GraphQL-Hacking.md).
 - **Apply Web Skills to Real-World Formats:** Continue into [Bug Bounty Methodology](Bug-Bounty-Methodology.md), [Source Code Review for Pentesters](Source-Code-Review-for-Pentesters.md), and [HackTheBox Roadmap](HackTheBox-Roadmap.md) (CWES prep).

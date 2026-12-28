@@ -1,6 +1,6 @@
 # AI & LLM Security
 
-## Overview (In Plain English)
+## The big picture
 
 Companies now connect language models to email, files, code, and payment systems. A chatbot that only talks can embarrass a company. An AI agent that can *act* can leak data, send money, or delete files.
 
@@ -10,7 +10,7 @@ This roadmap covers both sides: how to test AI systems you are allowed to test, 
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - [Web Application Security](../Offensive%20Security/Web-Application-Security.md): most AI products are web apps, so XSS, SSRF, and injection still apply
 - [API & GraphQL Hacking](../Offensive%20Security/API-and-GraphQL-Hacking.md): agents act through APIs, and broken authorization is the most common serious bug
@@ -21,7 +21,7 @@ This roadmap covers both sides: how to test AI systems you are allowed to test, 
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: How AI Systems Work and Where They Break
 
@@ -73,7 +73,7 @@ Assume prompt injection will work one day. Design the system so that the result 
 
 **Done When:** You can take over the model's output completely in your own demo app, and it still cannot read another user's data or complete a risky action without approval.
 
-### Phase 4: Professional — AI Red Teaming, Monitoring, and Governance
+### Phase 4: AI Red Teaming, Monitoring, and Governance
 
 Professional teams test AI continuously, because a model or prompt update can bring an old weakness back.
 
@@ -88,7 +88,7 @@ Professional teams test AI continuously, because a model or prompt update can br
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Put the Security Check Outside the Model
 
@@ -149,7 +149,7 @@ Retest:        0 of 20 after the fix, and the tool log shows 20 denials
 
 ---
 
-## How NOT to Do It (Mistakes & Traps)
+## Mistakes to avoid
 
 - **Writing "never reveal secrets" in the system prompt and calling it security:** A prompt is a request, not a control. Keep secrets out of prompts.
 - **Trusting a filter as the only defense:** Filters lower the number of attacks that work. They do not bring it to zero.
@@ -160,7 +160,7 @@ Retest:        0 of 20 after the fix, and the tool log shows 20 denials
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -174,7 +174,7 @@ Retest:        0 of 20 after the fix, and the tool log shows 20 denials
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Test the APIs behind the AI in [API & GraphQL Hacking](../Offensive%20Security/API-and-GraphQL-Hacking.md)
 - Give agents safe identities in [Identity & Access Management Defense](./Identity-and-Access-Management-Defense.md)

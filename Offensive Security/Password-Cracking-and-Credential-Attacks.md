@@ -6,7 +6,7 @@ A practical guide to offline hash cracking and safe online credential testing—
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 When you recover a password hash during a lab or authorized engagement—from a database dump, an `/etc/shadow` file, a Kerberoast ticket, or an NTDS export—you usually cannot log in with the hash directly (unless the protocol supports Pass-the-Hash). You need to **crack** it offline.
 
@@ -14,7 +14,7 @@ Offline cracking is a race against math. Trying random characters (`aaaa`, `aaab
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Understand how hashes, salts, and authentication protocols work before firing up Hashcat:
 
@@ -25,11 +25,11 @@ Understand how hashes, salts, and authentication protocols work before firing up
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Start by recognizing hash formats and running clean local dictionary attacks, then master rules/masks, and finally learn safe online spraying mechanics.
 
-### Phase 1: Beginner — Hash Identification, Wordlists, and Basic Cracking
+### Phase 1: Hash Identification, Wordlists, and Basic Cracking
 
 - [ ] Learn to identify common hash formats by length, prefix, and structure:
   - Raw **MD5** (`32 hex`), **SHA-1** (`40 hex`), **SHA-256** (`64 hex`)
@@ -42,7 +42,7 @@ Start by recognizing hash formats and running clean local dictionary attacks, th
 
 > **Done When:** You can identify 8 common hash formats accurately, convert an encrypted SSH key or ZIP into a crackable format with `*2john`, and crack sample hashes in both Hashcat and John the Ripper.
 
-### Phase 2: Intermediate — Rules, Masks, Hybrid Attacks, and Custom Wordlists
+### Phase 2: Rules, Masks, Hybrid Attacks, and Custom Wordlists
 
 - [ ] Master **Rule-Based Attacks (`-r`)** in Hashcat: apply mutations (append `!`, capitalize first letter, `l33t` substitutions, append current years) using `best64.rule`, `dive.rule`, or `OneRuleToRuleThemAll.rule`.
 - [ ] Master **Mask Attacks (`-a 3`)** using Hashcat charsets (`?l` lowercase, `?u` uppercase, `?d` digit, `?s` symbol, `?a` all) for structured passwords like `?u?l?l?l?l?d?d?d?d?s` (e.g., `March2026!`).
@@ -52,7 +52,7 @@ Start by recognizing hash formats and running clean local dictionary attacks, th
 
 > **Done When:** You can generate a custom CeWL wordlist from a local lab site, combine it with Hashcat rules and a year-suffix mask, and crack realistic corporate-style passwords (`Company2026!`) that are completely absent from `rockyou.txt`.
 
-### Phase 3: Advanced — Safe Credential Spraying, Lockout Policy Checks, and Defense
+### Phase 3: Safe Credential Spraying, Lockout Policy Checks, and Defense
 
 - [ ] Understand the difference between **Brute-Force** (many passwords -> 1 user = instant lockout) and **Password Spraying** (1 carefully chosen password -> many users, spaced safely outside the lockout reset window).
 - [ ] **Mandatory Pre-Spray Check in AD Labs:** Always query the domain password policy (`net accounts`, `nxc smb <DC> --pass-pol`) to verify:
@@ -64,7 +64,7 @@ Start by recognizing hash formats and running clean local dictionary attacks, th
 
 > **Done When:** You can inspect an AD lab's password lockout policy before testing, perform a safe 1-password spray without locking a single test account, and write clear remediation guidance (14+ char passphrases, banned-password lists, Argon2id, FIDO2 MFA).
 
-### Phase 4: Professional — Password Audits That Drive Change
+### Phase 4: Password Audits That Drive Change
 
 A cracked hash is not the result. A company that stops using weak passwords is the result.
 
@@ -78,7 +78,7 @@ A cracked hash is not the result. A company that stops using weak passwords is t
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Hash Identification & Cracking Examples
 
@@ -124,7 +124,7 @@ nxc smb 10.10.10.10 -u users.txt -p 'Spring2026!' --continue-on-success
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Spraying passwords without checking the lockout policy first:** Sending 5 guesses in 10 seconds against an account with a 3-attempt lockout policy causes immediate denial-of-service for real users. Always verify threshold + reset window first, and stop well below the threshold (e.g., max 1–2 attempts per reset window).
 - **Uploading client hashes (especially NTLM, Kerberos, or `/etc/shadow`) to online hash-cracking sites:** Never upload client or corporate password hashes to public websites—that leaks sensitive credentials to unknown third parties. Crack offline on your own isolated machine.
@@ -134,7 +134,7 @@ nxc smb 10.10.10.10 -u users.txt -p 'Spring2026!' --continue-on-success
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -147,7 +147,7 @@ nxc smb 10.10.10.10 -u users.txt -p 'Spring2026!' --continue-on-success
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 1. Use your cracking skills inside enterprise labs in [Active Directory and Windows Attacks](Active-Directory-and-Windows-Attacks.md) and [Network Pentesting and Pivoting](Network-Pentesting-and-Pivoting.md).
 2. Learn how defenders harden AD and detect spraying in [Identity and Access Management Defense](../Defensive%20Security/Identity-and-Access-Management-Defense.md) and [SOC Operations and SIEM](../Defensive%20Security/SOC-Operations-and-SIEM.md).

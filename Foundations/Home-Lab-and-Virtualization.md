@@ -1,6 +1,6 @@
 # Home Lab & Virtualization
 
-## Overview (In Plain English)
+## The big picture
 
 You cannot learn cybersecurity by only reading—you need a safe sandbox where you can break things, inspect malware samples, misconfigure firewalls, practice Windows Active Directory attacks, and watch real defensive logs roll in without risking your personal laptop or someone else's network.
 
@@ -8,9 +8,11 @@ Think of virtualization like building a Hollywood movie set inside your computer
 
 This roadmap walks you through choosing a hypervisor, wiring safe isolated networks, and building a multi-VM offensive + defensive home lab.
 
+![A safe home lab. Three virtual machines share one isolated network inside your computer. They can reach each other but not your home network.](../images/home-lab.svg)
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** [Networking & Protocols](./Networking-and-Protocols.md) and [Linux & Windows Internals](./Linux-and-Windows-Internals.md).
 - **Hardware Needed:** Ideally 16 GB+ RAM (8 GB works if you run one lightweight VM at a time), 100 GB+ free SSD space, and CPU virtualization (`VT-x` / `AMD-V`) enabled in your BIOS/UEFI.
@@ -18,7 +20,7 @@ This roadmap walks you through choosing a hypervisor, wiring safe isolated netwo
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: Hypervisors, Hardware Sizing & Snapshots
 
@@ -50,7 +52,7 @@ This roadmap walks you through choosing a hypervisor, wiring safe isolated netwo
 
 **You are ready to move on when...** you can boot your Kali/Ubuntu VM and your target Ubuntu/Windows VM on an isolated internal network, run a safe test scan or curl request from VM 1 to VM 2, and see the connection appear in VM 2's logs.
 
-### Phase 4: Professional — A Lab You Can Rebuild From Code
+### Phase 4: A Lab You Can Rebuild From Code
 
 A professional lab is documented, repeatable, and safe to destroy.
 
@@ -64,7 +66,7 @@ A professional lab is documented, repeatable, and safe to destroy.
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Safe Lab Setup & Verification Commands
 Run these inside your **Ubuntu/Kali VM** to verify isolation and connectivity before running any lab exercises:
@@ -99,7 +101,7 @@ Use these rooms to practice connecting VMs and exploring Windows/Linux lab envir
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **Putting Intentionally Vulnerable VMs in Bridged Mode:** Exposing DVWA, Metasploitable, or unpatched Windows evaluation VMs directly to your home or campus Wi-Fi invites trouble and can leak lab traffic onto shared networks.
 - **Never Taking Snapshots:** Spending 3 hours configuring Active Directory or Wazuh, breaking one config file, and having to reinstall Windows from scratch is completely avoidable with one baseline snapshot.
@@ -109,7 +111,7 @@ Use these rooms to practice connecting VMs and exploring Windows/Linux lab envir
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -122,7 +124,7 @@ Use these rooms to practice connecting VMs and exploring Windows/Linux lab envir
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next in Foundations:** Learn how to automate tasks inside your new lab in [Programming & Scripting](./Programming-and-Scripting.md), or containerize lab apps cleanly in [Git, Docker & Cloud Basics](./Git-Docker-and-Cloud-Basics.md).
 - **Defensive Path:** Turn your lab into a mini-SOC in [SOC Operations & SIEM](../Defensive%20Security/SOC-Operations-and-SIEM.md).

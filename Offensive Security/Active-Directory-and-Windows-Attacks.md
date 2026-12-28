@@ -4,7 +4,7 @@ Comprehensive enterprise Windows network exploitation covering Active Directory 
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Almost every mid-to-large company runs **Active Directory (AD)** to manage employee laptops, servers, printers, and logins in one place. Think of AD as a giant digital phonebook and security guard combined: when you log into your work computer, your laptop checks with a central server—the **Domain Controller (DC)**—to prove who you are and ask what folders or servers you are allowed to touch.
 
@@ -16,9 +16,11 @@ Here is the secret about attacking Active Directory: **you rarely need a softwar
 
 Understanding how AD connects users, computers, groups, and certificates lets you walk step-by-step from a single low-privilege foothold to full domain compromise—and helps defenders lock down those exact paths.
 
+![Kerberoasting. Any domain user can ask for a ticket to a service. The ticket is locked with the service password, so an attacker can guess that password offline.](../images/kerberoasting.svg)
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Active Directory builds heavily on Windows internals, networking, and credential formats. Knock out these pillars first:
 
@@ -29,9 +31,9 @@ Active Directory builds heavily on Windows internals, networking, and credential
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
-### Phase 1: Beginner — AD Architecture, Enumeration, and Initial Foothold
+### Phase 1: AD Architecture, Enumeration, and Initial Foothold
 
 In Phase 1, you learn the vocabulary of Active Directory and how attackers gain their first valid domain account in an authorized internal lab.
 
@@ -43,7 +45,7 @@ In Phase 1, you learn the vocabulary of Active Directory and how attackers gain 
 
 **Done When:** In a TryHackMe or local AD lab, you can enumerate valid usernames without locking accounts, inspect shares and BloodHound data from a low-privilege user, and explain the difference between cracking a captured `Net-NTLMv2` hash and relaying it.
 
-### Phase 2: Intermediate — Kerberos Attacks, Credential Extraction, and Lateral Movement
+### Phase 2: Kerberos Attacks, Credential Extraction, and Lateral Movement
 
 In Phase 2, you turn one low-privilege domain account into deeper access by abusing Kerberos tickets, BloodHound ACL paths, and dumped credentials across workstations and servers.
 
@@ -56,7 +58,7 @@ In Phase 2, you turn one low-privilege domain account into deeper access by abus
 
 **Done When:** You can start with a standard unprivileged domain user in a multi-host AD lab, run BloodHound + Kerberoasting to compromise a mid-tier server admin, dump local/LSASS credentials, and move laterally to a second machine via PtH or PtT.
 
-### Phase 3: Advanced — ADCS, Delegation Abuse, and Forest Dominance
+### Phase 3: ADCS, Delegation Abuse, and Forest Dominance
 
 In Phase 3, you master the enterprise misconfigurations that turn an ordinary server or user into a Domain/Forest Admin even when passwords are strong.
 
@@ -70,7 +72,7 @@ In Phase 3, you master the enterprise misconfigurations that turn an ordinary se
 
 **Done When:** You can audit an AD lab with `Certipy` and `BloodHound`, exploit at least one delegation or ADCS (`ESC1`/`ESC8`) path to authenticate as a Domain Admin, and run `secretsdump` DCSync to verify domain compromise.
 
-### Phase 4: Professional — Hybrid Identity and Attack Path Removal
+### Phase 4: Hybrid Identity and Attack Path Removal
 
 Modern Windows networks extend into Entra ID, and clients pay for closed attack paths, not for a list of tools.
 
@@ -84,7 +86,7 @@ Modern Windows networks extend into Entra ID, and clients pay for closed attack 
 
 ---
 
-## How to Do It (Hands-On Methodology & Practice)
+## Practice
 
 Follow a disciplined internal AD playbook so you don't miss easy wins or trigger lockouts:
 
@@ -158,7 +160,7 @@ impacket-ticketer -nthash <KRBTGT_NT> -domain-sid <SID> -domain corp.local Admin
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Only attack AD environments you built or have explicit written authorization for:** Relaying credentials, dumping `NTDS.dit`, or modifying AD ACLs on a live corporate network without written authorization causes outages and constitutes severe unauthorized access.
 - **Never run password spraying before checking the domain lockout policy:** Guessing 5 passwords across 500 users when `lockoutThreshold` is 3 locks out the entire company in ten seconds—causing a real-world Denial of Service.
@@ -168,7 +170,7 @@ impacket-ticketer -nthash <KRBTGT_NT> -domain-sid <SID> -domain corp.local Admin
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 - **Core AD & Enumeration Suites:** [Impacket](https://github.com/fortra/impacket), [NetExec](https://github.com/Pennyw0rth/NetExec), [BloodHound](https://github.com/SpecterOps/BloodHound), [ADExplorer](https://learn.microsoft.com/en-us/sysinternals/downloads/adexplorer), [enum4linux-ng](https://github.com/cddmp/enum4linux-ng)
 - **Poisoning, Kerberos & ADCS:** [Responder](https://github.com/lgandx/Responder), [Kerbrute](https://github.com/ropnop/kerbrute), [Rubeus](https://github.com/GhostPack/Rubeus), [Certipy](https://github.com/ly4k/Certipy), [pywhisker](https://github.com/ShutdownRepo/pywhisker)
@@ -177,7 +179,7 @@ impacket-ticketer -nthash <KRBTGT_NT> -domain-sid <SID> -domain corp.local Admin
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Master Host Escalation:** Review [Privilege Escalation](Privilege-Escalation.md) for local Windows escalation before AD pivoting.
 - **Network Tunneling & Cracking:** Pair AD attacks with [Network Pentesting and Pivoting](Network-Pentesting-and-Pivoting.md) and [Password Cracking and Credential Attacks](Password-Cracking-and-Credential-Attacks.md).

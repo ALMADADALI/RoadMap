@@ -1,6 +1,6 @@
 # Security Fundamentals & Career
 
-## Overview (In Plain English)
+## The big picture
 
 Before you touch a packet sniffer, write a script, or scan a server, you need the core mental models of cybersecurity. Without these fundamentals, beginners end up memorizing tool flags without understanding *what* they are protecting or *how* systems actually fail.
 
@@ -10,7 +10,7 @@ This roadmap gives you that big-picture map in plain English so every technical 
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** None! This is **Step 1** of the [Foundations Roadmap](./README.md).
 - **Tools Needed:** Just a web browser, a free [TryHackMe](https://tryhackme.com/) account, and a note-taking app (Obsidian, Notion, or plain Markdown files).
@@ -18,7 +18,7 @@ This roadmap gives you that big-picture map in plain English so every technical 
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Track your progress by checking off each item as you practice it.
 
@@ -59,7 +59,7 @@ Track your progress by checking off each item as you practice it.
 
 **You are ready to move on when...** you have set up your Markdown notes, completed your first TryHackMe intro rooms, and picked a primary direction (Blue Team, Red Team, or Cloud/AppSec) to guide your long-term focus while finishing Foundations.
 
-### Phase 4: Professional — Thinking Like a Security Professional
+### Phase 4: Thinking Like a Security Professional
 
 Tools change every year. Good judgment lasts for a whole career.
 
@@ -73,7 +73,7 @@ Tools change every year. Good judgment lasts for a whole career.
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Mini-Project 1: Threat Model Your Favorite App (30 Minutes)
 Pick an everyday service (for example, a password manager, an e-commerce store, or a Discord-style chat app) and write a 1-page Markdown note answering:
@@ -110,7 +110,7 @@ Read the description, check which software versions are affected, note the CWE c
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **Tutorial Hell (Passive Watching):** Watching 40 hours of YouTube videos without opening a terminal gives you false confidence. Pause every 10 minutes and test what you just heard.
 - **Skipping Foundations to Run Automated Scanners:** Running `nmap`, `sqlmap`, or Metasploit without knowing TCP, HTTP, or Linux permissions makes you helpless the moment a tool fails or produces false positives.
@@ -120,7 +120,7 @@ Read the description, check which software versions are affected, note the CWE c
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Resource / Tool | Purpose | Link / Where to Get It |
 | :--- | :--- | :--- |
@@ -132,7 +132,7 @@ Read the description, check which software versions are affected, note the CWE c
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next in Foundations:** Continue immediately to [Networking & Protocols](./Networking-and-Protocols.md) to learn how traffic actually moves across the wire.
 - **Career & Cert Planning Later:** When you are ready to map out certifications and job prep, check [Certifications, Portfolio & Job Hunt](./Certifications-Portfolio-and-Job-Hunt.md).

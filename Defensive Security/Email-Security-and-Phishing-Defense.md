@@ -1,6 +1,6 @@
 # Email Security & Phishing Defense
 
-## Overview (In Plain English)
+## The big picture
 
 Email is still the **#1 front door** for ransomware, credential theft, and financial fraud. Why? Because even the strongest firewall happily delivers an email right into an employee's inbox—and all it takes is one convincing fake invoice or urgent "CEO message" to bypass technical perimeter walls.
 
@@ -11,9 +11,11 @@ Think of email authentication (**SPF**, **DKIM**, and **DMARC**) like verifying 
 
 This roadmap teaches you how to deploy email authentication without breaking legitimate mail, read raw email headers like a detective, isolate malicious links and attachments, triage Business Email Compromise (BEC), and build a user reporting workflow that turns employees into sensors rather than victims.
 
+![How a mail server checks an email. SPF checks the sending server, DKIM checks the signature, and DMARC asks if one of them matches the From address.](../images/email-checks.svg)
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Make sure you understand DNS records, basic HTTP/URL structures, and public-key cryptography:
 
@@ -23,7 +25,7 @@ Make sure you understand DNS records, basic HTTP/URL structures, and public-key 
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Work through these phases steadily. Email changes affect live business communication, so always monitor before enforcing.
 
@@ -70,7 +72,7 @@ Handle the trickiest attacks—ones sent from *compromised legitimate accounts* 
 
 **Done When:** You have a complete step-by-step playbook for triaging a reported phish AND checking a potentially hijacked mailbox for hidden forwarding rules and rogue sessions.
 
-### Phase 4: Professional — Enterprise Email Defense at Scale
+### Phase 4: Enterprise Email Defense at Scale
 
 Large companies send mail from dozens of services. The hard part is closing the gaps without blocking real business mail.
 
@@ -84,7 +86,7 @@ Large companies send mail from dozens of services. The hard part is closing the 
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Inspect SPF, DKIM & DMARC from the Terminal
 
@@ -139,7 +141,7 @@ grep -Eo "https?://[a-zA-Z0-9./?=_%:-]+" suspicious.eml | sort -u | sed 's/http/
 
 ---
 
-## How NOT to Do It (Mistakes & Traps)
+## Mistakes to avoid
 
 - **Setting `p=reject` on Day 1 without `p=none` monitoring**: You will silently drop invoices, password resets, HR emails, and customer receipts from third-party SaaS tools you forgot existed. Always monitor `rua=` reports first.
 - **Clicking suspicious links or opening attachments on your host OS**: Even "just checking what the page looks like" tips off tracking pixels (confirming the email address is active) or triggers drive-by downloads. Use URL scanners, `curl -I` from an isolated disposable VM, or an isolated browser sandbox.
@@ -150,7 +152,7 @@ grep -Eo "https?://[a-zA-Z0-9./?=_%:-]+" suspicious.eml | sort -u | sed 's/http/
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -164,7 +166,7 @@ grep -Eo "https?://[a-zA-Z0-9./?=_%:-]+" suspicious.eml | sort -u | sed 's/http/
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Connect email telemetry to endpoint and SIEM alerts in [SOC Operations & SIEM](./SOC-Operations-and-SIEM.md)
 - Investigate post-phish host execution (macros, `.lnk`, credential theft) in [Endpoint Security, EDR & Sysmon](./Endpoint-Security-EDR-and-Sysmon.md) and [Digital Forensics: Memory & Disk](./Digital-Forensics-Memory-and-Disk.md)

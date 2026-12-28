@@ -6,7 +6,7 @@ A disciplined, ethics-first roadmap for running **authorized** security awarenes
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Even the best firewall cannot stop someone from handing over their own password if an email looks urgent, familiar, and believable. That is why organizations run **controlled phishing simulations**: safe, fake phishing exercises designed to measure how well employees spot lures, how fast the SOC sees suspicious emails, and whether email security controls catch spoofed senders.
 
@@ -14,7 +14,7 @@ Good simulation work is not about humiliating employees or collecting real passw
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Understand how email travels and how public information leaks before designing any authorized simulation:
 
@@ -25,11 +25,11 @@ Understand how email travels and how public information leaks before designing a
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Learn the defensive email mechanics first, practice inside a local Docker/VM lab, and master governance and safety guardrails before ever touching a live client engagement.
 
-### Phase 1: Beginner — Email Anatomy, SPF/DKIM/DMARC, and Authorization Rules
+### Phase 1: Email Anatomy, SPF/DKIM/DMARC, and Authorization Rules
 
 - [ ] Understand how SMTP works and why the `From:` header is trivially spoofable without authentication controls.
 - [ ] Learn how **SPF** (authorized sending IPs), **DKIM** (cryptographic message signature), and **DMARC** (alignment + `none` / `quarantine` / `reject` policy) work together.
@@ -39,7 +39,7 @@ Learn the defensive email mechanics first, practice inside a local Docker/VM lab
 
 > **Done When:** You can audit any domain's DNS for SPF, DKIM, and DMARC records, explain why `p=none` or `+all` leaves a domain exposed, and write a clear pre-engagement safety checklist.
 
-### Phase 2: Intermediate — OSINT Pretexts, Gophish Lab Setup, and Safe Lures
+### Phase 2: OSINT Pretexts, Gophish Lab Setup, and Safe Lures
 
 - [ ] Practice **passive organizational OSINT** (public job postings, naming conventions like `first.last@company.com`, public tech stack clues, seasonal business cycles) to understand how real attackers craft believable pretexts.
 - [ ] Deploy **Gophish** inside an isolated local lab (`localhost` or private VM subnet with MailHog/Postfix) to learn sending profiles, email templates, landing pages, user groups, and tracking pixels.
@@ -52,7 +52,7 @@ Learn the defensive email mechanics first, practice inside a local Docker/VM lab
 
 > **Done When:** You have a working local Gophish + local SMTP test lab where you can run a mock campaign against test inboxes, log opens/clicks without storing passwords, and export clean CSV metrics.
 
-### Phase 3: Advanced — Metrics, SOC Coordination, and Defensive Improvement
+### Phase 3: Metrics, SOC Coordination, and Defensive Improvement
 
 - [ ] Distinguish **vanity metrics** ("click rate") from **meaningful resilience metrics**:
   - Click rate vs. Submit rate
@@ -64,7 +64,7 @@ Learn the defensive email mechanics first, practice inside a local Docker/VM lab
 
 > **Done When:** You can run a full end-to-end lab simulation, analyze click vs. report rates, identify email authentication gaps, and produce a non-punitive remediation summary.
 
-### Phase 4: Professional — Human Risk Programs and Deepfake Defense
+### Phase 4: Human Risk Programs and Deepfake Defense
 
 AI makes fake voices and perfect writing cheap. Strong processes matter more than spotting spelling mistakes.
 
@@ -78,7 +78,7 @@ AI makes fake voices and perfect writing cheap. Strong processes matter more tha
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Auditing Email Authentication Records (Passive DNS Checks)
 
@@ -127,7 +127,7 @@ Inside Gophish (`https://127.0.0.1:3333`):
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Running simulations without written authorization:** Even "testing your own employer's coworkers as a prank" without signed executive approval can get you fired or prosecuted.
 - **Saving plaintext employee passwords during a simulation:** Storing real corporate passwords in a Gophish database creates a massive liability if that server is compromised. Always disable password capture or use synthetic dummy accounts.
@@ -137,7 +137,7 @@ Inside Gophish (`https://127.0.0.1:3333`):
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -149,7 +149,7 @@ Inside Gophish (`https://127.0.0.1:3333`):
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 1. Pair your offensive simulation skills with defender workflows in [Email Security and Phishing Defense](../Defensive%20Security/Email-Security-and-Phishing-Defense.md).
 2. Learn how authorized red teams handle initial access, communication, and deconfliction in [Red Teaming and Evasion](Red-Teaming-and-Evasion.md).

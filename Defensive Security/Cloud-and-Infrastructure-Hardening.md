@@ -4,7 +4,7 @@ Modern companies run on AWS/Azure/GCP accounts, virtual servers, Docker containe
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Back in the old days, companies put one big firewall around an office building and trusted everything inside it. Today, there is no single "inside"—your code runs in cloud accounts, remote laptops connect from coffee shops, and containers spin up and vanish every hour.
 
@@ -12,7 +12,7 @@ Back in the old days, companies put one big firewall around an office building a
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Build these basics before locking down cloud IAM, OS baselines, and Kubernetes clusters:
 
@@ -23,7 +23,7 @@ Build these basics before locking down cloud IAM, OS baselines, and Kubernetes c
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Work from foundational OS/network baselines and patching, to cloud IAM and audit telemetry, to container and Kubernetes runtime hardening.
 
@@ -115,7 +115,7 @@ In plain English, containers share the host Linux kernel—if you run a containe
 
 > **Done When:** You can scan images and K8s YAML for high/critical CVEs and misconfigurations with Trivy, enforce non-root `Restricted` Pod Security Standards, and explain how NetworkPolicies + Falco contain a compromised pod.
 
-### Phase 4: Professional — Multi-Account Cloud Architecture
+### Phase 4: Multi-Account Cloud Architecture
 
 Senior cloud work is about limits that hold even when one team makes a mistake.
 
@@ -129,7 +129,7 @@ Senior cloud work is about limits that hold even when one team makes a mistake.
 
 ---
 
-## How to Do It (Hands-On Workflow & Practice)
+## Practice
 
 ### 1. Fast Container & Kubernetes Hardening Checks (Trivy + Kube-bench)
 ```bash
@@ -184,7 +184,7 @@ aws cloudtrail describe-trails --query "trailList[].[Name,IsMultiRegionTrail,Log
 
 ---
 
-## How NOT to Do It (Common Analyst & Engineering Mistakes)
+## Mistakes to avoid
 
 1. **Treating CVSS 9.8+ as the only priority while ignoring CISA KEV & exposure**:
    - *Why it fails*: Patching an internal-only CVSS 9.8 bug with zero public exploit while leaving an internet-facing CVSS 7.5 KEV RCE unpatched gets you breached first.
@@ -204,7 +204,7 @@ aws cloudtrail describe-trails --query "trailList[].[Name,IsMultiRegionTrail,Log
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Domain | Tools & References |
 | :--- | :--- |
@@ -215,7 +215,7 @@ aws cloudtrail describe-trails --query "trailList[].[Name,IsMultiRegionTrail,Log
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Dive deeper into Pod Security, RBAC, and Falco runtime defense in [Kubernetes & Container Security](./Kubernetes-and-Container-Security.md).
 - Build a disciplined patching and risk-prioritization program in [Vulnerability Management & Patching](./Vulnerability-Management-and-Patching.md).

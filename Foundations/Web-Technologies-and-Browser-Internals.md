@@ -1,6 +1,6 @@
 # Web Technologies & Browser Internals
 
-## Overview (In Plain English)
+## The big picture
 
 More security bugs—and more bug bounties and corporate breaches—happen on the web than almost anywhere else. Before you can understand Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF), CORS misconfigurations, or broken JWT authentication, you need to understand how a browser actually renders a page and talks to a backend API.
 
@@ -11,16 +11,35 @@ Think of a modern website like a restaurant:
 - **HTTP, Cookies & JWTs** are the order tickets and wrist-stamps proving you already paid at the door.
 - **Same-Origin Policy (SOP) & CORS** are the security guards making sure a shady restaurant across the street cannot reach over and read your receipt.
 
+### See it happen
+
+This is a real request to a small web server on our own computer, captured with `curl -v`. Lines with `>` were sent. Lines with `<` came back.
+
+```console
+> GET / HTTP/1.1
+> Host: 127.0.0.1:8766
+> User-Agent: curl/8.22.0
+> Accept: */*
+>
+< HTTP/1.0 200 OK
+< Server: BaseHTTP Python/3.15.0
+< Date: Mon, 28 Dec 2026 07:06:28 GMT
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 796
+```
+
+Look at the `Server` line. It tells every visitor which software runs here. Attackers read it too.
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** [Networking & Protocols](./Networking-and-Protocols.md) and [Programming & Scripting](./Programming-and-Scripting.md).
 - **Tools Needed:** Any modern browser with **Developer Tools** (`F12` -> Network, Console, Application/Storage tabs), `curl`, and optionally [Burp Suite Community Edition](https://portswigger.net/burp/communitydownload) or OWASP ZAP.
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: HTML, CSS, JavaScript & the DOM
 
@@ -52,7 +71,7 @@ Think of a modern website like a restaurant:
 
 **You are ready to move on when...** you can state whether two URLs share the same Origin, explain why CORS is a server-opted relaxation of SOP (not an access control replacement), and tell a REST request apart from a GraphQL query in DevTools.
 
-### Phase 4: Professional — Modern Browser Security and Web Architecture
+### Phase 4: Modern Browser Security and Web Architecture
 
 Browsers now include strong protections. Professionals know which ones to turn on and what they break.
 
@@ -66,7 +85,7 @@ Browsers now include strong protections. Professionals know which ones to turn o
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Safe Local Browser & `curl` Practice
 ```bash
@@ -100,7 +119,7 @@ Launch a local vulnerable practice app (like OWASP Juice Shop in Docker from [Ho
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **Thinking `HttpOnly` or Hidden HTML Fields Prevent Server Hacking:** Users can edit hidden `<input type="hidden" value="price=1">` fields or forge cookies directly with `curl` or Burp Suite. The server must always validate everything on the backend.
 - **Confusing JWT Encoding with Encryption:** Base64-decoding a JWT payload takes zero keys. Never put passwords, SSNs, or secret keys inside a standard JWT payload.
@@ -110,7 +129,7 @@ Launch a local vulnerable practice app (like OWASP Juice Shop in Docker from [Ho
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -122,7 +141,7 @@ Launch a local vulnerable practice app (like OWASP Juice Shop in Docker from [Ho
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next in Foundations:** Make sure you understand how cryptography protects HTTP and JWTs in [Cryptography & PKI](./Cryptography-and-PKI.md), or check your cloud/container setup in [Git, Docker & Cloud Basics](./Git-Docker-and-Cloud-Basics.md).
 - **Defensive Path:** Implement secure headers, CSP, and SDLC checks in [AppSec & DevSecOps](../Defensive%20Security/AppSec-and-DevSecOps.md).

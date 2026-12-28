@@ -1,6 +1,6 @@
 # Linux & Windows Internals
 
-## Overview (In Plain English)
+## The big picture
 
 Every cyberattack and every security alert happens inside an operating system. When an attacker runs a script, steals credentials, or hides a backdoor—and when a defender checks logs or kills a rogue process—they are interacting with Linux or Windows internals.
 
@@ -10,14 +10,14 @@ This roadmap teaches you how to navigate both Linux and Windows from the command
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** [Security Fundamentals & Career](./Security-Fundamentals-and-Career.md) and [Networking & Protocols](./Networking-and-Protocols.md).
 - **Tools Needed:** A Linux terminal (Ubuntu, Kali, or WSL2), a Windows PC or VM with PowerShell, and free [Sysinternals Suite](https://learn.microsoft.com/en-us/sysinternals/) utilities.
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: Linux Command Line, Filesystem & Permissions
 
@@ -49,7 +49,7 @@ This roadmap teaches you how to navigate both Linux and Windows from the command
 
 **You are ready to move on when...** you can use PowerShell to list running processes with their parent PID and command line, query Security Event IDs `4624`/`4625` (logons), and explain what `lsass.exe` and the Registry `Run` key do.
 
-### Phase 4: Professional — Hardening and Troubleshooting Under Pressure
+### Phase 4: Hardening and Troubleshooting Under Pressure
 
 Senior people understand why a system behaves as it does, even when no guide exists.
 
@@ -63,7 +63,7 @@ Senior people understand why a system behaves as it does, even when no guide exi
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Safe Linux Investigation Commands
 ```bash
@@ -114,7 +114,7 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625} -MaxEvents 15
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **Running Everything as `root` or Administrator:** Using `sudo su` or an Admin shell for daily tasks hides permission errors and lets accidental `rm -rf` or typos wreck your system.
 - **Fixing Permission Errors with `chmod 777`:** Making files world-writable is a classic beginner shortcut that turns simple configs into instant security vulnerabilities.
@@ -124,7 +124,7 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625} -MaxEvents 15
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Tool / Resource | Platform | Purpose |
 | :--- | :--- | :--- |
@@ -136,7 +136,7 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624,4625} -MaxEvents 15
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next in Foundations:** Build your own isolated playground in [Home Lab & Virtualization](./Home-Lab-and-Virtualization.md).
 - **Defensive Path:** Apply host investigation skills in [Incident Response & DFIR](../Defensive%20Security/Incident-Response-and-DFIR.md) or [SOC Operations & SIEM](../Defensive%20Security/SOC-Operations-and-SIEM.md).

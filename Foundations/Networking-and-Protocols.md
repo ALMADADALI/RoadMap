@@ -1,6 +1,6 @@
 # Networking & Protocols
 
-## Overview (In Plain English)
+## The big picture
 
 Every attack, every defensive alert, and every cloud request travels across a network. If you do not understand how packets move from one computer to another, looking at firewall logs, Wireshark captures, or Nmap output feels like reading a foreign language.
 
@@ -8,16 +8,18 @@ Think of a computer network like the postal system. Your message (data) gets put
 
 This roadmap takes you from basic IP addresses and ports all the way to reading DNS, HTTP/TLS, SMB, and Kerberos traffic with confidence.
 
+![How a secure connection opens. First three TCP messages, then the TLS greeting with the certificate, then encrypted data.](../images/tcp-tls-handshake.svg)
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** [Security Fundamentals & Career](./Security-Fundamentals-and-Career.md).
 - **Tools Needed:** Any Linux, macOS, or Windows terminal (`ping`, `curl`, `ip` / `ipconfig`), plus [Wireshark](https://www.wireshark.org/) installed locally for inspecting packet captures.
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: Core Models, IP Addressing & Transport
 
@@ -52,7 +54,7 @@ This roadmap takes you from basic IP addresses and ports all the way to reading 
 
 **You are ready to move on when...** you can explain what happens step-by-step when your laptop on `192.168.1.50` visits `https://example.com`—covering ARP, DNS, NAT, firewall rules, TCP, TLS, and HTTP.
 
-### Phase 4: Professional — Designing Secure Networks
+### Phase 4: Designing Secure Networks
 
 The next step after understanding packets is deciding where they are allowed to go.
 
@@ -66,7 +68,7 @@ The next step after understanding packets is deciding where they are allowed to 
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Safe Local Networking Commands
 Run these safe inspection commands on your own machine or local lab VM:
@@ -122,7 +124,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **Memorizing OSI Definitions Without Looking at Packets:** Knowing the mnemonic *"Please Do Not Throw Sausage Pizza Away"* does not help if you have never opened Wireshark to see an actual Ethernet frame or TCP header.
 - **Confusing Private IPs with Public IPs:** Trying to connect to someone else's `192.168.1.10` over the internet—or assuming a machine behind NAT is directly reachable—wastes hours of lab troubleshooting.
@@ -132,7 +134,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Tool / Resource | Purpose | Link / Reference |
 | :--- | :--- | :--- |
@@ -144,7 +146,7 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next in Foundations:** Move to [Linux & Windows Internals](./Linux-and-Windows-Internals.md) to see how operating systems open sockets, manage services, and log network activity.
 - **Defensive Path:** Go deeper into Zeek, Suricata, and C2 traffic detection in [Network Defense & PCAP Analysis](../Defensive%20Security/Network-Defense-and-PCAP-Analysis.md).

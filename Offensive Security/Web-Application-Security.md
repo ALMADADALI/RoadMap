@@ -4,7 +4,7 @@ End-to-end web vulnerability discovery and exploitation covering HTTP anatomy, B
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Every modern website is a conversation between your browser (the client) and someone else's computer (the server). Your browser sends an HTTP request—like "show me invoice #104"—and the server sends back an HTTP response with data, cookies, or an error.
 
@@ -16,9 +16,23 @@ Web security testing means sitting in the middle of that conversation with an in
 
 You do not need to memorize thousands of payloads. You need to understand how the app processes your input, read every response carefully, and test one hypothesis at a time.
 
+![SQL injection. A normal name stays inside its quotes. An attacker types a quote, which closes the text early, so the rest runs as SQL.](../images/sql-injection.svg)
+
+### See it happen
+
+We built a small, unsafe login page on our own computer. We typed `' OR 1=1 --` as the user name and a wrong password.
+
+![Practice login page with a quote and OR 1=1 typed as the user name](../images/sql-injection-login.png)
+
+The app signed us in as `admin`. The box shows the exact query that the database ran.
+
+![The app answers Signed in as admin and shows the changed SQL query](../images/sql-injection-result.png)
+
+The fix is to use **prepared statements**. They keep typed text separate from the SQL command. Only try this on apps you own or are allowed to test.
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Web hacking makes far more sense once HTTP, basic scripting, and encoding are second nature:
 
@@ -29,9 +43,9 @@ Web hacking makes far more sense once HTTP, basic scripting, and encoding are se
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
-### Phase 1: Beginner — HTTP Anatomy, Proxy Mastery, and OWASP Top 10
+### Phase 1: HTTP Anatomy, Proxy Mastery, and OWASP Top 10
 
 In Phase 1, you learn how to read raw HTTP traffic, route your browser through an intercepting proxy, and spot the most common access control and exposure bugs.
 
@@ -43,7 +57,7 @@ In Phase 1, you learn how to read raw HTTP traffic, route your browser through a
 
 **Done When:** You can walk through an entire lab app like OWASP Juice Shop or DVWA with Burp Suite logging every page, replay requests in Repeater to confirm an IDOR and an exposed sensitive file, and explain why each bug happened in plain English.
 
-### Phase 2: Intermediate — Injection, Auth/Session, and Client-Side Attacks
+### Phase 2: Injection, Auth/Session, and Client-Side Attacks
 
 In Phase 2, you move from simple parameter tampering into database injection, browser-side script execution, and breaking authentication/session logic.
 
@@ -55,7 +69,7 @@ In Phase 2, you move from simple parameter tampering into database injection, br
 
 **Done When:** You can manually extract database tables via `UNION` or Blind Boolean SQLi in Burp Repeater, trigger a confirmed XSS PoC in a browser, and crack or forge a misconfigured JWT without relying on automated scanners.
 
-### Phase 3: Advanced — Server-Side Exploitation, Deserialization, and APIs
+### Phase 3: Server-Side Exploitation, Deserialization, and APIs
 
 In Phase 3, you target the complex backend architecture behind modern web apps: internal proxies, XML/template parsers, object serialization, and HTTP protocol quirks.
 
@@ -69,7 +83,7 @@ In Phase 3, you target the complex backend architecture behind modern web apps: 
 
 **Done When:** You can complete Practitioner/Expert multi-stage chains (e.g., SSRF -> internal admin panel, or SSTI -> RCE) in PortSwigger Web Security Academy and explain how to fix each flaw at the code level.
 
-### Phase 4: Professional — Full-Scope Assessments of Modern Apps
+### Phase 4: Full-Scope Assessments of Modern Apps
 
 Senior testers cover a complex app fully, explain root causes, and help the team fix whole groups of bugs.
 
@@ -83,7 +97,7 @@ Senior testers cover a complex app fully, explain root causes, and help the team
 
 ---
 
-## How to Do It (Hands-On Methodology & Practice)
+## Practice
 
 A reliable manual testing workflow beats throwing noisy scanners at a wall:
 
@@ -140,7 +154,7 @@ hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Only test apps you own or have explicit written scope for:** Testing live websites—even "just trying `' OR 1=1--` in a login box"—without authorization or outside an active bug bounty scope is illegal. Always practice on local Docker apps (Juice Shop, DVWA), TryHackMe, HackTheBox, or PortSwigger Academy.
 - **Don't run `sqlmap` or `nuclei` blindly before reading one HTTP response:** Automated scanners miss business logic flaws, IDORs, and multi-step auth bugs—and they get your IP blocked fast on real targets. If you don't understand why a parameter might be vulnerable manually, don't point `sqlmap` at it.
@@ -150,7 +164,7 @@ hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 - **Intercepting Proxies:** [PortSwigger Burp Suite Community](https://portswigger.net/burp), [OWASP ZAP](https://www.zaproxy.org/)
 - **Scanners & Fuzzers:** [Nikto](https://cirt.net/Nikto2), [Nuclei](https://github.com/projectdiscovery/nuclei), [WhatWeb](https://github.com/urbanadventurer/WhatWeb), [Wfuzz](https://github.com/xmendez/wfuzz), [ffuf](https://github.com/ffuf/ffuf)
@@ -160,7 +174,7 @@ hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Master Interactive Web Labs:** Follow the [PortSwigger Labs Roadmap](PortSwigger-Labs-Roadmap.md) from Apprentice through Expert.
 - **Specialize in Modern APIs & Bounties:** Read [API and GraphQL Hacking](API-and-GraphQL-Hacking.md), [Bug Bounty Methodology](Bug-Bounty-Methodology.md), and [Source Code Review for Pentesters](Source-Code-Review-for-Pentesters.md).

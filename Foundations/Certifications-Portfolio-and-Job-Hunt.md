@@ -1,6 +1,6 @@
 # Certifications, Portfolio & Job Hunt
 
-## Overview (In Plain English)
+## The big picture
 
 Knowing technical skills is only half of getting hired—the other half is **proving** you have those skills clearly and efficiently without burning $5,000 on random certifications or sending 300 generic resumes into a black hole.
 
@@ -10,14 +10,14 @@ This roadmap gives you an honest, beginner-to-job playbook: which certs actually
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** [Security Fundamentals & Career](./Security-Fundamentals-and-Career.md) plus at least one core technical pillar ([Networking & Protocols](./Networking-and-Protocols.md) and [Linux & Windows Internals](./Linux-and-Windows-Internals.md)).
 - **Tools Needed:** A free [GitHub](https://github.com/) account, a LinkedIn profile, and a clean resume document (Markdown, Word, or LaTeX).
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: Choosing the Right Certification Tier (Without Overpaying)
 
@@ -61,7 +61,7 @@ Hiring managers love candidates who **show their work** cleanly:
 
 **You are ready to move on when...** your 1-page resume links directly to your working GitHub portfolio, you can walk an interviewer through two projects you built yourself, and you are applying consistently with tailored resumes.
 
-### Phase 4: Professional — Career Growth After the First Job
+### Phase 4: Career Growth After the First Job
 
 The second and third jobs depend on proof of impact. Choose advanced certifications for a role, not for a collection.
 
@@ -80,7 +80,7 @@ The second and third jobs depend on proof of impact. Choose advanced certificati
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Safe Portfolio Repo Starter Structure
 Create a clean portfolio repository locally and push it to GitHub:
@@ -116,7 +116,7 @@ git add README.md && git commit -m "Initialize portfolio structure"
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **The Cert-Collecting Trap:** Stacking 6 beginner certificates while unable to explain TCP handshakes, write a basic script, or read a Windows Event Log will fail every technical interview. Skills first; **1–2 strategic certs** second.
 - **Expecting "Entry-Level" Security Without IT/OS/Network Basics:** Cybersecurity secures IT systems. If you skip networking, Linux, and Windows, "entry-level" roles feel impossible. Finish the Foundations track properly.
@@ -126,7 +126,7 @@ git add README.md && git commit -m "Initialize portfolio structure"
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -138,7 +138,7 @@ git add README.md && git commit -m "Initialize portfolio structure"
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Review Foundations:** Double-check any gaps across the [Foundations Roadmap](./README.md).
 - **Specialize on Blue Team:** Start with [SOC Operations & SIEM](../Defensive%20Security/SOC-Operations-and-SIEM.md) or [Incident Response & DFIR](../Defensive%20Security/Incident-Response-and-DFIR.md).

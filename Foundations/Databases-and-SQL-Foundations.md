@@ -1,6 +1,6 @@
 # Databases & SQL Foundations
 
-## Overview (In Plain English)
+## The big picture
 
 Almost every web app, mobile app, corporate directory, and SIEM stores its valuable data—usernames, password hashes, customer orders, API keys, and audit logs—inside a database. If you do not understand how databases organize data and how apps talk to them, you cannot understand SQL Injection, broken database permissions, or data-breach investigations.
 
@@ -10,14 +10,14 @@ This roadmap teaches you SQL basics, schemas, database authentication, and how a
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** [Linux & Windows Internals](./Linux-and-Windows-Internals.md) and [Programming & Scripting](./Programming-and-Scripting.md).
 - **Tools Needed:** `sqlite3` (pre-installed on Linux/macOS or free tiny download on Windows) or [DB Browser for SQLite](https://sqlitebrowser.org/), plus Python 3.
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: Relational Databases & Core SQL Queries
 
@@ -46,7 +46,7 @@ This roadmap teaches you SQL basics, schemas, database authentication, and how a
 
 **You are ready to move on when...** you can look at a 10-line Python/SQL snippet, spot whether it is vulnerable to SQL injection or properly parameterized, and fix it cleanly.
 
-### Phase 4: Professional — Production Database Security
+### Phase 4: Production Database Security
 
 In production, one shared admin account can turn a small bug into a full data breach.
 
@@ -60,7 +60,7 @@ In production, one shared admin account can turn a small bug into a full data br
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Safe Local SQLite Practice (Copy-Pasteable)
 Run this completely safe local sandbox in Linux/macOS/WSL (or `sqlite3` on Windows):
@@ -116,7 +116,7 @@ conn.close()
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **Thinking Input Blacklists Stop SQL Injection:** Filtering out spaces or the word `SELECT` fails easily (`SeLeCt`, comments `/**/`, encodings). Always use **parameterized queries**.
 - **Connecting Apps as `root` / `postgres` / `sa`:** If an attacker finds a bug in your web app, high-privilege DB credentials let them read other databases, dump hashes, or even run OS commands.
@@ -126,7 +126,7 @@ conn.close()
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -137,7 +137,7 @@ conn.close()
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next in Foundations:** Learn how browsers, cookies, JWTs, and APIs sit in front of databases in [Web Technologies & Browser Internals](./Web-Technologies-and-Browser-Internals.md).
 - **Defensive Path:** Secure code and database patterns in [AppSec & DevSecOps](../Defensive%20Security/AppSec-and-DevSecOps.md).

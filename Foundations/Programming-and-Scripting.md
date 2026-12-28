@@ -1,6 +1,6 @@
 # Programming & Scripting
 
-## Overview (In Plain English)
+## The big picture
 
 Security engineers do not rely solely on clicking buttons in tools someone else built. Whether you are filtering 500,000 log lines, querying a threat-intelligence API, automating a boring check, or reading an exploit script to verify it is safe before running it, coding and code-reading skills multiply everything you can do.
 
@@ -8,14 +8,14 @@ Think of scripting as building your own power tools. You do not need to be a sen
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** [Linux & Windows Internals](./Linux-and-Windows-Internals.md) and [Home Lab & Virtualization](./Home-Lab-and-Virtualization.md).
 - **Tools Needed:** Python 3, a Bash shell (Linux/macOS/WSL), PowerShell, `git`, `jq`, `ripgrep` (`rg`), and [VS Code](https://code.visualstudio.com/).
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: Shell Scripting & Regular Expressions (Regex)
 
@@ -49,7 +49,7 @@ You do not need to write massive apps in every language—you need **reading flu
 
 **You are ready to move on when...** you can open a 100-line C, Python, or JavaScript snippet from GitHub or an exploit advisory and explain in plain English what it does—and spot whether it is safe to test in a lab.
 
-### Phase 4: Professional — Building Tools Other People Trust
+### Phase 4: Building Tools Other People Trust
 
 A script solves your problem. A tool solves the problem for people who have never met you.
 
@@ -63,7 +63,7 @@ A script solves your problem. A tool solves the problem for people who have neve
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Safe Copy-Pasteable Snippets
 
@@ -115,7 +115,7 @@ Create a sample `access.log` file with 20 lines of normal `200 OK` requests and 
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **Trying to Master 5 Languages at Once:** Pick **Python + Bash** (and PowerShell if focusing on Windows) first. Build real small tools before touching C, Rust, or Go.
 - **Blindly Running Random GitHub Exploits:** Never run a script you found online without reading every line first. Some "PoCs" contain hidden backdoors or destructive commands.
@@ -125,7 +125,7 @@ Create a sample `access.log` file with 20 lines of normal `200 OK` requests and 
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Tool / Resource | Purpose | Reference |
 | :--- | :--- | :--- |
@@ -137,7 +137,7 @@ Create a sample `access.log` file with 20 lines of normal `200 OK` requests and 
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next in Foundations:** Connect your scripting skills to how websites and browsers actually work in [Web Technologies & Browser Internals](./Web-Technologies-and-Browser-Internals.md).
 - **Defensive Path:** Write YARA/Sigma rules and Python hunts in [Threat Hunting & Detection Engineering](../Defensive%20Security/Threat-Hunting-and-Detection-Engineering.md) and [AppSec & DevSecOps](../Defensive%20Security/AppSec-and-DevSecOps.md).

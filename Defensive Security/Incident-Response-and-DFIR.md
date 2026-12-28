@@ -4,7 +4,7 @@ When prevention fails, Digital Forensics and Incident Response (DFIR) answers fo
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 If a SIEM alert is a smoke detector going off, **Incident Response (IR)** is the fire crew arriving on scene, and **Digital Forensics (DF)** is the investigator figuring out where the fire started and whether arson is still smoldering in the walls.
 
@@ -12,9 +12,11 @@ In real life, attackers don't leave a neat confession file. They clear logs, run
 
 Your job as a responder is to **preserve fragile evidence first**, reconstruct the true timeline in UTC, contain the attacker cleanly, and verify the environment is actually clean before turning business systems back on.
 
+![The six steps of incident response in a loop: prepare, identify, contain, eradicate, recover, and learn. Lessons go back into preparation.](../images/incident-response-cycle.svg)
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Build these fundamentals before digging into memory dumps and forensic artifacts:
 
@@ -25,7 +27,7 @@ Build these fundamentals before digging into memory dumps and forensic artifacts
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Follow these four phases from disciplined evidence handling, through OS artifact recovery, to memory forensics and full-scale ransomware containment.
 
@@ -121,7 +123,7 @@ RAM captures decrypted payloads, injected shellcode, hidden/unlinked processes, 
 
 > **Done When:** You can inspect an unfamiliar RAM dump in Volatility 3, spot an injected or masquerading process, dump its memory region for analysis, and map its network/disk activity onto a UTC timeline.
 
-### Phase 4: Professional — Leading a Major Incident
+### Phase 4: Leading a Major Incident
 
 Technical skill finds the attacker. Leadership decides how much damage the company takes.
 
@@ -135,7 +137,7 @@ Technical skill finds the attacker. Leadership decides how much damage the compa
 
 ---
 
-## How to Do It (Hands-On Workflow & Practice)
+## Practice
 
 ### Volatility 3 Triage Cheat Sheet
 ```bash
@@ -202,7 +204,7 @@ MFTECmd.exe -f C:\Evidence\`$MFT --csv C:\Analysis\ --csvf mft_out.csv
 
 ---
 
-## How NOT to Do It (Common Analyst & Engineering Mistakes)
+## Mistakes to avoid
 
 1. **Rebooting or powering off a live infected server first**:
    - *Why it fails*: Fileless malware, Cobalt Strike beacons, injected shellcode, and active encryption keys vanish from RAM the instant power drops.
@@ -225,7 +227,7 @@ MFTECmd.exe -f C:\Evidence\`$MFT --csv C:\Analysis\ --csvf mft_out.csv
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Category | Tools & References |
 | :--- | :--- |
@@ -237,7 +239,7 @@ MFTECmd.exe -f C:\Evidence\`$MFT --csv C:\Analysis\ --csvf mft_out.csv
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Go deeper into disk internals and RAM carving in [Digital Forensics: Memory & Disk](./Digital-Forensics-Memory-and-Disk.md).
 - Pair host evidence with packet captures in [Network Defense & PCAP Analysis](./Network-Defense-and-PCAP-Analysis.md).

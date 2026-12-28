@@ -1,6 +1,6 @@
 # Threat Intelligence & MITRE ATT&CK
 
-## Overview (In Plain English)
+## The big picture
 
 Without **Cyber Threat Intelligence (CTI)**, security teams play blind whack-a-mole—chasing every noisy alert equally while missing the specific attackers who actually target their industry. CTI turns scattered clues (malicious domains, attacker playbooks, phishing lures, malware behaviors) into **decisions**: *what to block today, what to hunt this week, and where to invest next quarter.*
 
@@ -8,7 +8,7 @@ Think of **MITRE ATT&CK** as a universal **periodic table of attacker behavior**
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Build familiarity with core attack concepts, SIEM logs, and basic YAML/JSON formats first:
 
@@ -19,7 +19,7 @@ Build familiarity with core attack concepts, SIEM logs, and basic YAML/JSON form
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Great CTI teams focus far more on **how attackers behave** than on ephemeral IP addresses that expire in 24 hours.
 
@@ -70,7 +70,7 @@ Turn threat reports into working detections and test them cleanly.
 
 **Done When:** You can take a real threat advisory, extract both a short-lived IOC list (with decay/TLP tags) and a durable **Sigma rule** targeting the underlying technique, and validate the Sigma rule syntax cleanly.
 
-### Phase 4: Professional — Analytic Tradecraft and Stakeholder Intelligence
+### Phase 4: Analytic Tradecraft and Stakeholder Intelligence
 
 Good intelligence changes a decision. Everything else is reading material.
 
@@ -84,7 +84,7 @@ Good intelligence changes a decision. Everything else is reading material.
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Turning a Threat Advisory into a Sigma Rule (Top of the Pyramid!)
 
@@ -146,7 +146,7 @@ curl -s -X POST https://threatfox-api.abuse.ch/api/v1/ -d '{ "query": "get_iocs"
 
 ---
 
-## How NOT to Do It (Mistakes & Traps)
+## Mistakes to avoid
 
 - **Hoarding millions of stale IP/hash IOCs in your SIEM**: Auto-blocking or alerting on every 2-year-old IP from free feeds floods analysts with false positives when cloud/CDN IPs get reassigned to legitimate businesses. Always apply **TTL / confidence scoring**.
 - **Trying to achieve "100% green" across the entire MITRE ATT&CK matrix**: Nobody needs alerts for every macOS/ICS/mainframe technique if they run a standard Windows + AWS shop. Prioritize based on **your actual tech stack and realistic threat actors**.
@@ -156,7 +156,7 @@ curl -s -X POST https://threatfox-api.abuse.ch/api/v1/ -d '{ "query": "get_iocs"
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -170,7 +170,7 @@ curl -s -X POST https://threatfox-api.abuse.ch/api/v1/ -d '{ "query": "get_iocs"
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Turn ATT&CK hypotheses into production hunts and rules in [Threat Hunting & Detection Engineering](./Threat-Hunting-and-Detection-Engineering.md)
 - Pair external threat attribution and infrastructure pivoting with [OSINT Roadmap](../OSINT%20Roadmap/README.md)

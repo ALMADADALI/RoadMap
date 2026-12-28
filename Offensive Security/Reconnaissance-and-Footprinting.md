@@ -4,7 +4,7 @@ Systematic target discovery, open-source intelligence gathering, DNS/subdomain m
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Imagine trying to inspect a massive building's security without knowing how many doors, windows, loading docks, or side alleys it has. That is what jumping straight into exploitation without reconnaissance feels like.
 
@@ -16,7 +16,7 @@ Good recon wins engagements before exploitation even begins. Most real-world fin
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Before diving into recon tools, make sure you understand what IP addresses, ports, DNS records, and terminal commands are doing under the hood:
 
@@ -27,9 +27,9 @@ Before diving into recon tools, make sure you understand what IP addresses, port
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
-### Phase 1: Beginner — Passive Recon and OSINT Foundations
+### Phase 1: Passive Recon and OSINT Foundations
 
 In Phase 1, you learn how to map an organization's digital footprint using only public sources—zero direct traffic sent to the target.
 
@@ -42,7 +42,7 @@ In Phase 1, you learn how to map an organization's digital footprint using only 
 
 **Done When:** Given a fictional or authorized lab domain, you can build a clean one-page map containing its ASN/IP ranges, registrar info, email format, at least 10 subdomains from CT logs/search caches, and historical URLs—without sending a single packet to the target server.
 
-### Phase 2: Intermediate — DNS, Subdomain, and Network Enumeration
+### Phase 2: DNS, Subdomain, and Network Enumeration
 
 In Phase 2, you move to controlled active probing in your lab environment to verify live hosts, open ports, and hidden web paths.
 
@@ -54,7 +54,7 @@ In Phase 2, you move to controlled active probing in your lab environment to ver
 
 **Done When:** On a fresh TryHackMe or HackTheBox machine, you consistently capture all open TCP and top UDP ports in saved output files (`-oA`), identify the exact web stack and virtual hosts, and discover hidden directories before attempting any exploit.
 
-### Phase 3: Advanced — Deep Service Enumeration and Attack Surface Mapping
+### Phase 3: Deep Service Enumeration and Attack Surface Mapping
 
 In Phase 3, you stop treating Nmap output as the finish line and learn to interrogate every non-web service manually, bypass CDN/WAF blind spots, and organize massive target maps.
 
@@ -68,7 +68,7 @@ In Phase 3, you stop treating Nmap output as the finish line and learn to interr
 
 **Done When:** You can take an unfamiliar multi-service lab host (SMB + SNMP + NFS + web behind a reverse proxy), extract every user list, mounted share, and hidden vhost systematically, and hand off a structured attack-surface note ready for exploitation.
 
-### Phase 4: Professional — Continuous Attack Surface Management
+### Phase 4: Continuous Attack Surface Management
 
 A single scan is old the next day. Professionals watch for change.
 
@@ -82,7 +82,7 @@ A single scan is old the next day. Professionals watch for change.
 
 ---
 
-## How to Do It (Hands-On Methodology & Practice)
+## Practice
 
 Follow this exact four-step loop on every authorized lab target so nothing slips through the cracks:
 
@@ -153,7 +153,7 @@ cewl https://target.lab -d 2 -m 5 -w notes/custom_words.txt
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Never scan or enumerate targets without written authorization:** Even "just running Nmap" or directory fuzzing against a random website or company IP is unauthorized access/probing under computer crime laws in most jurisdictions. Stick strictly to your own lab VMs, TryHackMe, HackTheBox, or explicit written scope.
 - **Don't blindly trust default Nmap top-1000 TCP scans:** Real services—and CTF footholds—often hide on high TCP ports (like `8080`, `9001`, `50000`) or UDP ports (`161` SNMP, `69` TFTP). Always follow up with `-p-` and a top-UDP check.
@@ -163,7 +163,7 @@ cewl https://target.lab -d 2 -m 5 -w notes/custom_words.txt
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 - **Search & Internet Scanners:** [Shodan](https://www.shodan.io/), [Censys](https://censys.io/), [Google Hacking Database](https://www.exploit-db.com/google-hacking-database), [Startpage](https://startpage.com/), [crt.sh](https://crt.sh/)
 - **WHOIS & ASN:** [Whois DomainTools](https://whois.domaintools.com/), [who.is](https://who.is/), [BGP Toolkit](https://bgp.he.net/), [Netcraft](https://www.netcraft.com/)
@@ -174,7 +174,7 @@ cewl https://target.lab -d 2 -m 5 -w notes/custom_words.txt
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next Core Track:** Move directly into [Web Application Security](Web-Application-Security.md) to test the web surfaces and APIs you just discovered.
 - **Deepen Passive Discovery:** Work through the full 9-module [OSINT Roadmap](../OSINT%20Roadmap/README.md).

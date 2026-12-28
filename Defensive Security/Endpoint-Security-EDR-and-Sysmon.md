@@ -1,6 +1,6 @@
 # Endpoint Security, EDR & Sysmon
 
-## Overview (In Plain English)
+## The big picture
 
 Firewalls watch the front gate of a network, but once an attacker runs a script or opens a malicious document on a laptop, network logs alone look blurry—especially when traffic is encrypted with HTTPS. **Endpoint Security** puts eyes directly inside every workstation and server so defenders can see every program launched, every file written, every network socket opened, and every suspicious memory injection.
 
@@ -13,7 +13,7 @@ This roadmap explains how EDR sensors actually work under the hood, how to deplo
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Make sure you are comfortable with OS internals, event logs, and SIEM basics:
 
@@ -23,7 +23,7 @@ Make sure you are comfortable with OS internals, event logs, and SIEM basics:
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Build your endpoint visibility layer by layer so you get rich signals without drowning your SIEM in noise.
 
@@ -76,7 +76,7 @@ Move from passive logging to active fleet-wide triage, live hunting, and host is
 
 **Done When:** You can use Wazuh to alert on a simulated suspicious process tree AND use Velociraptor to query running processes or collect an artifact from a lab endpoint remotely.
 
-### Phase 4: Professional — EDR Engineering and Coverage Testing
+### Phase 4: EDR Engineering and Coverage Testing
 
 Buying an EDR is easy. Knowing what it misses is the professional skill.
 
@@ -90,7 +90,7 @@ Buying an EDR is easy. Knowing what it misses is the professional skill.
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Deploy Sysmon with a Tuned Modular Config (Windows Lab Admin PowerShell)
 
@@ -152,7 +152,7 @@ WHERE Exe =~ "(?i)(C:\\\\Users\\\\Public|\\\\AppData\\\\Local\\\\Temp|\\\\Progra
 
 ---
 
-## How NOT to Do It (Mistakes & Traps)
+## Mistakes to avoid
 
 - **Installing Sysmon without a filtered config**: Unfiltered Sysmon logs every file write, thread, and DNS lookup from browsers and Windows Updates, generating gigabytes per endpoint daily and blowing up SIEM storage budgets.
 - **Blanket-allowlisting `powershell.exe` or `C:\Temp\` in EDR**: Attackers immediately abuse whatever path or binary you exclude. Always scope exclusions narrowly by **SHA-256 hash + valid publisher signature + exact path + parent process**.
@@ -162,7 +162,7 @@ WHERE Exe =~ "(?i)(C:\\\\Users\\\\Public|\\\\AppData\\\\Local\\\\Temp|\\\\Progra
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -175,7 +175,7 @@ WHERE Exe =~ "(?i)(C:\\\\Users\\\\Public|\\\\AppData\\\\Local\\\\Temp|\\\\Progra
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Turn endpoint telemetry into custom detection rules in [Threat Hunting & Detection Engineering](./Threat-Hunting-and-Detection-Engineering.md)
 - Investigate deeper artifacts left on disk and RAM in [Digital Forensics: Memory & Disk](./Digital-Forensics-Memory-and-Disk.md)

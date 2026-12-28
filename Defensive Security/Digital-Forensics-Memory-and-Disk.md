@@ -1,6 +1,6 @@
 # Digital Forensics: Memory & Disk
 
-## Overview (In Plain English)
+## The big picture
 
 When a computer is hacked, the attacker almost always leaves footprints behind—even if they delete their malware and clear the obvious event logs. **Digital Forensics** is the science of capturing those footprints safely without accidentally smudging them, and reconstructing **exactly what happened, minute by minute**.
 
@@ -12,7 +12,7 @@ This roadmap walks you step-by-step through forensic acquisition (Order of Volat
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Make sure you know how operating systems store files, processes, and logs before dissecting raw disk/RAM images:
 
@@ -22,7 +22,7 @@ Make sure you know how operating systems store files, processes, and logs before
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 In forensics, **process matters as much as skill**: mishandling evidence can destroy volatile clues or make findings inadmissible.
 
@@ -81,7 +81,7 @@ Reconstruct attacker activity across weeks or months using filesystem, execution
 
 **Done When:** You can parse `$MFT`, Prefetch, and `NTUSER.DAT` from a test Windows image using Eric Zimmerman tools or Autopsy, spot a simulated timestomped or deleted executable, and assemble a chronological UTC timeline.
 
-### Phase 4: Professional — Defensible Findings and Expert Reporting
+### Phase 4: Defensible Findings and Expert Reporting
 
 A finding is only useful if another examiner can repeat it and a non-technical reader can trust it.
 
@@ -95,7 +95,7 @@ A finding is only useful if another examiner can repeat it and a non-technical r
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Volatility 3 Essential Investigation Commands
 
@@ -146,7 +146,7 @@ EvtxECmd.exe -d "D:\Evidence\C\Windows\System32\winevt\Logs" --csv "D:\Analysis\
 
 ---
 
-## How NOT to Do It (Mistakes & Traps)
+## Mistakes to avoid
 
 - **Rebooting or shutting down a compromised machine "to be safe"**: Turning off power wipes RAM—destroying fileless malware, encryption keys, unlogged network sockets, and injected shellcode forever. Use network isolation (`EDR isolate` or pull the Ethernet cable / disable Wi-Fi) first.
 - **Running forensic tools directly off a live suspect drive without capturing first (or writing output to the suspect disk)**: Writing 2 GB of output logs onto `C:\` overwrites unallocated clusters containing the exact deleted malware or `$UsnJrnl` entries you wanted to recover!
@@ -156,7 +156,7 @@ EvtxECmd.exe -d "D:\Evidence\C\Windows\System32\winevt\Logs" --csv "D:\Analysis\
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -170,7 +170,7 @@ EvtxECmd.exe -d "D:\Evidence\C\Windows\System32\winevt\Logs" --csv "D:\Analysis\
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Tie forensic discoveries back into full-scale containment and recovery in [Incident Response & DFIR](./Incident-Response-and-DFIR.md)
 - Reverse engineer binaries you carved out of RAM or disk in [Malware Analysis & Reverse Engineering](./Malware-Analysis-and-Reverse-Engineering.md)

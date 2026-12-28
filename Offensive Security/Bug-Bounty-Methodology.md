@@ -6,7 +6,7 @@ A practical, grounded guide to bug bounty hunting—how to pick realistic progra
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Beginners often picture bug bounty hunting as running three automated recon tools overnight and waking up to critical vulnerabilities. In reality, thousands of people run those exact same tools on every public program every day—meaning automated scanner findings are almost always marked as **Duplicate** or **Informative**.
 
@@ -14,7 +14,7 @@ Real bug bounty methodology is closer to investigative journalism than carpet bo
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Do not jump straight into live programs before you can recognize vulnerabilities reliably in safe labs:
 
@@ -26,11 +26,11 @@ Do not jump straight into live programs before you can recognize vulnerabilities
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Build discipline first, then depth. Most successful hunters stick to one program for weeks rather than jumping between 20 targets a day.
 
-### Phase 1: Beginner — Program Selection, Scope Hygiene, and Manual Mapping
+### Phase 1: Program Selection, Scope Hygiene, and Manual Mapping
 
 - [ ] Learn how bug bounty platforms work (**HackerOne**, **Bugcrowd**, **Intigriti**, **YesWeHack**, plus independent **VDP**s — Vulnerability Disclosure Programs).
 - [ ] Practice reading a program policy line by line: wildcard scope (`*.example.com`), exact hosts, out-of-scope exclusions, prohibited tests (DoS, social engineering, automated scanners), and required HTTP headers (like `X-Bug-Bounty`).
@@ -40,7 +40,7 @@ Build discipline first, then depth. Most successful hunters stick to one program
 
 > **Done When:** You can pick a practice target or VDP, write down its exact in-scope vs. out-of-scope assets, map all user roles and core workflows in Burp Suite, and identify 5 specific areas worth testing manually.
 
-### Phase 2: Intermediate — Targeted Recon, High-Signal Bugs, and Avoiding Duplicates
+### Phase 2: Targeted Recon, High-Signal Bugs, and Avoiding Duplicates
 
 - [ ] Use **targeted recon** to find forgotten assets rather than spamming massive wordlists: check Certificate Transparency (`crt.sh`), ASN/IP ranges, GitHub dorks for company repos, and JavaScript bundle parsing (`LinkFinder` / `xnLinkFinder`) for hidden API routes.
 - [ ] Focus on **vulnerabilities scanners miss**:
@@ -54,7 +54,7 @@ Build discipline first, then depth. Most successful hunters stick to one program
 
 > **Done When:** You consistently ignore informational scanner noise and can write a clean, step-by-step reproduction for an access-control, logic, or auth-flow bug in a realistic multi-user lab (like NahamStore or Juice Shop).
 
-### Phase 3: Advanced — Deep Target Specialization, Chaining, and Clean Triage
+### Phase 3: Deep Target Specialization, Chaining, and Clean Triage
 
 - [ ] Pick **one complex target** (a SaaS platform, e-commerce app, or mobile + API ecosystem) and study its architecture over several weeks: frontend JS bundles, mobile APK/IPA API calls, webhooks, and third-party integrations.
 - [ ] Practice **vulnerability chaining** to raise severity from Low/Medium to High/Critical (e.g., Open Redirect + OAuth `redirect_uri` bypass -> Account Takeover; Self-XSS + CSRF/Login-CSRF -> Stored XSS on victim; Info Disclosure -> Admin API access).
@@ -63,7 +63,7 @@ Build discipline first, then depth. Most successful hunters stick to one program
 
 > **Done When:** You have a repeatable personal checklist for a single target (Recon -> Role Matrix -> JS/API Audit -> Auth/Logic Testing -> Clean PoC Report) and can justify the CVSS/impact of any finding without hype.
 
-### Phase 4: Professional — Research-Led Hunting
+### Phase 4: Research-Led Hunting
 
 Top hunters find new bug patterns first, then look for where else they apply.
 
@@ -77,7 +77,7 @@ Top hunters find new bug patterns first, then look for where else they apply.
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Safe, Lightweight Recon Workflow
 
@@ -125,7 +125,7 @@ Verify on the server that `invoice.organization_id == current_user.organization_
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Blasting live targets with default `nuclei`, `sqlmap`, or `ffuf` at 200 threads:** This triggers WAFs, degrades target uptime, violates "no automated scanning" rules in many policies, and rarely finds anything unique.
 - **Submitting "Informative" or "Theoretical" reports:** Missing `Strict-Transport-Security`, `SPF` softfail without spoofable impact, `X-Frame-Options` on a static marketing page, or stack traces without exploitable secrets are almost always closed as N/A (which hurts your platform signal/reputation).
@@ -135,7 +135,7 @@ Verify on the server that `invoice.organization_id == current_user.organization_
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -147,7 +147,7 @@ Verify on the server that `invoice.organization_id == current_user.organization_
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 1. Sharpen your API testing edge with [API and GraphQL Hacking](API-and-GraphQL-Hacking.md) and [PortSwigger Labs Roadmap](PortSwigger-Labs-Roadmap.md).
 2. Level up your report quality and CVSS scoring using [Pentest Reporting and Client Communication](Pentest-Reporting-and-Client-Communication.md).

@@ -1,6 +1,6 @@
 # Kubernetes & Container Security
 
-## Overview (In Plain English)
+## The big picture
 
 Containers let developers package an application with its exact libraries so it runs identically everywhere, and **Kubernetes (K8s)** is the traffic controller that schedules, scales, and heals thousands of those containers across servers.
 
@@ -10,7 +10,7 @@ This roadmap teaches you how to shrink container attack surfaces using minimal b
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Get comfortable with Linux namespaces, basic Docker usage, and cloud fundamentals first:
 
@@ -21,7 +21,7 @@ Get comfortable with Linux namespaces, basic Docker usage, and cloud fundamental
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Securing containers works in three stages: **Build time** (the image itself), **Deploy time** (cluster rules & permissions), and **Runtime** (watching live behavior).
 
@@ -71,7 +71,7 @@ Block insecure manifests automatically and alert the second someone spawns a she
 
 **Done When:** Falco fires an alert in your lab cluster when you `kubectl exec` a shell into a running Pod or try to read `/etc/shadow` inside a container.
 
-### Phase 4: Professional — Multi-Tenant Platforms and Trusted Delivery
+### Phase 4: Multi-Tenant Platforms and Trusted Delivery
 
 Platform teams must let many groups share clusters without trusting each other fully.
 
@@ -85,7 +85,7 @@ Platform teams must let many groups share clusters without trusting each other f
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Hardened Pod SecurityContext Template
 
@@ -164,7 +164,7 @@ kubectl get clusterrolebindings -o json | jq -r '.items[] | select(.roleRef.name
 
 ---
 
-## How NOT to Do It (Mistakes & Traps)
+## Mistakes to avoid
 
 - **Mounting `/var/run/docker.sock` or `hostPath: /` into a convenience Pod**: Mounting the Docker/containerd socket gives that container full root control over the entire host node—equivalent to `privileged: true`.
 - **Running Kubernetes with flat Pod networking (no NetworkPolicies)**: By default, Kubernetes lets *every* Pod talk to *every* other Pod in *every* namespace—plus the cloud metadata server. One compromised marketing website Pod can immediately scan internal databases.
@@ -174,7 +174,7 @@ kubectl get clusterrolebindings -o json | jq -r '.items[] | select(.roleRef.name
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -187,7 +187,7 @@ kubectl get clusterrolebindings -o json | jq -r '.items[] | select(.roleRef.name
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - See how attackers enumerate and break out of misconfigured clusters in [Cloud & Container Offensive](../Offensive%20Security/Cloud-and-Container-Offensive.md)
 - Pair container runtime defense with CI/CD pipeline gates in [AppSec & DevSecOps](./AppSec-and-DevSecOps.md)

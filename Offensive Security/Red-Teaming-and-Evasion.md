@@ -4,7 +4,7 @@ Adversary emulation and full-scope red team operations—covering the engagement
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 A normal **penetration test** asks: *"How many security holes exist in this system if we look everywhere?"*
 A **red team operation** asks a very different question: *"If a real, patient attacker tries to reach our crown jewels quietly, will our security team (SOC, SIEM, EDR) even notice—and can they stop it?"*
@@ -16,7 +16,7 @@ Because blue teams are actively watching for noisy scanners and well-known malwa
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Red teaming sits at the top of the offensive pyramid. Master these foundations before jumping into C2s and evasion:
 
@@ -29,9 +29,9 @@ Red teaming sits at the top of the offensive pyramid. Master these foundations b
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
-### Phase 1: Beginner — Red Team Lifecycle, Initial Access, and Pivoting
+### Phase 1: Red Team Lifecycle, Initial Access, and Pivoting
 
 In Phase 1, you learn how red teams plan engagements, model adversary behavior, build authorized phishing/delivery labs, and tunnel across segmented subnets.
 
@@ -42,7 +42,7 @@ In Phase 1, you learn how red teams plan engagements, model adversary behavior, 
 
 **Done When:** In a multi-subnet TryHackMe or HackTheBox lab, you can compromise an edge box, stand up a `ligolo-ng` or `chisel` tunnel, and enumerate and exploit an internal host that wasn't directly reachable from your attacker VM.
 
-### Phase 2: Intermediate — C2 Architecture, Tradecraft, and Static Evasion
+### Phase 2: C2 Architecture, Tradecraft, and Static Evasion
 
 In Phase 2, you design resilient lab C2 infrastructure, shift toward built-in OS tooling, and understand how static AV signatures work.
 
@@ -53,7 +53,7 @@ In Phase 2, you design resilient lab C2 infrastructure, shift toward built-in OS
 
 **Done When:** In a dedicated local lab with a C2 framework like `Sliver` or `Mythic` behind an Nginx redirector, you can establish a beacon, pivot via SOCKS, run a built-in .NET assembly in memory, and log every IOC generated.
 
-### Phase 3: Advanced — EDR Internals, AMSI/ETW, and Operational Reporting
+### Phase 3: EDR Internals, AMSI/ETW, and Operational Reporting
 
 In Phase 3, you study how modern EDR agents actually monitor processes at runtime and how red teams deliver transparent, high-value purple-team reporting.
 
@@ -67,7 +67,7 @@ In Phase 3, you study how modern EDR agents actually monitor processes at runtim
 
 **Done When:** You can deploy Sysmon + Defender in a local Windows lab VM, execute a test technique, inspect the exact telemetry events generated (`4688`, Sysmon Event ID 1/3/10, `4104`), and write a MITRE ATT&CK-mapped purple-team summary showing both the attack path and the detection gap.
 
-### Phase 4: Professional — Threat-Led Operations and Purple Teaming
+### Phase 4: Threat-Led Operations and Purple Teaming
 
 The best red team result is a blue team that catches you faster next time.
 
@@ -81,7 +81,7 @@ The best red team result is a blue team that catches you faster next time.
 
 ---
 
-## How to Do It (Hands-On Methodology & Practice)
+## Practice
 
 Good red teaming is disciplined engineering, not chaos:
 
@@ -123,7 +123,7 @@ sudo ip tuntap add user $USER mode tun ligolo && sudo ip link set ligolo up
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Red teaming requires the strictest legal authorization of all:** Phishing employees, deploying C2 implants, or bypassing endpoint controls without explicit signed Rules of Engagement (RoE), scope IPs/domains, and emergency deconfliction contacts is a serious crime. Never test phishing or C2 infrastructure on live organizations without signed authorization.
 - **Don't expose your C2 teamserver directly to the internet:** Putting a raw management port or default TLS certificate on the open web lets scanners fingerprint your C2 in minutes—always front with redirectors and firewall rules in real labs/engagements.
@@ -133,7 +133,7 @@ sudo ip tuntap add user $USER mode tun ligolo && sudo ip link set ligolo up
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 - **Open-Source C2 Frameworks:** [Sliver](https://github.com/BishopFox/sliver), [Mythic](https://github.com/its-a-feature/Mythic), [Havoc](https://github.com/HavocFramework/Havoc)
 - **Phishing & SE Simulation (Authorized):** [Gophish](https://getgophish.com/), [Evilginx](https://github.com/kgretzky/evilginx), [Modlishka](https://github.com/drk1wi/Modlishka), [dnstwist](https://github.com/elceef/dnstwist), [SET](https://www.trustedsec.com/tools/the-social-engineer-toolkit-set/)
@@ -143,7 +143,7 @@ sudo ip tuntap add user $USER mode tun ligolo && sudo ip link set ligolo up
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Deepen Pivoting & Phishing Simulations:** Read [Network Pentesting and Pivoting](Network-Pentesting-and-Pivoting.md) and [Social Engineering and Phishing Simulation](Social-Engineering-and-Phishing-Simulation.md).
 - **Master Enterprise Targets & Reporting:** Review [Active Directory and Windows Attacks](Active-Directory-and-Windows-Attacks.md) and [Pentest Reporting and Client Communication](Pentest-Reporting-and-Client-Communication.md).

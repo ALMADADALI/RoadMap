@@ -56,11 +56,11 @@ Choose the path that matches where you are today. Follow each document in order 
 
 Every topic roadmap uses the same student-first structure so you always know how to learn and when to advance:
 
-1. **Overview (In Plain English):** Clear explanation of what the subject is and why it matters in real jobs.
-2. **Before You Start (Prerequisites):** Exact topics to finish first so you do not get stuck on unfamiliar terminology.
-3. **Step-by-Step Learning Path (Phases 1 to 4):** Checklists (`- [ ]`) from beginner to professional, each ending with a **Done When** readiness gate. Phase 4 adds a **Portfolio Project** you can show to employers.
-4. **How to Do It (Hands-On Practice):** Safe lab workflows, commands, mini-projects, and curated TryHackMe, HackTheBox, or PortSwigger exercises.
-5. **How NOT to Do It (Mistakes & Traps):** Common beginner habits that waste time, plus strict legal and ethical boundaries.
+1. **The big picture:** Clear explanation of what the subject is and why it matters in real jobs.
+2. **Before you start:** Exact topics to finish first so you do not get stuck on unfamiliar terminology.
+3. **The learning path (phases 1 to 4):** Checklists (`- [ ]`) from beginner to professional, each ending with a **Done When** readiness gate. Phase 4 adds a **Portfolio Project** you can show to employers.
+4. **Practice:** Safe lab workflows, commands, mini-projects, and curated TryHackMe, HackTheBox, or PortSwigger exercises.
+5. **Mistakes to avoid:** Common beginner habits that waste time, plus strict legal and ethical boundaries.
 6. **Free Tools, Resources & Next Steps:** Verified tools and direct links to the next roadmap in your progression.
 
 ---

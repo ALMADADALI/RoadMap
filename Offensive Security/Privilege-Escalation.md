@@ -4,7 +4,7 @@ Local privilege escalation on Linux and Windows systems—moving safely and syst
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Landing your first shell on a machine rarely gives you full control. Usually you land as a restricted web service account (`www-data`, `apache`, `iis apppool`) or an ordinary user who cannot read sensitive files, install services, or pivot further.
 
@@ -16,9 +16,11 @@ It boils down to two simple questions:
 
 Automated scripts like `linPEAS` and `winPEAS` highlight clues fast, but understanding the underlying OS mechanics is what separates guessing from reliable escalation.
 
+![Privilege escalation in four steps. A low user can edit a script that root runs every minute, so the added line runs as root.](../images/privilege-escalation.svg)
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Privilege escalation is pure operating-system knowledge. Make sure you are comfortable with OS fundamentals first:
 
@@ -29,9 +31,9 @@ Privilege escalation is pure operating-system knowledge. Make sure you are comfo
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
-### Phase 1: Beginner — Situational Awareness and Automated Triage
+### Phase 1: Situational Awareness and Automated Triage
 
 In Phase 1, you build a repeatable 5-minute manual checklist for any fresh shell before running automated enumeration scripts.
 
@@ -43,7 +45,7 @@ In Phase 1, you build a repeatable 5-minute manual checklist for any fresh shell
 
 **Done When:** On both a Linux and a Windows TryHackMe PrivEsc room, you can run your manual checklist from memory, spot exposed credentials or a misconfigured `sudo`/service entry without automated scripts, and interpret `linPEAS`/`winPEAS` output without getting lost.
 
-### Phase 2: Intermediate — Service, Permission, and Token Abuse
+### Phase 2: Service, Permission, and Token Abuse
 
 In Phase 2, you exploit the most common real-world Linux and Windows local misconfigurations.
 
@@ -61,7 +63,7 @@ In Phase 2, you exploit the most common real-world Linux and Windows local misco
 
 **Done When:** You can complete both `Linux PrivEsc Arena` and `Windows PrivEsc Arena` end-to-end, explaining why each vector works and how an administrator would fix the permission.
 
-### Phase 3: Advanced — Hijacking, Kernel Exploits, and Living-off-the-Land
+### Phase 3: Hijacking, Kernel Exploits, and Living-off-the-Land
 
 In Phase 3, you go beyond obvious misconfigurations into dynamic library resolution, kernel CVEs, and stealthier Windows escalation paths.
 
@@ -72,7 +74,7 @@ In Phase 3, you go beyond obvious misconfigurations into dynamic library resolut
 
 **Done When:** You can trace a missing `.so` or DLL in a lab binary using `strace` or `procmon`, compile a safe proof-of-concept payload, and identify when a kernel exploit is safe vs. likely to crash the host.
 
-### Phase 4: Professional — Finding New Paths and Fixing Root Causes
+### Phase 4: Finding New Paths and Fixing Root Causes
 
 Tools find known problems. Professionals find the custom script or service that no tool knows about.
 
@@ -86,7 +88,7 @@ Tools find known problems. Professionals find the custom script or service that 
 
 ---
 
-## How to Do It (Hands-On Methodology & Practice)
+## Practice
 
 Follow this disciplined triage order whenever you land a shell on an authorized lab machine:
 
@@ -150,7 +152,7 @@ GodPotato-NET4.exe -cmd "cmd /c whoami"
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Only run escalation techniques on authorized lab or contracted systems:** Escalating privileges on any machine without explicit permission is illegal—and even inside an authorized pentest, verify whether privilege escalation or kernel exploits are in scope.
 - **Don't jump straight to kernel exploits before checking configs:** Running random unverified kernel exploits compiled from GitHub can crash production servers (BSOD / kernel panic) or introduce backdoors onto a client host.
@@ -160,7 +162,7 @@ GodPotato-NET4.exe -cmd "cmd /c whoami"
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 - **Automated Enumeration:** [PEASS-ng (linPEAS/winPEAS)](https://github.com/carlospolop/PEASS-ng), [LinEnum](https://github.com/rebootuser/LinEnum), [linux-smart-enumeration](https://github.com/diego-treitos/linux-smart-enumeration), [BeRoot](https://github.com/AlessandroZ/BeRoot), [linuxprivchecker](https://github.com/sleventyeleven/linuxprivchecker)
 - **GTFOBins & LOLBAS:** [GTFOBins](https://gtfobins.github.io/), [LOLBAS](https://lolbas-project.github.io/)
@@ -170,7 +172,7 @@ GodPotato-NET4.exe -cmd "cmd /c whoami"
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Pivot Across Enterprise Networks:** Move into [Active Directory and Windows Attacks](Active-Directory-and-Windows-Attacks.md) or [Network Pentesting and Pivoting](Network-Pentesting-and-Pivoting.md) once you hold local `SYSTEM` or `root`.
 - **Break Out of Containers:** Learn how host escalation differs inside Docker/Kubernetes in [Cloud and Container Offensive Security](Cloud-and-Container-Offensive.md).

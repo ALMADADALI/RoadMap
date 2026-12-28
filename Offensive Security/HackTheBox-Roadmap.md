@@ -4,7 +4,7 @@ Structured progression through Hack The Box (HTB)—from Starting Point and Easy
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 TryHackMe guides you step-by-step with questions and hints. **Hack The Box (HTB)** drops you in front of a realistic target IP with zero clues and says: *"Figure out what is running, find the chain of mistakes, get a user shell, and escalate to root or SYSTEM."*
 
@@ -16,7 +16,7 @@ At first, staring at a blank Nmap scan with no hints feels intimidating—that i
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Jumping straight into Medium HTB boxes before knowing basic Linux, HTTP, and scanning leads to frustration. Knock out these basics first:
 
@@ -28,9 +28,9 @@ Jumping straight into Medium HTB boxes before knowing basic Linux, HTTP, and sca
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
-### Phase 1: Beginner — Starting Point and Easy Machines
+### Phase 1: Starting Point and Easy Machines
 
 In Phase 1, you get comfortable connecting over OpenVPN, enumerating single services without step-by-step handholding, and solving Easy machines cleanly.
 
@@ -42,7 +42,7 @@ In Phase 1, you get comfortable connecting over OpenVPN, enumerating single serv
 
 **Done When:** You can connect to a brand-new Easy machine, enumerate it from scratch, capture both `user.txt` and `root.txt` with clean notes—and write a short walkthrough explaining every step—on at least 10 boxes without looking up a writeup first.
 
-### Phase 2: Intermediate — Medium Boxes and Specialized Tracks
+### Phase 2: Medium Boxes and Specialized Tracks
 
 In Phase 2, boxes stop giving you one-click CVEs. You learn to chain multiple findings across web apps, internal APIs, Active Directory, and custom binaries.
 
@@ -57,7 +57,7 @@ In Phase 2, boxes stop giving you one-click CVEs. You learn to chain multiple fi
 
 **Done When:** You can solve Medium Active Directory and multi-step Web boxes reliably, script a blind SQLi or custom exploit in Python when needed, and pivot through a DMZ host using `ligolo-ng` or `chisel`.
 
-### Phase 3: Advanced — Hard/Insane Boxes, Pro Labs, and Certifications
+### Phase 3: Hard/Insane Boxes, Pro Labs, and Certifications
 
 In Phase 3, you simulate full enterprise engagements, audit real source code, and prepare for practical hands-on certifications.
 
@@ -74,7 +74,7 @@ In Phase 3, you simulate full enterprise engagements, audit real source code, an
 
 **Done When:** You have completed at least one multi-subnet Pro Lab (like `Dante` or `Zephyr`) with complete Obsidian/SysReptor notes and can write a full client-ready pentest report covering every foothold, pivot, and remediation.
 
-### Phase 4: Professional — From Boxes to Client Work
+### Phase 4: From Boxes to Client Work
 
 Labs give you a flag. Clients give you a scope, a deadline, and a network that must stay online.
 
@@ -88,7 +88,7 @@ Labs give you a flag. Clients give you a scope, a deadline, and a network that m
 
 ---
 
-## How to Do It (Hands-On Methodology & Practice)
+## Practice
 
 Treat every HTB machine like a mini real-world pentest so your habits scale:
 
@@ -129,7 +129,7 @@ Use these TryHackMe Easy, Medium, and Hard CTF rooms from the [TryHackMe Rooms R
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Only attack machines inside your active HTB VPN lab (`10.10.x.x` / `10.129.x.x`) or authorized platforms:** Never point HTB scripts or scanners at public IPs or non-lab domains. Also follow HTB's platform rules: never spoil active machines publicly or attack HTB infrastructure itself.
 - **Don't rely on Metasploit `auto-exploit` or full writeups to "clear" boxes:** Clicking through a walkthrough to grab a flag teaches zero problem-solving. If you used a writeup, reset the box a week later and solve it completely from your own notes.
@@ -139,7 +139,7 @@ Use these TryHackMe Easy, Medium, and Hard CTF rooms from the [TryHackMe Rooms R
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 - **Platforms:** [Hack The Box](https://www.hackthebox.com/), [HTB Academy](https://academy.hackthebox.com/), [TryHackMe](https://tryhackme.com/)
 - **Enumeration & Wordlists:** [SecLists](https://github.com/danielmiessler/SecLists), [ffuf](https://github.com/ffuf/ffuf), [NetExec](https://github.com/Pennyw0rth/NetExec), [PEASS-ng](https://github.com/carlospolop/PEASS-ng)
@@ -148,7 +148,7 @@ Use these TryHackMe Easy, Medium, and Hard CTF rooms from the [TryHackMe Rooms R
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Sharpen Each Domain Behind HTB Boxes:**
   - [Web Application Security](Web-Application-Security.md) & [PortSwigger Labs Roadmap](PortSwigger-Labs-Roadmap.md) for web footholds

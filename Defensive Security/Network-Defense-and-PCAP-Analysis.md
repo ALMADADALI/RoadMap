@@ -4,7 +4,7 @@ Host logs can be cleared, spoofed, or missed on unmanaged appliances—but **the
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 When two computers talk over a network, every conversation leaves behind packets—like postal envelopes carrying sender addresses, receiver addresses, timestamps, and payloads. Even when attackers run malware on a printer, an IoT sensor, or a server with logging turned off, their traffic still has to cross switches, routers, and firewalls.
 
@@ -14,7 +14,7 @@ Even when traffic is encrypted with HTTPS/TLS, network analysis still catches at
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Make sure these networking building blocks are solid before dissecting PCAPs:
 
@@ -24,7 +24,7 @@ Make sure these networking building blocks are solid before dissecting PCAPs:
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Move step-by-step from reading raw packets manually, to running automated network sensors (Zeek & Suricata), to hunting covert encrypted channels and C2 beacons.
 
@@ -110,7 +110,7 @@ In plain English, modern attackers encrypt their traffic over HTTPS or hide data
 
 > **Done When:** Given a PCAP or Zeek log set containing encrypted HTTPS C2 or DNS tunneling mixed into normal web traffic, you can isolate the malicious destination IP/domain and prove *why* it is a beacon or tunnel.
 
-### Phase 4: Professional — Visibility Architecture for Encrypted Networks
+### Phase 4: Visibility Architecture for Encrypted Networks
 
 Most traffic is encrypted, so good results depend on where you place sensors and what metadata you keep.
 
@@ -124,7 +124,7 @@ Most traffic is encrypted, so good results depend on where you place sensors and
 
 ---
 
-## How to Do It (Hands-On Workflow & Practice)
+## Practice
 
 ### TShark & Zeek Fast Investigation Commands
 ```bash
@@ -173,7 +173,7 @@ cat ./logs/fast.log
 
 ---
 
-## How NOT to Do It (Common Analyst & Engineering Mistakes)
+## Mistakes to avoid
 
 1. **Ignoring baseline normal traffic**:
    - *Why it fails*: Windows Telemetry, Slack, Chrome updates, and cloud health-checks all beacon on regular timers too. Without knowing your normal baseline, you will chase benign software for hours.
@@ -193,7 +193,7 @@ cat ./logs/fast.log
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Category | Tools & References |
 | :--- | :--- |
@@ -206,7 +206,7 @@ cat ./logs/fast.log
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Feed Zeek and Suricata insights into custom detections in [Threat Hunting & Detection Engineering](./Threat-Hunting-and-Detection-Engineering.md).
 - Reverse-engineer malicious payloads carved out of PCAPs in [Malware Analysis & Reverse Engineering](./Malware-Analysis-and-Reverse-Engineering.md).

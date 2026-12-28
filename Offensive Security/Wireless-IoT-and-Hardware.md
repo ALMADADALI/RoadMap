@@ -4,7 +4,7 @@ Offensive assessment of 802.11 Wi-Fi networks, Bluetooth/BLE, software-defined r
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Not every computer looks like a laptop or cloud server. Wi-Fi routers, smart locks, medical sensors, factory controllers, and wireless key fobs all run small computers inside plastic boxes—and many of them ship with weak wireless settings, hardcoded root passwords inside their firmware, or exposed debugging pins right on the circuit board.
 
@@ -17,7 +17,7 @@ Because wireless signals cross walls and hardware devices can be permanently bri
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Make sure your networking, Linux CLI, and basic cryptography skills are solid before attaching wireless adapters or hardware probes:
 
@@ -28,9 +28,9 @@ Make sure your networking, Linux CLI, and basic cryptography skills are solid be
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
-### Phase 1: Beginner — 802.11 Wireless Fundamentals and IoT Recon
+### Phase 1: 802.11 Wireless Fundamentals and IoT Recon
 
 In Phase 1, you learn how Wi-Fi works at the packet level and practice capturing and auditing handshakes strictly against your **own** dedicated lab router.
 
@@ -41,7 +41,7 @@ In Phase 1, you learn how Wi-Fi works at the packet level and practice capturing
 
 **Done When:** Using your own isolated test router and a spare client device, you can switch a compatible adapter into monitor mode, capture a WPA2 4-way handshake cleanly, convert it to `.hc22000`, and crack a lab test password with `hashcat`.
 
-### Phase 2: Intermediate — Evil Twin, WPA3, Bluetooth/BLE, and Firmware Analysis
+### Phase 2: Evil Twin, WPA3, Bluetooth/BLE, and Firmware Analysis
 
 In Phase 2, you audit enterprise wireless authentication, Bluetooth Low Energy (BLE) devices, and extract real embedded Linux filesystems from vendor firmware images.
 
@@ -52,7 +52,7 @@ In Phase 2, you audit enterprise wireless authentication, Bluetooth Low Energy (
 
 **Done When:** You can download a sample router firmware image, extract its SquashFS filesystem with `binwalk`, locate hardcoded scripts or web binaries, and emulate one binary locally using `qemu-arm-static` or `qemu-mips-static`.
 
-### Phase 3: Advanced — RF/SDR, Hardware Buses (UART/JTAG/SPI), and ICS/OT
+### Phase 3: RF/SDR, Hardware Buses (UART/JTAG/SPI), and ICS/OT
 
 In Phase 3, you step down to radio waveforms, physical PCB serial/flash interfaces, and industrial control protocols in dedicated lab setups.
 
@@ -65,7 +65,7 @@ In Phase 3, you step down to radio waveforms, physical PCB serial/flash interfac
 
 **Done When:** On a cheap sacrificial lab router or microcontroller, you can identify UART pins with a multimeter, read the boot console over USB-TTL, or capture and decode a 433MHz sensor signal in `URH` / `rtl_433`.
 
-### Phase 4: Professional — Full Product Security Assessments
+### Phase 4: Full Product Security Assessments
 
 A product is a device, an app, a cloud service, and an update system. Test all four.
 
@@ -79,7 +79,7 @@ A product is a device, an app, a cloud service, and an update system. Test all f
 
 ---
 
-## How to Do It (Hands-On Methodology & Practice)
+## Practice
 
 Wireless and hardware testing requires patience and physical safety:
 
@@ -126,7 +126,7 @@ gatttool -b AA:BB:CC:DD:EE:FF --characteristics
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **NEVER send deauthentication frames, Evil Twin portals, or RF transmissions against neighbors' Wi-Fi or public networks:** Wi-Fi jamming/deauth and unauthorized RF interference violate both computer crime laws and telecommunications regulations (such as FCC rules). Test strictly on your own BSSID or inside an authorized engagement.
 - **NEVER probe or interact with live ICS/OT or medical devices found on Shodan:** Industrial PLCs, water valves, power relays, and medical devices have zero tolerance for malformed packets—even a basic port scan can crash a PLC and cause physical safety hazards or outages. Use virtual ICS labs only.
@@ -136,7 +136,7 @@ gatttool -b AA:BB:CC:DD:EE:FF --characteristics
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 - **Wi-Fi Auditing:** [Aircrack-ng](https://www.aircrack-ng.org/), [Kismet](https://www.kismetwireless.net/), [hcxdumptool / hcxtools](https://github.com/ZerBea/hcxdumptool), [Reaver](https://github.com/t6x/reaver-wps-fork-t6x), [Fern Wifi Cracker](https://github.com/savio-code/fern-wifi-cracker), [Wifiphisher](https://wifiphisher.org/), [WiGLE](https://wigle.net/)
 - **BLE & RF / SDR:** [BetterCAP](https://www.bettercap.org/), [BtleJack](https://github.com/virtualabs/btlejack), [BlueMaho](https://github.com/zenware/bluemaho), [Universal Radio Hacker (URH)](https://github.com/jopohl/urh), [rtl_433](https://github.com/merbanan/rtl_433), [gqrx](https://gqrx.dk/)
@@ -145,7 +145,7 @@ gatttool -b AA:BB:CC:DD:EE:FF --characteristics
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Reverse & Exploit Extracted Binaries:** Move to [Exploit Development and Binary Exploitation](Exploit-Dev-and-Binary-Exploitation.md) to hunt memory corruption bugs inside extracted MIPS/ARM firmware binaries.
 - **Crack Captured Handshakes Efficiently:** Learn mask/rule optimization in [Password Cracking and Credential Attacks](Password-Cracking-and-Credential-Attacks.md).

@@ -1,6 +1,6 @@
 # Identity & Access Management Defense
 
-## Overview (In Plain English)
+## The big picture
 
 Modern attackers rarely kick down the firewall door when they can simply **log in with someone else's keys**. Identity and Access Management (IAM) defense is the art of making sure every user, administrator, and service account only holds the exact keys they need—and that stolen credentials cannot silently walk straight to the crown jewels.
 
@@ -8,7 +8,7 @@ Think of a secure building: a visitor badge should never open the server room, a
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Before diving into IAM hardening, make sure you understand basic networking, Windows internals, and certificates:
 
@@ -19,7 +19,7 @@ Before diving into IAM hardening, make sure you understand basic networking, Win
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Follow these four phases in order. Do not skip directly to locking down production settings without understanding how authentication flows—breaking Kerberos or Conditional Access can lock out an entire organization.
 
@@ -76,7 +76,7 @@ Think like an attacker before they arrive by mapping your own identity blast rad
 
 **Done When:** You can run PingCastle and BloodHound in a lab AD, identify at least three dangerous ACL/delegation paths, fix them cleanly, and verify the attack paths disappear on re-scan.
 
-### Phase 4: Professional — Passwordless and Non-Human Identity
+### Phase 4: Passwordless and Non-Human Identity
 
 Most new attacks steal a session or a machine credential instead of guessing a password.
 
@@ -90,7 +90,7 @@ Most new attacks steal a session or a machine credential instead of guessing a p
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Defender Audit Checks with PowerShell (Read-Only Lab Checks)
 
@@ -130,7 +130,7 @@ Build a local 2-VM Active Directory lab (1 Windows Server DC + 1 Windows 10/11 c
 
 ---
 
-## How NOT to Do It (Mistakes & Traps)
+## Mistakes to avoid
 
 - **Putting Domain Admins in Local Administrators on workstations**: The single fastest way to turn one phishing click on a laptop into total domain compromise. Never push Tier 0 groups into Tier 2 via GPO `Restricted Groups`.
 - **Using push-notification MFA without number matching**: Attackers bombard sleepy employees with 20 MFA prompts at 2:00 AM ("MFA fatigue") until someone taps "Approve." Use FIDO2 hardware keys or at minimum number-matching + app/location context.
@@ -141,7 +141,7 @@ Build a local 2-VM Active Directory lab (1 Windows Server DC + 1 Windows 10/11 c
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -154,7 +154,7 @@ Build a local 2-VM Active Directory lab (1 Windows Server DC + 1 Windows 10/11 c
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Learn how attackers abuse AD so you can test your own hardening safely in [Active Directory & Windows Attacks](../Offensive%20Security/Active-Directory-and-Windows-Attacks.md)
 - Pair identity controls with endpoint telemetry (`4624`, `4662`, `4769`, Sysmon) in [Endpoint Security, EDR & Sysmon](./Endpoint-Security-EDR-and-Sysmon.md)

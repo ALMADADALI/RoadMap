@@ -4,7 +4,7 @@ Security Operations Centers (SOCs) turn noisy raw logs into fast, accurate threa
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Think of a **SIEM (Security Information and Event Management)** platform as the security camera DVR and alarm panel for an entire company. Laptops, servers, firewalls, DNS resolvers, and cloud accounts all constantly spit out short status messages ("logs") about who logged in, what program ran, and which server talked to which IP address.
 
@@ -12,9 +12,11 @@ On their own, millions of logs per hour are unreadable. A SIEM collects them in 
 
 A **SOC Analyst** is the person watching those alarms. Your job is **not** to blindly click "Close" to empty the queue. Your job is to figure out whether an alert is real trouble, gather the surrounding timeline so you know the full blast radius, stop the bleeding safely, and feed lessons back to the engineers so noisy false alarms stop waking people up at 3 a.m.
 
+![How logs become an incident. Many logs are filtered into alerts, an analyst checks them, and a few become incidents. Lessons go back to improve the rules.](../images/alert-to-incident.svg)
+
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Make sure you have the baseline skills below before diving into SIEM queries and triage:
 
@@ -25,7 +27,7 @@ Make sure you have the baseline skills below before diving into SIEM queries and
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Work through these four phases in order: learn what logs tell you, master searching them at scale, and then learn how to run investigations and tune rules without breaking production.
 
@@ -116,7 +118,7 @@ In plain English, an alert is just a question ("Hey, did something bad happen he
 
 > **Done When:** You can take a raw high-severity alert, complete a full root-cause and scope timeline, write a clear handoff/escalation note, and propose a safe exclusion rule that preserves true-positive coverage.
 
-### Phase 4: Professional — SOC Design, Automation, and Leadership
+### Phase 4: SOC Design, Automation, and Leadership
 
 This phase moves you from handling alerts to building a SOC that people can work in for years.
 
@@ -130,7 +132,7 @@ This phase moves you from handling alerts to building a SOC that people can work
 
 ---
 
-## How to Do It (Hands-On Workflow & Practice)
+## Practice
 
 ### Sample SIEM Queries You Should Know by Heart
 
@@ -194,7 +196,7 @@ Suppose an alert fires: **"Suspicious `certutil.exe` network download on `WKSTN-
 
 ---
 
-## How NOT to Do It (Common Analyst & Engineering Mistakes)
+## Mistakes to avoid
 
 1. **Blanket-allowlisting `powershell.exe`, `cmd.exe`, or `C:\Temp\`**:
    - *Why it fails*: Attackers live inside those exact binaries and directories. One broad exclusion blinds your entire fleet.
@@ -217,7 +219,7 @@ Suppose an alert fires: **"Suspicious `certutil.exe` network download on `WKSTN-
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Category | Tools & References |
 | :--- | :--- |
@@ -229,7 +231,7 @@ Suppose an alert fires: **"Suspicious `certutil.exe` network download on `WKSTN-
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - Escalate deeper into volatile memory, disk timelines, and containment in [Incident Response & DFIR](./Incident-Response-and-DFIR.md).
 - Master endpoint visibility and Sysmon tuning in [Endpoint Security, EDR & Sysmon](./Endpoint-Security-EDR-and-Sysmon.md).

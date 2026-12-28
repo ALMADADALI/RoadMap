@@ -4,7 +4,7 @@ Attacking cloud control planes (AWS, Azure, GCP), serverless functions, object s
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Traditional pentesting assumes a company owns physical servers behind a corporate firewall. In the cloud, there is often no classic perimeter at all—instead, everything runs on **permissions (IAM policies)**, **APIs**, **temporary identity tokens**, **containers**, and **automated build pipelines**.
 
@@ -16,7 +16,7 @@ Think of cloud and container security like an apartment building with smart keyc
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Cloud and container attacks combine web exploitation, Linux internals, and identity permissions:
 
@@ -28,9 +28,9 @@ Cloud and container attacks combine web exploitation, Linux internals, and ident
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
-### Phase 1: Beginner — Cloud Recon, Storage Misconfigs, and Metadata SSRF
+### Phase 1: Cloud Recon, Storage Misconfigs, and Metadata SSRF
 
 In Phase 1, you learn how cloud identity works and how exposed storage buckets, leaked secrets, and Instance Metadata Service (IMDS) flaws give attackers their initial cloud foothold.
 
@@ -41,7 +41,7 @@ In Phase 1, you learn how cloud identity works and how exposed storage buckets, 
 
 **Done When:** In a local or CloudGoat lab, you can verify a leaked or IMDS-retrieved AWS key using `aws sts get-caller-identity`, inspect its accessible S3 buckets safely, and explain why enforcing IMDSv2 blocks simple SSRF credential theft.
 
-### Phase 2: Intermediate — Cloud IAM Escalation and Container Breakouts
+### Phase 2: Cloud IAM Escalation and Container Breakouts
 
 In Phase 2, you move from initial low-privilege cloud keys or a container shell to administrative control over the cloud account or container host.
 
@@ -52,7 +52,7 @@ In Phase 2, you move from initial low-privilege cloud keys or a container shell 
 
 **Done When:** You can complete at least two CloudGoat AWS IAM escalation scenarios and escape a misconfigured Docker lab container (via `docker.sock` or `--privileged`) onto the host VM.
 
-### Phase 3: Advanced — Kubernetes Exploitation and CI/CD Supply Chain Attacks
+### Phase 3: Kubernetes Exploitation and CI/CD Supply Chain Attacks
 
 In Phase 3, you target orchestrated container clusters and automated software pipelines.
 
@@ -63,7 +63,7 @@ In Phase 3, you target orchestrated container clusters and automated software pi
 
 **Done When:** Inside a deliberately vulnerable Kubernetes lab, you can inspect your ServiceAccount token permissions, deploy or exec into a privileged/hostPath pod if RBAC permits, and explain how to harden both RBAC and CI/CD workflows.
 
-### Phase 4: Professional — Cross-Cloud Attack Paths and Detection
+### Phase 4: Cross-Cloud Attack Paths and Detection
 
 A professional cloud test shows the path, the business impact, and the log entry that should have caught it.
 
@@ -77,7 +77,7 @@ A professional cloud test shows the path, the business impact, and the log entry
 
 ---
 
-## How to Do It (Hands-On Methodology & Practice)
+## Practice
 
 Follow a structured workflow when auditing cloud or container environments in a lab:
 
@@ -133,7 +133,7 @@ kube-bench
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Only test cloud accounts, buckets, and clusters you own or have explicit written authorization for:** Scanning random S3 bucket names, probing third-party cloud IPs, or using leaked keys found online on live company accounts is illegal—and cloud providers log every API call in CloudTrail with your source IP.
 - **Check cloud provider Pentest Rules of Engagement first:** Even when you own an AWS/Azure/GCP account, some activities (DDoS/stress testing, DNS zone walking, attacking shared hypervisor layers) are prohibited by provider terms.
@@ -143,7 +143,7 @@ kube-bench
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 - **AWS / Multi-Cloud Labs & Enumeration:** [CloudGoat](https://rhinosecuritylabs.com/aws/cloudgoat-vulnerable-design-aws-environment/), [Pacu](https://github.com/RhinoSecurityLabs/pacu), [ScoutSuite](https://github.com/nccgroup/ScoutSuite), [AWS IAM Escalation Reference](https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/), [CloudPentestCheatsheets](https://github.com/dafthack/CloudPentestCheatsheets)
 - **Storage & Secret Hunting:** [S3Scanner](https://github.com/sa7mon/S3Scanner), [DumpsterDiver](https://github.com/securing/DumpsterDiver), [TruffleHog](https://github.com/trufflesecurity/trufflehog)
@@ -152,7 +152,7 @@ kube-bench
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Secure What You Break:** Pair offensive cloud skills with [Cloud and Infrastructure Hardening](../Defensive%20Security/Cloud-and-Infrastructure-Hardening.md) and [Kubernetes and Container Security](../Defensive%20Security/Kubernetes-and-Container-Security.md).
 - **Bridge Hybrid Networks:** Advance into [Red Teaming and Evasion](Red-Teaming-and-Evasion.md) and [Active Directory and Windows Attacks](Active-Directory-and-Windows-Attacks.md) for hybrid Entra ID / on-prem AD environments.

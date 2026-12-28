@@ -1,6 +1,6 @@
 # Git, Docker & Cloud Basics
 
-## Overview (In Plain English)
+## The big picture
 
 Modern companies do not install apps manually on one dusty server in a closet anymore. Developers store code in **Git**, package applications into lightweight **Docker containers**, and run everything on cloud platforms like **AWS, Azure, or GCP**. Whether you want to secure cloud environments, inspect leaked GitHub secrets, spin up vulnerable lab apps in 10 seconds, or review DevSecOps pipelines, you need these three building blocks.
 
@@ -11,14 +11,14 @@ Think of it like shipping cargo:
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 - **Prior Roadmaps:** [Linux & Windows Internals](./Linux-and-Windows-Internals.md) and [Programming & Scripting](./Programming-and-Scripting.md).
 - **Tools Needed:** `git` CLI, [Docker Desktop](https://www.docker.com/products/docker-desktop/) or Docker Engine on Linux, and a free [GitHub](https://github.com/) account.
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 ### Phase 1: Git & GitHub Workflows (Plus Secret Hygiene)
 
@@ -52,7 +52,7 @@ Think of it like shipping cargo:
 
 **You are ready to move on when...** you can read a simple AWS IAM JSON policy and explain what action on what resource it allows, and name the top 3 real-world cloud security mistakes beginners should check first.
 
-### Phase 4: Professional — Secure Delivery From Commit to Cloud
+### Phase 4: Secure Delivery From Commit to Cloud
 
 This phase joins Git, containers, and cloud into one delivery process that you can trust.
 
@@ -66,7 +66,7 @@ This phase joins Git, containers, and cloud into one delivery process that you c
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### Safe Git & Docker Lab Commands
 ```bash
@@ -99,7 +99,7 @@ Create a safe local directory with a `docker-compose.yml` that connects an Nginx
 
 ---
 
-## How NOT to Do It (Common Mistakes & Traps)
+## Mistakes to avoid
 
 - **Pushing `.env` Files or Cloud Keys to Public GitHub:** Automated bots scan public GitHub commits continuously and steal exposed AWS/API keys in under 60 seconds. Always check `git status` and `git diff` before `git push`.
 - **Adding Your User to the `docker` Group Without Knowing the Risk:** On Linux, access to the Docker daemon (`docker` group) is effectively equivalent to `root` access on the host machine. Treat it with care.
@@ -108,7 +108,7 @@ Create a safe local directory with a `docker-compose.yml` that connects an Nginx
 
 ---
 
-## Free Resources & Toolkit
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -120,7 +120,7 @@ Create a safe local directory with a `docker-compose.yml` that connects an Nginx
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 - **Next in Foundations:** Learn how applications store and query data in [Databases & SQL Foundations](./Databases-and-SQL-Foundations.md).
 - **Defensive Path:** Harden cloud accounts, containers, and CI/CD pipelines in [Cloud & Infrastructure Hardening](../Defensive%20Security/Cloud-and-Infrastructure-Hardening.md) and [AppSec & DevSecOps](../Defensive%20Security/AppSec-and-DevSecOps.md).

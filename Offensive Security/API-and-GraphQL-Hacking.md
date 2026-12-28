@@ -6,7 +6,7 @@ A beginner-friendly, hands-on playbook for testing REST and GraphQL APIs—cover
 
 ---
 
-## Overview (In Plain English)
+## The big picture
 
 Modern web apps and mobile apps rarely send whole HTML pages back and forth anymore. Instead, the frontend (browser or phone app) talks to a backend server using **APIs** (usually JSON over HTTP, or **GraphQL**).
 
@@ -16,7 +16,7 @@ API hacking is mostly about **speaking directly to the backend**—capturing the
 
 ---
 
-## Before You Start (Prerequisites)
+## Before you start
 
 Build these fundamentals first so API requests, tokens, and proxy workflows feel natural:
 
@@ -28,11 +28,11 @@ Build these fundamentals first so API requests, tokens, and proxy workflows feel
 
 ---
 
-## Step-by-Step Learning Path
+## The learning path
 
 Work through these four phases in order. Do not rush to automated scanners before you can spot an authorization bug by hand in Burp Repeater.
 
-### Phase 1: Beginner — REST Anatomy, Postman, Burp, and BOLA/BFLA
+### Phase 1: REST Anatomy, Postman, Burp, and BOLA/BFLA
 
 - [ ] Learn the difference between REST endpoints, HTTP verbs (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`), and JSON/XML payloads.
 - [ ] Configure a clean proxy chain: Postman or `curl` -> Burp Suite (`127.0.0.1:8080`) -> target API lab.
@@ -43,7 +43,7 @@ Work through these four phases in order. Do not rush to automated scanners befor
 
 > **Done When:** You can import a Swagger/OpenAPI file into Postman, route traffic through Burp Suite, and reliably verify BOLA and BFLA flaws between two test users on OWASP crAPI or vAPI without guessing blindly.
 
-### Phase 2: Intermediate — JWT, OAuth2, Mass Assignment, and Rate Limits
+### Phase 2: JWT, OAuth2, Mass Assignment, and Rate Limits
 
 - [ ] Decode and analyze **JWTs** (`header.payload.signature`): test `alg: none`, weak HMAC secrets, `kid` injection, and RS256-to-HS256 key confusion.
 - [ ] Audit **OAuth 2.0** flows for `redirect_uri` bypasses, missing `state` CSRF checks, authorization code reuse, and implicit token leaks in browser history or `Referer` headers.
@@ -54,7 +54,7 @@ Work through these four phases in order. Do not rush to automated scanners befor
 
 > **Done When:** You can set up Burp Autorize to test an entire API collection in one pass, catch at least one mass-assignment or JWT flaw, and explain how OAuth `redirect_uri` validation fails.
 
-### Phase 3: Advanced — GraphQL, API Gateway Bypasses, and Chaining
+### Phase 3: GraphQL, API Gateway Bypasses, and Chaining
 
 - [ ] Understand **GraphQL** building blocks: single endpoint (`/graphql`, `/api/graphql`), **Queries** (reads), **Mutations** (writes), **Subscriptions**, and **Fragments**.
 - [ ] Test for **Introspection exposure** and reconstruct schemas when introspection is disabled using field suggestion error messages (e.g., with `clairvoyance`).
@@ -65,7 +65,7 @@ Work through these four phases in order. Do not rush to automated scanners befor
 
 > **Done When:** You can map an undocumented GraphQL API, execute an aliased/batched check in a lab, and chain an API discovery finding (like a leaked internal endpoint or ID) into a verified vulnerability.
 
-### Phase 4: Professional — Testing Whole API Ecosystems
+### Phase 4: Testing Whole API Ecosystems
 
 Real companies run hundreds of APIs. Professionals test the trust between them, not only single endpoints.
 
@@ -79,7 +79,7 @@ Real companies run hundreds of APIs. Professionals test the trust between them, 
 
 ---
 
-## How to Do It (Hands-On Practice)
+## Practice
 
 ### 1. Essential Burp + Postman Workflow
 
@@ -144,7 +144,7 @@ hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt
 
 ---
 
-## How NOT to Do It (Mistakes, Traps & Legal Rules)
+## Mistakes to avoid
 
 - **Pasting real client or bounty JWTs into public online decoders:** Websites like `jwt.io` are handy for dummy lab tokens, but pasting sensitive production tokens into third-party sites can leak credentials or session data. Decode locally in Burp (`JWT Editor`) or Python.
 - **Running high-thread `ffuf` or `sqlmap` against live APIs without checking rate limits:** APIs often trigger autoscaling costs, account lockouts, or WAF bans—or worse, write garbage records into real customer databases.
@@ -154,7 +154,7 @@ hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt
 
 ---
 
-## Free Tools & Resources
+## Free tools
 
 | Tool / Resource | Purpose | Link |
 | :--- | :--- | :--- |
@@ -167,7 +167,7 @@ hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt
 
 ---
 
-## How to Proceed Next
+## What to learn next
 
 1. Complete the PortSwigger API, GraphQL, and JWT Practitioner labs in [PortSwigger Labs Roadmap](PortSwigger-Labs-Roadmap.md).
 2. Apply this workflow to real-world scoping and reporting in [Bug Bounty Methodology](Bug-Bounty-Methodology.md).
