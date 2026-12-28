@@ -29,8 +29,11 @@
   --foundations: #ffcb6b;
   --offensive: #ff8a70;
   --defensive: #8dbbff;
-  --logo-face: #a9b7ff;
-  --logo-fold: #6a82ff;
+  --fold-1: #5f86ff;
+  --fold-2: #3355f0;
+  --face-1: #e6eeff;
+  --face-2: #9dbbff;
+  --logo-star: #ffcb6b;
   --quick: 150ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gutter: clamp(1.25rem, 5vw, 5rem);
@@ -50,8 +53,11 @@
   --foundations: #805300;
   --offensive: #b0311a;
   --defensive: #1b56b8;
-  --logo-face: #2945c2;
-  --logo-fold: #172880;
+  --fold-1: #2945c2;
+  --fold-2: #172880;
+  --face-1: #6a8cff;
+  --face-2: #3a5fe8;
+  --logo-star: #c77d00;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -94,8 +100,13 @@ main:focus, h1:focus { outline: none; }
 .top.solid { background: var(--sky); box-shadow: 0 1px 0 var(--line); }
 .brand { display: flex; align-items: center; gap: 0.8rem; min-height: 44px; margin-right: auto; color: var(--ink); font-stretch: 112%; font-weight: 680; text-decoration: none; white-space: nowrap; }
 .brand-logo { width: 74px; height: auto; }
-.logo-face { fill: var(--logo-face); }
-.logo-fold { fill: var(--logo-fold); }
+.logo-face { fill: url(#logo-face); }
+.logo-fold { fill: url(#logo-fold); }
+.logo-star { fill: var(--logo-star); }
+.fold-1 { stop-color: var(--fold-1); }
+.fold-2 { stop-color: var(--fold-2); }
+.face-1 { stop-color: var(--face-1); }
+.face-2 { stop-color: var(--face-2); }
 .top nav { display: flex; }
 .top nav a, .tool { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding-inline: 0.9rem; border-radius: 22px; color: var(--ink); text-decoration: none; transition: background-color var(--quick), transform var(--quick); }
 .top nav a:hover, .tool:hover { background: var(--raised); }
@@ -392,11 +403,58 @@ main:focus, h1:focus { outline: none; }
 .message h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); }
 .message p { max-width: 34rem; color: var(--soft); font-size: 1.2rem; }
 
+/* An address that does not exist: the words on top, and the film of js/lost.js over the whole page. */
+.lost { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding-top: clamp(5.5rem, 13svh, 9rem); overflow: hidden; text-align: center; }
+body:has(.lost) .sky { visibility: hidden; }
+.lost h1 { padding-inline: var(--gutter); font-size: clamp(2.2rem, 5vw, 4.2rem); }
+.lost > p:not(.lost-bubble) { max-width: 36rem; margin: 1rem 0 1.5rem; padding-inline: var(--gutter); color: var(--soft); font-size: 1.2rem; }
+.lost-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1rem; }
+.lost-links a:not(.primary) { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 0.5rem; }
+.lost-stage { flex: 1; width: 100%; min-height: 370px; }
+.lost-film { position: absolute; left: 0; top: 0; z-index: 2; image-rendering: pixelated; pointer-events: none; }
+.lost-hand { position: absolute; left: 0; top: 0; z-index: 3; cursor: pointer; }
+.lost-bubble { position: absolute; z-index: 3; width: max-content; max-width: min(17rem, calc(100% - 2rem)); padding: 0.5rem 1rem; background: #f6f4ee; border-radius: 14px; color: #10162e; font-weight: 620; line-height: 1.3; pointer-events: none; translate: -50% -100%; animation: say 260ms var(--ease); }
+.lost-bubble::after { content: ""; position: absolute; left: clamp(14px, calc(50% + var(--tail, 0px) - 6px), 100% - 26px); bottom: -5px; width: 12px; height: 12px; background: inherit; rotate: 45deg; }
+.lost-bubble.under { translate: -50% 0; }
+.lost-bubble.under::after { bottom: auto; top: -5px; }
+[data-theme="light"] .lost-bubble { background: #172880; color: #ffffff; }
+.lost-brand { position: absolute; left: var(--gutter); top: 14px; z-index: 1; }
+@keyframes say { from { opacity: 0; scale: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .lost-bubble { animation: none; } }
+
 /* Search */
 dialog { width: min(44rem, calc(100vw - 2rem)); max-height: min(80svh, 46rem); margin: 10svh auto auto; background: var(--deep); border: 1px solid var(--line); border-radius: 18px; color: var(--ink); overflow: hidden; opacity: 1; transform: none; transition: opacity 200ms, transform 260ms var(--ease); }
 dialog[open] { display: flex; flex-direction: column; }
 @starting-style { dialog[open] { opacity: 0; transform: translateY(-14px); } }
 dialog::backdrop { background: rgb(3 5 12 / 0.72); }
+/* Search grows out of its button: first the field gets wide, then the results open under it. Closing plays it backwards.
+   openSearch in js/app.js measures the button. */
+@property --cut-left { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --cut-right { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+@property --cut-bottom { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
+#search {
+  --shut-left: calc(100% - var(--button-width, 100px) - var(--button-right, 0px));
+  --shut-bottom: calc(100% - 58px); /* the height of its first row */
+  width: min(44rem, calc(100vw - var(--right, 1rem) - 1rem));
+  margin: var(--top, 14px) var(--right, 1rem) auto auto;
+  max-height: min(84svh, 46rem);
+  border-radius: 22px;
+  transform: none;
+  clip-path: inset(0 var(--cut-right) var(--cut-bottom) var(--cut-left) round 22px);
+  --cut-left: var(--shut-left);
+  --cut-right: var(--button-right, 0px);
+  --cut-bottom: var(--shut-bottom);
+  opacity: 0;
+  transition: --cut-bottom 180ms var(--ease), --cut-left 260ms 90ms var(--ease), --cut-right 260ms 90ms var(--ease), opacity 90ms 270ms, display 360ms allow-discrete, overlay 360ms allow-discrete;
+}
+#search[open] { --cut-left: 0px; --cut-right: 0px; --cut-bottom: 0px; opacity: 1; transition: --cut-left 340ms var(--ease), --cut-right 340ms var(--ease), --cut-bottom 380ms 170ms var(--ease), opacity 80ms, display 360ms allow-discrete, overlay 360ms allow-discrete; }
+@starting-style { #search[open] { --cut-left: var(--shut-left); --cut-right: var(--button-right, 0px); --cut-bottom: var(--shut-bottom); opacity: 0; transform: none; } }
+#search .search-box { flex: none; height: 57px; padding-block: 0; }
+#search::backdrop { opacity: 0; transition: opacity 300ms, display 360ms allow-discrete, overlay 360ms allow-discrete; }
+#search[open]::backdrop { opacity: 1; }
+@starting-style { #search[open]::backdrop { opacity: 0; } }
+/* The other theme opens as a circle from its button (js/app.js). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .search-box { display: flex; align-items: center; gap: 0.9rem; padding: 0.7rem 0.7rem 0.7rem 1.3rem; border-bottom: 1px solid var(--line); }
 .search-box > svg { flex: none; color: var(--soft); }
 #search-input { flex: 1; min-width: 0; height: 48px; background: none; border: 0; outline: none; font-size: 1.2rem; }
@@ -479,7 +537,7 @@ dialog::backdrop { background: rgb(3 5 12 / 0.72); }
   .prose .task input, #roles input, #rooms input { appearance: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after, dialog { transition: none !important; }
+  *, *::before, *::after, dialog, #search, dialog::backdrop { transition: none !important; }
   .astronaut { animation: none !important; }
 }
 
