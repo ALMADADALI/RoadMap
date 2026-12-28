@@ -4,7 +4,8 @@
    Decoration only: the words and links of the page work without it. Copied to site/lost.js by the bundler. */
 window.lostScene = (() => {
   "use strict";
-  const FOLDER = new URL("pixel/", document.currentScript.src).href;
+  const FILE = (name) => new URL(`pixel/${name}${new URL(document.currentScript.src).search}`, document.currentScript.src).href;
+  const PICTURES = ["keeper.webp", "lost.webp"].map(FILE);
   // When each part starts, in seconds.
   const CUE = { meteor: 0.6, notice: 2.3, panic: 3.4, hit: 4.4, glass: 4.95, slide: 5.8, drop: 6.5, ground: 7.1, sit: 9, walk: 12.4, kneel: 14, stand: 16.8, fly: 18.6, home: 20.6 };
   // Tiles in keeper.webp (see js/keeper.js) and in lost.webp (see scripts/pixel/export.mjs).
@@ -92,7 +93,7 @@ window.lostScene = (() => {
     const home = root.querySelector(".primary");
     const ctx = canvas.getContext("2d");
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
-    const [keeper, lost] = ["keeper.webp", "lost.webp"].map((name) => Object.assign(new Image(), { src: FOLDER + name, onload: () => draw(0) }));
+    const [keeper, lost] = PICTURES.map((src) => Object.assign(new Image(), { src, onload: () => draw(0) }));
     let px = 3, W = 0, H = 0, view = 0, top = 0, floor = 0, rock, wreck, land, goal, big = 5;
     let time = 0, last = 0, bits = [], poked = -9, pokeWords = "", said = null, shakeX = 0, shakeY = 0;
     let cloud = [0, 0];
